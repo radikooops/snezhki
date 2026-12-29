@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src https://0.peerjs.com wss://0.peerjs.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Снежки">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -112,15 +113,15 @@
   @keyframes kf{from{transform:translateX(24px);opacity:0}}
   #pingBadge.good{color:var(--pine)} #pingBadge.mid{color:#9a6200} #pingBadge.bad{color:var(--red)}
   #mobileControls{position:fixed;inset:0;pointer-events:none;z-index:15;display:none}
-  #joyZone{position:fixed;left:0;bottom:0;width:50%;height:62%;pointer-events:auto;touch-action:none}
-  #aimZone{position:fixed;right:0;bottom:0;width:50%;height:62%;pointer-events:auto;touch-action:none;z-index:2}
+  #joyZone{position:fixed;left:0;bottom:0;width:50%;height:calc(100% - 66px);pointer-events:auto;touch-action:none}
+  #aimZone{position:fixed;right:0;bottom:0;width:50%;height:calc(100% - 66px);pointer-events:auto;touch-action:none;z-index:2}
   #joyBase,#aimBase{position:fixed;width:140px;height:140px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .15s;
     background:rgba(29,50,71,.22);border:4px solid rgba(255,255,255,.75)}
   #aimBase{border-color:#e2483d}
   #joyKnob,#aimKnob{position:absolute;left:50%;top:50%;width:60px;height:60px;border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;
     background:radial-gradient(circle at 36% 32%,#fff 0 40%,#d3e0f1 78%);border:3px solid #4d6c95}
   #aimKnob{border-color:#e2483d}
-  .touch-hint{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));padding:6px 13px;border-radius:10px;background:rgba(255,255,255,.85);font-size:14px;transition:opacity .4s}
+  .touch-hint{position:fixed;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 84px);padding:6px 13px;border-radius:10px;background:rgba(255,255,255,.85);font-size:14px;transition:opacity .4s}
   .touch-hint.l{left:max(20px,env(safe-area-inset-left))} .touch-hint.r{right:max(20px,env(safe-area-inset-right))}
 
   @media (max-width:560px){ .cards .opts{grid-template-columns:repeat(2,1fr)} .cards button{min-height:62px} .maps .opts{gap:7px} .maps span{font-size:13px} .body{padding:14px 14px 16px} .foot{padding:10px 14px 14px} .hide-s{display:none} }
@@ -139,7 +140,7 @@
     background:radial-gradient(circle,#fff 0 61%,transparent 62%),conic-gradient(var(--gold) calc(var(--p,1)*1turn),#b7c8de 0);box-shadow:0 4px 0 rgba(29,50,71,.35)}
   #btnAbility .ico{width:28px;height:28px} #btnAbility.ready{color:var(--ink)} #btnAbility.on{color:var(--red)} #btnAbility:active{transform:translateY(2px)}
   #btnAbility kbd{position:absolute;right:-5px;top:-5px;min-width:23px;padding:1px 5px;border-radius:7px;background:var(--ink);color:#fff;font:900 13px/1.4 Nunito,sans-serif}
-  @media (pointer:coarse){ #btnAbility{left:auto;right:max(22px,env(safe-area-inset-right));bottom:var(--btnY,62%);width:var(--btn,70px);height:var(--btn,70px)} .hide-touch{display:none} }
+  @media (pointer:coarse){ #btnAbility{left:auto;right:max(18px,env(safe-area-inset-right));bottom:max(var(--btnY,5%),calc(env(safe-area-inset-bottom) + 14px));width:var(--btn,70px);height:var(--btn,70px)} .hide-touch{display:none} }
   .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .trio .btn{flex-direction:column;gap:4px;padding:9px 4px;font-size:14px}
   .note{font-size:14px;margin-top:8px}
   input[type=range]{-webkit-appearance:none;appearance:none;height:34px;padding:0;border:0;background:transparent;margin-bottom:12px;cursor:pointer}
@@ -179,6 +180,8 @@
   #perkPanel{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:20;display:none;width:min(640px,calc(100vw - 20px))} #perkPanel.open{display:block} #perkPanel h3{width:max-content;margin:0 auto 8px;padding:3px 14px;border-radius:10px;background:var(--ink);color:#fff;font-weight:900;font-size:15px} #perkPanel .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   #perkPanel button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 10px 10px;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(29,50,71,.35);font:inherit;text-align:center;cursor:pointer;touch-action:manipulation} #perkPanel button:active{transform:translateY(2px)} #perkPanel button:hover,#perkPanel button:focus-visible{outline:3px solid var(--c)}
   #perkPanel i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff} #perkPanel b{font-weight:900;font-size:16px;line-height:1.15} #perkPanel span{color:var(--soft);font-size:13px;font-weight:700;line-height:1.25} #perkPanel small{display:flex;gap:4px;margin-top:auto;padding-top:4px} #perkPanel em{width:16px;height:6px;border-radius:3px;background:#d5e0ed} #perkPanel em.has{background:var(--c);opacity:.45} #perkPanel em.new{background:var(--c)}
+  #perkPanel u{padding:1px 8px;border-radius:8px;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--ink);font-size:12px;font-weight:900;text-decoration:none;line-height:1.35}
+  .picking .touch-hint{opacity:0!important} @media (max-width:480px){ #perkPanel u{font-size:10.5px;padding:1px 4px;white-space:nowrap} }
   #perkPanel kbd{position:absolute;right:8px;top:8px;min-width:22px;padding:1px 5px;border-radius:7px;background:var(--ink);color:#fff;font:900 13px/1.4 Nunito,sans-serif}
   @media (pointer:coarse){ #perkPanel{bottom:max(14px,env(safe-area-inset-bottom))} } @media (max-width:480px){ #perkPanel .row{gap:6px} #perkPanel button{padding:9px 5px 8px} #perkPanel i{width:34px;height:34px} #perkPanel b{font-size:13.5px} #perkPanel span{font-size:11.5px} } @media (max-height:420px){ #perkPanel i{width:28px;height:28px} #perkPanel button{padding:7px 8px;gap:2px} }
   .code{gap:10px} .code .btn{padding:8px 13px} .code .minor{order:3} #qrBox{display:flex;align-items:center;gap:16px;margin:0 0 16px;padding:12px;border:2px solid var(--line);border-radius:14px;background:#fff} #qrCanvas{width:200px;height:200px;flex:none;image-rendering:pixelated} #qrBox p{font-weight:700;color:var(--soft)} @media (max-width:480px){ #qrBox{flex-direction:column;text-align:center} #qrCanvas{width:230px;height:230px} }
@@ -186,6 +189,11 @@
   .slot-head .rdy{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pine);color:#fff} .rdy .ico{width:14px;height:14px} .kick{flex:none;min-width:34px;height:30px;padding:0 7px;display:grid;place-items:center;border:0;border-radius:9px;background:var(--frost);color:var(--soft);font:900 13px/1 Nunito,sans-serif;cursor:pointer} .kick .ico{width:17px;height:17px} .kick:hover,.kick.sure{background:var(--red);color:#fff} .slot-head b{min-width:0}
   .specs .kick{display:inline-grid;vertical-align:middle;margin:0 8px 0 5px;height:26px} #btnReady[aria-pressed=false]{--c:var(--gold);--d:#c58a16;--t:var(--ink)} #btnReady:disabled{--c:var(--frost);--d:#b7c8de;--t:var(--soft);cursor:default}
   #pausePeople{margin-top:16px} #pausePeople div{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:2px solid var(--frost)} #pausePeople b{font-weight:900} #pausePeople small{margin-left:auto;color:var(--soft)}
+  #btnFull{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:60;height:46px;min-width:46px;padding:0 12px;display:none;grid-auto-flow:column;gap:8px;place-items:center;border:0;border-radius:13px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #b7c8de;font:900 15px Nunito,sans-serif;cursor:pointer;touch-action:manipulation} #btnFull .ico{width:22px;height:22px} #btnFull.play{right:auto;left:calc(max(12px,env(safe-area-inset-left)) + 112px);z-index:19;padding:0}
+  @media (max-width:640px){ #btnFull.play{left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 112px)} #btnFull.play~#btnEmote,body #btnEmote{left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 168px)} }
+  #homeTip{position:fixed;inset:auto 12px 12px;z-index:70;display:none;max-width:420px;margin:auto;padding:18px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 8px 0 rgba(29,50,71,.35)} #homeTip.open{display:block} #homeTip ol{margin:10px 0 14px 20px;line-height:1.7;font-weight:700}
+  #joyBase,#aimBase{background:rgba(255,255,255,.16)!important} .touchmap .b2{display:none!important}
+  #aimKnob.stop{background:var(--red)!important} #aimKnob.stop:after{content:'✕';display:grid;place-items:center;height:100%;color:#fff;font:900 22px Nunito,sans-serif}
   .btn.first{--c:#fff3d2;--d:#e3cd93;margin:12px 0 2px}
   #tutor{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:21;display:none;width:min(520px,calc(100vw - 24px));padding:12px 18px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 5px 0 rgba(29,50,71,.35);text-align:center} #tutor.open{display:block} #tutor p{font-weight:900;font-size:18px;line-height:1.3} #tutor p.ok{color:var(--pine)} #tutor p .ico{vertical-align:-4px;margin-right:6px}
   #tutor .dots{display:flex;gap:6px;margin-bottom:8px} #tutor .dots i{flex:1;height:6px;border-radius:3px;background:#d5e0ed} #tutor .dots .ok{background:var(--pine)} #tutor .dots .now{background:var(--gold)} #tutor .skip{margin-top:4px;padding:6px 12px;border:0;background:none;color:var(--soft);font:700 14px Nunito,sans-serif;text-decoration:underline;cursor:pointer}
@@ -196,7 +204,7 @@
   #emotePanel{position:fixed;left:16px;bottom:96px;z-index:21;display:none;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px;border-radius:16px;background:var(--snow);box-shadow:0 5px 0 #a9bbdb,0 14px 30px rgba(24,28,70,.3)} #emotePanel.open{display:grid}
   #emotePanel button{position:relative;display:grid;place-items:center;min-width:112px;min-height:50px;padding:4px 9px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:900;font-size:14px;line-height:1.15;cursor:pointer;touch-action:manipulation} #emotePanel button:hover{border-color:var(--blue)}
   #emotePanel canvas{width:38px;height:38px}
-  @media (pointer:coarse){ #btnEmote{left:auto;right:calc(max(22px,env(safe-area-inset-right)) + var(--btn,70px) + 14px);bottom:calc(var(--btnY,62%) + var(--btn,70px)*.11);width:calc(var(--btn,70px)*.77);height:calc(var(--btn,70px)*.77)} .lefty #btnAbility{right:auto;left:max(22px,env(safe-area-inset-left))} .lefty #btnEmote{right:auto;left:calc(max(22px,env(safe-area-inset-left)) + var(--btn,70px) + 14px)} .lefty #joyZone{left:auto;right:0} .lefty #aimZone{right:auto;left:0} .lefty .touch-hint.l{left:auto;right:max(20px,env(safe-area-inset-right))} .lefty .touch-hint.r{right:auto;left:max(20px,env(safe-area-inset-left))} #emotePanel{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 24px))} #emotePanel button{min-width:0} }
+  @media (pointer:coarse){ #btnEmote{left:calc(max(12px,env(safe-area-inset-left)) + 168px);top:max(12px,env(safe-area-inset-top));bottom:auto;width:46px;height:46px;border-radius:13px} .lefty #btnAbility{right:auto;left:max(22px,env(safe-area-inset-left))} .lefty #joyZone{left:auto;right:0} .lefty #aimZone{right:auto;left:0} .lefty .touch-hint.l{left:auto;right:max(20px,env(safe-area-inset-right))} .lefty .touch-hint.r{right:auto;left:max(20px,env(safe-area-inset-left))} #emotePanel{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 24px))} #emotePanel button{min-width:0} }
   @media (pointer:coarse) and (max-width:560px){ #emotePanel{grid-template-columns:repeat(10,1fr)} #emotePanel button{grid-column:span 2} #emotePanel .say{grid-column:span 5} #emotePanel .say:last-child{grid-column:1/-1} }
   #podium{display:block;width:100%;border-radius:14px;margin-bottom:14px}
   #pauseCode{margin-top:12px} #btnPauseCode{margin:0;letter-spacing:.02em} #pauseHint:empty{display:none}
@@ -225,6 +233,8 @@
 <canvas id="game"></canvas>
 <button id="btnPause" class="hudbtn" type="button" aria-label="Пауза" data-icon="pause"></button>
 <button id="btnMuteGame" class="hudbtn" type="button" aria-label="Выключить звук"></button>
+<button id="btnFull" type="button"></button>
+<div id="homeTip" role="dialog"><h3>Игра на весь экран на iPhone</h3><ol><li>Нажмите «Поделиться» внизу Safari</li><li>Выберите «На экран „Домой“»</li><li>Запускайте игру с нового значка</li></ol><button class="btn red" type="button">Понятно</button></div>
 <div id="perkPanel"></div>
 <div id="tutor"></div>
 <button id="btnAbility" type="button"></button>
@@ -336,13 +346,13 @@
       <section><h3 data-icon="keyboard">Компьютер</h3><ul>
         <li><b>WASD</b> или стрелки: движение</li><li><b>Мышь</b>: прицел. Держите кнопку или пробел, чтобы замахнуться, отпустите, чтобы бросить</li><li><b>E</b>, Shift или правая кнопка мыши: способность класса</li><li><b>1–0</b>: эмоции и фразы, <b>Q</b>: показать их все</li><li><b>Esc</b>: пауза, <b>M</b>: звук</li></ul></section>
       <section><h3 data-icon="phone">Телефон</h3><ul>
-        <li><b>Левая половина экрана</b>: движение</li><li><b>Правая половина</b>: ведите палец, чтобы целиться и замахиваться, отпустите, чтобы бросить</li><li><b>Круглая кнопка</b> справа: способность класса, смайлик рядом открывает эмоции</li><li><b>Быстрый тап</b> справа: повернуться без броска</li></ul></section>
+        <li><b>Левая половина экрана</b>: движение</li><li><b>Правая половина</b>: ведите палец, чтобы целиться и замахиваться, отпустите, чтобы бросить. Передумали — верните палец в середину круга и отпустите</li><li><b>Круглая кнопка</b> справа внизу: способность класса, смайлик слева вверху открывает эмоции</li><li><b>Короткое касание</b> справа: бросок в ближайшего противника, которого вы видите</li></ul></section>
       <section><h3 data-icon="swords">Режимы</h3><ul>
         <li><b>Классика</b>: выбейте всех соперников, до 3 побед</li>
         <li><b>Царь горы</b>: удерживайте круг 20 секунд в сумме. Прогресс команды сохраняется. Через 3 минуты побеждает тот, у кого больше</li>
         <li><b>Захват флага</b>: до 3 доставок. С флагом бежишь на 10% медленнее</li>
         <li><b>Охота</b>: каждый сам за себя, до 15 фрагов</li>
-        <li><b>Оборона</b>: вместе с друзьями или ботами защитите ёлку от волн. На 5-й волне приходит Ледяной король, на 10-й Печь-Обжора, которой ёлка нужна на дрова. Дальше они чередуются. Перед ударом босса на земле загорается круг: выйдите из него. После каждой волны выберите одно улучшение из трёх. После возвращения в бой у вас 1,5 секунды неуязвимости</li></ul></section>
+        <li><b>Оборона</b>: вместе с друзьями или ботами защитите ёлку от волн. На 5-й волне приходит Ледяной король, на 10-й Печь-Обжора, которой ёлка нужна на дрова. Дальше они чередуются. Перед ударом босса на земле загорается круг: выйдите из него. После каждой волны выберите одно улучшение из трёх. С 6-й волны появляется зелёный шар: подберите его, и ёлка подлечится. После возвращения в бой у вас 1,5 секунды неуязвимости</li></ul></section>
       <section><h3 data-icon="users">Классы</h3><ul>
         <li><b>Стрелок</b>: 85 здоровья, бросает на 25% дальше. Пробивной бросок пробивает щит и ведро</li>
         <li><b>Танк</b>: 140 здоровья, медленный. Глухая оборона 2,5 секунды держит любые снежки, кроме пробивных</li>
@@ -382,15 +392,26 @@
     isUnifiedPlanSupported:${this.isUnifiedPlanSupported()}`}constructor(){this.isIOS="undefined"!=typeof navigator&&["iPad","iPhone","iPod"].includes(navigator.platform),this.supportedBrowsers=["firefox","chrome","safari"],this.minFirefoxVersion=59,this.minChromeVersion=72,this.minSafariVersion=605}},ew=e=>!e||/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/.test(e),eE=()=>Math.random().toString(36).slice(2),eD={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}],sdpSemantics:"unified-plan"},ex=new class extends n{noop(){}blobToArrayBuffer(e,t){let n=new FileReader;return n.onload=function(e){e.target&&t(e.target.result)},n.readAsArrayBuffer(e),n}binaryStringToArrayBuffer(e){let t=new Uint8Array(e.length);for(let n=0;n<e.length;n++)t[n]=255&e.charCodeAt(n);return t.buffer}isSecure(){return"https:"===location.protocol}constructor(...e){super(...e),this.CLOUD_HOST="0.peerjs.com",this.CLOUD_PORT=443,this.chunkedBrowsers={Chrome:1,chrome:1},this.defaultConfig=eD,this.browser=eP.getBrowser(),this.browserVersion=eP.getVersion(),this.pack=o,this.unpack=i,this.supports=function(){let e;let t={browser:eP.isBrowserSupported(),webRTC:eP.isWebRTCSupported(),audioVideo:!1,data:!1,binaryBlob:!1,reliable:!1};if(!t.webRTC)return t;try{let n;e=new RTCPeerConnection(eD),t.audioVideo=!0;try{n=e.createDataChannel("_PEERJSTEST",{ordered:!0}),t.data=!0,t.reliable=!!n.ordered;try{n.binaryType="blob",t.binaryBlob=!eP.isIOS}catch(e){}}catch(e){}finally{n&&n.close()}}catch(e){}finally{e&&e.close()}return t}(),this.validateId=ew,this.randomToken=eE}};(_=P||(P={}))[_.Disabled=0]="Disabled",_[_.Errors=1]="Errors",_[_.Warnings=2]="Warnings",_[_.All=3]="All";var eI=new class{get logLevel(){return this._logLevel}set logLevel(e){this._logLevel=e}log(...e){this._logLevel>=3&&this._print(3,...e)}warn(...e){this._logLevel>=2&&this._print(2,...e)}error(...e){this._logLevel>=1&&this._print(1,...e)}setLogFunction(e){this._print=e}_print(e,...t){let n=["PeerJS: ",...t];for(let e in n)n[e]instanceof Error&&(n[e]="("+n[e].name+") "+n[e].message);e>=3?console.log(...n):e>=2?console.warn("WARNING",...n):e>=1&&console.error("ERROR",...n)}constructor(){this._logLevel=0}},eM={},eO=Object.prototype.hasOwnProperty,ej="~";function eL(){}function eA(e,t,n){this.fn=e,this.context=t,this.once=n||!1}function eB(e,t,n,r,i){if("function"!=typeof n)throw TypeError("The listener must be a function");var o=new eA(n,r||e,i),s=ej?ej+t:t;return e._events[s]?e._events[s].fn?e._events[s]=[e._events[s],o]:e._events[s].push(o):(e._events[s]=o,e._eventsCount++),e}function eF(e,t){0==--e._eventsCount?e._events=new eL:delete e._events[t]}function eU(){this._events=new eL,this._eventsCount=0}Object.create&&(eL.prototype=Object.create(null),new eL().__proto__||(ej=!1)),eU.prototype.eventNames=function(){var e,t,n=[];if(0===this._eventsCount)return n;for(t in e=this._events)eO.call(e,t)&&n.push(ej?t.slice(1):t);return Object.getOwnPropertySymbols?n.concat(Object.getOwnPropertySymbols(e)):n},eU.prototype.listeners=function(e){var t=ej?ej+e:e,n=this._events[t];if(!n)return[];if(n.fn)return[n.fn];for(var r=0,i=n.length,o=Array(i);r<i;r++)o[r]=n[r].fn;return o},eU.prototype.listenerCount=function(e){var t=ej?ej+e:e,n=this._events[t];return n?n.fn?1:n.length:0},eU.prototype.emit=function(e,t,n,r,i,o){var s=ej?ej+e:e;if(!this._events[s])return!1;var a,c,l=this._events[s],p=arguments.length;if(l.fn){switch(l.once&&this.removeListener(e,l.fn,void 0,!0),p){case 1:return l.fn.call(l.context),!0;case 2:return l.fn.call(l.context,t),!0;case 3:return l.fn.call(l.context,t,n),!0;case 4:return l.fn.call(l.context,t,n,r),!0;case 5:return l.fn.call(l.context,t,n,r,i),!0;case 6:return l.fn.call(l.context,t,n,r,i,o),!0}for(c=1,a=Array(p-1);c<p;c++)a[c-1]=arguments[c];l.fn.apply(l.context,a)}else{var d,h=l.length;for(c=0;c<h;c++)switch(l[c].once&&this.removeListener(e,l[c].fn,void 0,!0),p){case 1:l[c].fn.call(l[c].context);break;case 2:l[c].fn.call(l[c].context,t);break;case 3:l[c].fn.call(l[c].context,t,n);break;case 4:l[c].fn.call(l[c].context,t,n,r);break;default:if(!a)for(d=1,a=Array(p-1);d<p;d++)a[d-1]=arguments[d];l[c].fn.apply(l[c].context,a)}}return!0},eU.prototype.on=function(e,t,n){return eB(this,e,t,n,!1)},eU.prototype.once=function(e,t,n){return eB(this,e,t,n,!0)},eU.prototype.removeListener=function(e,t,n,r){var i=ej?ej+e:e;if(!this._events[i])return this;if(!t)return eF(this,i),this;var o=this._events[i];if(o.fn)o.fn!==t||r&&!o.once||n&&o.context!==n||eF(this,i);else{for(var s=0,a=[],c=o.length;s<c;s++)(o[s].fn!==t||r&&!o[s].once||n&&o[s].context!==n)&&a.push(o[s]);a.length?this._events[i]=1===a.length?a[0]:a:eF(this,i)}return this},eU.prototype.removeAllListeners=function(e){var t;return e?(t=ej?ej+e:e,this._events[t]&&eF(this,t)):(this._events=new eL,this._eventsCount=0),this},eU.prototype.off=eU.prototype.removeListener,eU.prototype.addListener=eU.prototype.on,eU.prefixed=ej,eU.EventEmitter=eU,eM=eU,(C=w||(w={})).Data="data",C.Media="media",(b=E||(E={})).BrowserIncompatible="browser-incompatible",b.Disconnected="disconnected",b.InvalidID="invalid-id",b.InvalidKey="invalid-key",b.Network="network",b.PeerUnavailable="peer-unavailable",b.SslUnavailable="ssl-unavailable",b.ServerError="server-error",b.SocketError="socket-error",b.SocketClosed="socket-closed",b.UnavailableID="unavailable-id",b.WebRTC="webrtc",(v=D||(D={})).NegotiationFailed="negotiation-failed",v.ConnectionClosed="connection-closed",(k=x||(x={})).NotOpenYet="not-open-yet",k.MessageToBig="message-too-big",(T=I||(I={})).Binary="binary",T.BinaryUTF8="binary-utf8",T.JSON="json",T.None="raw",(S=M||(M={})).Message="message",S.Disconnected="disconnected",S.Error="error",S.Close="close",(R=O||(O={})).Heartbeat="HEARTBEAT",R.Candidate="CANDIDATE",R.Offer="OFFER",R.Answer="ANSWER",R.Open="OPEN",R.Error="ERROR",R.IdTaken="ID-TAKEN",R.InvalidKey="INVALID-KEY",R.Leave="LEAVE",R.Expire="EXPIRE";var ez={};ez=JSON.parse('{"name":"peerjs","version":"1.5.4","keywords":["peerjs","webrtc","p2p","rtc"],"description":"PeerJS client","homepage":"https://peerjs.com","bugs":{"url":"https://github.com/peers/peerjs/issues"},"repository":{"type":"git","url":"https://github.com/peers/peerjs"},"license":"MIT","contributors":["Michelle Bu <michelle@michellebu.com>","afrokick <devbyru@gmail.com>","ericz <really.ez@gmail.com>","Jairo <kidandcat@gmail.com>","Jonas Gloning <34194370+jonasgloning@users.noreply.github.com>","Jairo Caro-Accino Viciana <jairo@galax.be>","Carlos Caballero <carlos.caballero.gonzalez@gmail.com>","hc <hheennrryy@gmail.com>","Muhammad Asif <capripio@gmail.com>","PrashoonB <prashoonbhattacharjee@gmail.com>","Harsh Bardhan Mishra <47351025+HarshCasper@users.noreply.github.com>","akotynski <aleksanderkotbury@gmail.com>","lmb <i@lmb.io>","Jairooo <jairocaro@msn.com>","Moritz Stückler <moritz.stueckler@gmail.com>","Simon <crydotsnakegithub@gmail.com>","Denis Lukov <denismassters@gmail.com>","Philipp Hancke <fippo@andyet.net>","Hans Oksendahl <hansoksendahl@gmail.com>","Jess <jessachandler@gmail.com>","khankuan <khankuan@gmail.com>","DUODVK <kurmanov.work@gmail.com>","XiZhao <kwang1imsa@gmail.com>","Matthias Lohr <matthias@lohr.me>","=frank tree <=frnktrb@googlemail.com>","Andre Eckardt <aeckardt@outlook.com>","Chris Cowan <agentme49@gmail.com>","Alex Chuev <alex@chuev.com>","alxnull <alxnull@e.mail.de>","Yemel Jardi <angel.jardi@gmail.com>","Ben Parnell <benjaminparnell.94@gmail.com>","Benny Lichtner <bennlich@gmail.com>","fresheneesz <bitetrudpublic@gmail.com>","bob.barstead@exaptive.com <bob.barstead@exaptive.com>","chandika <chandika@gmail.com>","emersion <contact@emersion.fr>","Christopher Van <cvan@users.noreply.github.com>","eddieherm <edhermoso@gmail.com>","Eduardo Pinho <enet4mikeenet@gmail.com>","Evandro Zanatta <ezanatta@tray.net.br>","Gardner Bickford <gardner@users.noreply.github.com>","Gian Luca <gianluca.cecchi@cynny.com>","PatrickJS <github@gdi2290.com>","jonnyf <github@jonathanfoss.co.uk>","Hizkia Felix <hizkifw@gmail.com>","Hristo Oskov <hristo.oskov@gmail.com>","Isaac Madwed <i.madwed@gmail.com>","Ilya Konanykhin <ilya.konanykhin@gmail.com>","jasonbarry <jasbarry@me.com>","Jonathan Burke <jonathan.burke.1311@googlemail.com>","Josh Hamit <josh.hamit@gmail.com>","Jordan Austin <jrax86@gmail.com>","Joel Wetzell <jwetzell@yahoo.com>","xizhao <kevin.wang@cloudera.com>","Alberto Torres <kungfoobar@gmail.com>","Jonathan Mayol <mayoljonathan@gmail.com>","Jefferson Felix <me@jsfelix.dev>","Rolf Erik Lekang <me@rolflekang.com>","Kevin Mai-Husan Chia <mhchia@users.noreply.github.com>","Pepijn de Vos <pepijndevos@gmail.com>","JooYoung <qkdlql@naver.com>","Tobias Speicher <rootcommander@gmail.com>","Steve Blaurock <sblaurock@gmail.com>","Kyrylo Shegeda <shegeda@ualberta.ca>","Diwank Singh Tomer <singh@diwank.name>","Sören Balko <Soeren.Balko@gmail.com>","Arpit Solanki <solankiarpit1997@gmail.com>","Yuki Ito <yuki@gnnk.net>","Artur Zayats <zag2art@gmail.com>"],"funding":{"type":"opencollective","url":"https://opencollective.com/peer"},"collective":{"type":"opencollective","url":"https://opencollective.com/peer"},"files":["dist/*"],"sideEffects":["lib/global.ts","lib/supports.ts"],"main":"dist/bundler.cjs","module":"dist/bundler.mjs","browser-minified":"dist/peerjs.min.js","browser-unminified":"dist/peerjs.js","browser-minified-msgpack":"dist/serializer.msgpack.mjs","types":"dist/types.d.ts","engines":{"node":">= 14"},"targets":{"types":{"source":"lib/exports.ts"},"main":{"source":"lib/exports.ts","sourceMap":{"inlineSources":true}},"module":{"source":"lib/exports.ts","includeNodeModules":["eventemitter3"],"sourceMap":{"inlineSources":true}},"browser-minified":{"context":"browser","outputFormat":"global","optimize":true,"engines":{"browsers":"chrome >= 83, edge >= 83, firefox >= 80, safari >= 15"},"source":"lib/global.ts"},"browser-unminified":{"context":"browser","outputFormat":"global","optimize":false,"engines":{"browsers":"chrome >= 83, edge >= 83, firefox >= 80, safari >= 15"},"source":"lib/global.ts"},"browser-minified-msgpack":{"context":"browser","outputFormat":"esmodule","isLibrary":true,"optimize":true,"engines":{"browsers":"chrome >= 83, edge >= 83, firefox >= 102, safari >= 15"},"source":"lib/dataconnection/StreamConnection/MsgPack.ts"}},"scripts":{"contributors":"git-authors-cli --print=false && prettier --write package.json && git add package.json package-lock.json && git commit -m \\"chore(contributors): update and sort contributors list\\"","check":"tsc --noEmit && tsc -p e2e/tsconfig.json --noEmit","watch":"parcel watch","build":"rm -rf dist && parcel build","prepublishOnly":"npm run build","test":"jest","test:watch":"jest --watch","coverage":"jest --coverage --collectCoverageFrom=\\"./lib/**\\"","format":"prettier --write .","format:check":"prettier --check .","semantic-release":"semantic-release","e2e":"wdio run e2e/wdio.local.conf.ts","e2e:bstack":"wdio run e2e/wdio.bstack.conf.ts"},"devDependencies":{"@parcel/config-default":"^2.9.3","@parcel/packager-ts":"^2.9.3","@parcel/transformer-typescript-tsc":"^2.9.3","@parcel/transformer-typescript-types":"^2.9.3","@semantic-release/changelog":"^6.0.1","@semantic-release/git":"^10.0.1","@swc/core":"^1.3.27","@swc/jest":"^0.2.24","@types/jasmine":"^4.3.4","@wdio/browserstack-service":"^8.11.2","@wdio/cli":"^8.11.2","@wdio/globals":"^8.11.2","@wdio/jasmine-framework":"^8.11.2","@wdio/local-runner":"^8.11.2","@wdio/spec-reporter":"^8.11.2","@wdio/types":"^8.10.4","http-server":"^14.1.1","jest":"^29.3.1","jest-environment-jsdom":"^29.3.1","mock-socket":"^9.0.0","parcel":"^2.9.3","prettier":"^3.0.0","semantic-release":"^21.0.0","ts-node":"^10.9.1","typescript":"^5.0.0","wdio-geckodriver-service":"^5.0.1"},"dependencies":{"@msgpack/msgpack":"^2.8.0","eventemitter3":"^4.0.7","peerjs-js-binarypack":"^2.1.0","webrtc-adapter":"^9.0.0"},"alias":{"process":false,"buffer":false}}');class eN extends eM.EventEmitter{start(e,t){this._id=e;let n=`${this._baseUrl}&id=${e}&token=${t}`;!this._socket&&this._disconnected&&(this._socket=new WebSocket(n+"&version="+ez.version),this._disconnected=!1,this._socket.onmessage=e=>{let t;try{t=JSON.parse(e.data),eI.log("Server message received:",t)}catch(t){eI.log("Invalid server message",e.data);return}this.emit(M.Message,t)},this._socket.onclose=e=>{this._disconnected||(eI.log("Socket closed.",e),this._cleanup(),this._disconnected=!0,this.emit(M.Disconnected))},this._socket.onopen=()=>{this._disconnected||(this._sendQueuedMessages(),eI.log("Socket open"),this._scheduleHeartbeat())})}_scheduleHeartbeat(){this._wsPingTimer=setTimeout(()=>{this._sendHeartbeat()},this.pingInterval)}_sendHeartbeat(){if(!this._wsOpen()){eI.log("Cannot send heartbeat, because socket closed");return}let e=JSON.stringify({type:O.Heartbeat});this._socket.send(e),this._scheduleHeartbeat()}_wsOpen(){return!!this._socket&&1===this._socket.readyState}_sendQueuedMessages(){let e=[...this._messagesQueue];for(let t of(this._messagesQueue=[],e))this.send(t)}send(e){if(this._disconnected)return;if(!this._id){this._messagesQueue.push(e);return}if(!e.type){this.emit(M.Error,"Invalid message");return}if(!this._wsOpen())return;let t=JSON.stringify(e);this._socket.send(t)}close(){this._disconnected||(this._cleanup(),this._disconnected=!0)}_cleanup(){this._socket&&(this._socket.onopen=this._socket.onmessage=this._socket.onclose=null,this._socket.close(),this._socket=void 0),clearTimeout(this._wsPingTimer)}constructor(e,t,n,r,i,o=5e3){super(),this.pingInterval=o,this._disconnected=!0,this._messagesQueue=[],this._baseUrl=(e?"wss://":"ws://")+t+":"+n+r+"peerjs?key="+i}}class e${startConnection(e){let t=this._startPeerConnection();if(this.connection.peerConnection=t,this.connection.type===w.Media&&e._stream&&this._addTracksToConnection(e._stream,t),e.originator){let n=this.connection,r={ordered:!!e.reliable},i=t.createDataChannel(n.label,r);n._initializeDataChannel(i),this._makeOffer()}else this.handleSDP("OFFER",e.sdp)}_startPeerConnection(){eI.log("Creating RTCPeerConnection.");let e=new RTCPeerConnection(this.connection.provider.options.config);return this._setupListeners(e),e}_setupListeners(e){let t=this.connection.peer,n=this.connection.connectionId,r=this.connection.type,i=this.connection.provider;eI.log("Listening for ICE candidates."),e.onicecandidate=e=>{e.candidate&&e.candidate.candidate&&(eI.log(`Received ICE candidates for ${t}:`,e.candidate),i.socket.send({type:O.Candidate,payload:{candidate:e.candidate,type:r,connectionId:n},dst:t}))},e.oniceconnectionstatechange=()=>{switch(e.iceConnectionState){case"failed":eI.log("iceConnectionState is failed, closing connections to "+t),this.connection.emitError(D.NegotiationFailed,"Negotiation of connection to "+t+" failed."),this.connection.close();break;case"closed":eI.log("iceConnectionState is closed, closing connections to "+t),this.connection.emitError(D.ConnectionClosed,"Connection to "+t+" closed."),this.connection.close();break;case"disconnected":eI.log("iceConnectionState changed to disconnected on the connection with "+t);break;case"completed":e.onicecandidate=()=>{}}this.connection.emit("iceStateChanged",e.iceConnectionState)},eI.log("Listening for data channel"),e.ondatachannel=e=>{eI.log("Received data channel");let r=e.channel;i.getConnection(t,n)._initializeDataChannel(r)},eI.log("Listening for remote stream"),e.ontrack=e=>{eI.log("Received remote stream");let r=e.streams[0],o=i.getConnection(t,n);o.type===w.Media&&this._addStreamToMediaConnection(r,o)}}cleanup(){eI.log("Cleaning up PeerConnection to "+this.connection.peer);let e=this.connection.peerConnection;if(!e)return;this.connection.peerConnection=null,e.onicecandidate=e.oniceconnectionstatechange=e.ondatachannel=e.ontrack=()=>{};let t="closed"!==e.signalingState,n=!1,r=this.connection.dataChannel;r&&(n=!!r.readyState&&"closed"!==r.readyState),(t||n)&&e.close()}async _makeOffer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createOffer(this.connection.options.constraints);eI.log("Created offer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),eI.log("Set localDescription:",n,`for:${this.connection.peer}`);let r={sdp:n,type:this.connection.type,connectionId:this.connection.connectionId,metadata:this.connection.metadata};if(this.connection.type===w.Data){let e=this.connection;r={...r,label:e.label,reliable:e.reliable,serialization:e.serialization}}t.socket.send({type:O.Offer,payload:r,dst:this.connection.peer})}catch(e){"OperationError: Failed to set local offer sdp: Called in wrong state: kHaveRemoteOffer"!=e&&(t.emitError(E.WebRTC,e),eI.log("Failed to setLocalDescription, ",e))}}catch(e){t.emitError(E.WebRTC,e),eI.log("Failed to createOffer, ",e)}}async _makeAnswer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createAnswer();eI.log("Created answer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),eI.log("Set localDescription:",n,`for:${this.connection.peer}`),t.socket.send({type:O.Answer,payload:{sdp:n,type:this.connection.type,connectionId:this.connection.connectionId},dst:this.connection.peer})}catch(e){t.emitError(E.WebRTC,e),eI.log("Failed to setLocalDescription, ",e)}}catch(e){t.emitError(E.WebRTC,e),eI.log("Failed to create answer, ",e)}}async handleSDP(e,t){t=new RTCSessionDescription(t);let n=this.connection.peerConnection,r=this.connection.provider;eI.log("Setting remote description",t);try{await n.setRemoteDescription(t),eI.log(`Set remoteDescription:${e} for:${this.connection.peer}`),"OFFER"===e&&await this._makeAnswer()}catch(e){r.emitError(E.WebRTC,e),eI.log("Failed to setRemoteDescription, ",e)}}async handleCandidate(e){eI.log("handleCandidate:",e);try{await this.connection.peerConnection.addIceCandidate(e),eI.log(`Added ICE candidate for:${this.connection.peer}`)}catch(e){this.connection.provider.emitError(E.WebRTC,e),eI.log("Failed to handleCandidate, ",e)}}_addTracksToConnection(e,t){if(eI.log(`add tracks from stream ${e.id} to peer connection`),!t.addTrack)return eI.error("Your browser does't support RTCPeerConnection#addTrack. Ignored.");e.getTracks().forEach(n=>{t.addTrack(n,e)})}_addStreamToMediaConnection(e,t){eI.log(`add stream ${e.id} to media connection ${t.connectionId}`),t.addStream(e)}constructor(e){this.connection=e}}class eJ extends eM.EventEmitter{emitError(e,t){eI.error("Error:",t),this.emit("error",new eV(`${e}`,t))}}class eV extends Error{constructor(e,t){"string"==typeof t?super(t):(super(),Object.assign(this,t)),this.type=e}}class eG extends eJ{get open(){return this._open}constructor(e,t,n){super(),this.peer=e,this.provider=t,this.options=n,this._open=!1,this.metadata=n.metadata}}class eW extends eG{get type(){return w.Media}get localStream(){return this._localStream}get remoteStream(){return this._remoteStream}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{eI.log(`DC#${this.connectionId} dc connection success`),this.emit("willCloseOnRemote")},this.dataChannel.onclose=()=>{eI.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}addStream(e){eI.log("Receiving stream",e),this._remoteStream=e,super.emit("stream",e)}handleMessage(e){let t=e.type,n=e.payload;switch(e.type){case O.Answer:this._negotiator.handleSDP(t,n.sdp),this._open=!0;break;case O.Candidate:this._negotiator.handleCandidate(n.candidate);break;default:eI.warn(`Unrecognized message type:${t} from peer:${this.peer}`)}}answer(e,t={}){if(this._localStream){eI.warn("Local stream already exists on this MediaConnection. Are you answering a call twice?");return}for(let n of(this._localStream=e,t&&t.sdpTransform&&(this.options.sdpTransform=t.sdpTransform),this._negotiator.startConnection({...this.options._payload,_stream:e}),this.provider._getMessages(this.connectionId)))this.handleMessage(n);this._open=!0}close(){this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this._localStream=null,this._remoteStream=null,this.provider&&(this.provider._removeConnection(this),this.provider=null),this.options&&this.options._stream&&(this.options._stream=null),this.open&&(this._open=!1,super.emit("close"))}constructor(e,t,n){super(e,t,n),this._localStream=this.options._stream,this.connectionId=this.options.connectionId||eW.ID_PREFIX+ex.randomToken(),this._negotiator=new e$(this),this._localStream&&this._negotiator.startConnection({_stream:this._localStream,originator:!0})}}eW.ID_PREFIX="mc_";class eH{_buildRequest(e){let t=this._options.secure?"https":"http",{host:n,port:r,path:i,key:o}=this._options,s=new URL(`${t}://${n}:${r}${i}${o}/${e}`);return s.searchParams.set("ts",`${Date.now()}${Math.random()}`),s.searchParams.set("version",ez.version),fetch(s.href,{referrerPolicy:this._options.referrerPolicy})}async retrieveId(){try{let e=await this._buildRequest("id");if(200!==e.status)throw Error(`Error. Status:${e.status}`);return e.text()}catch(t){eI.error("Error retrieving ID",t);let e="";throw"/"===this._options.path&&this._options.host!==ex.CLOUD_HOST&&(e=" If you passed in a `path` to your self-hosted PeerServer, you'll also need to pass in that same path when creating a new Peer."),Error("Could not get an ID from the server."+e)}}async listAllPeers(){try{let e=await this._buildRequest("peers");if(200!==e.status){if(401===e.status){let e="";throw e=this._options.host===ex.CLOUD_HOST?"It looks like you're using the cloud server. You can email team@peerjs.com to enable peer listing for your API key.":"You need to enable `allow_discovery` on your self-hosted PeerServer to use this feature.",Error("It doesn't look like you have permission to list peers IDs. "+e)}throw Error(`Error. Status:${e.status}`)}return e.json()}catch(e){throw eI.error("Error retrieving list peers",e),Error("Could not get list peers from the server."+e)}}constructor(e){this._options=e}}class eY extends eG{get type(){return w.Data}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{eI.log(`DC#${this.connectionId} dc connection success`),this._open=!0,this.emit("open")},this.dataChannel.onmessage=e=>{eI.log(`DC#${this.connectionId} dc onmessage:`,e.data)},this.dataChannel.onclose=()=>{eI.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}close(e){if(e?.flush){this.send({__peerData:{type:"close"}});return}this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this.provider&&(this.provider._removeConnection(this),this.provider=null),this.dataChannel&&(this.dataChannel.onopen=null,this.dataChannel.onmessage=null,this.dataChannel.onclose=null,this.dataChannel=null),this.open&&(this._open=!1,super.emit("close"))}send(e,t=!1){if(!this.open){this.emitError(x.NotOpenYet,"Connection is not open. You should listen for the `open` event before sending messages.");return}return this._send(e,t)}async handleMessage(e){let t=e.payload;switch(e.type){case O.Answer:await this._negotiator.handleSDP(e.type,t.sdp);break;case O.Candidate:await this._negotiator.handleCandidate(t.candidate);break;default:eI.warn("Unrecognized message type:",e.type,"from peer:",this.peer)}}constructor(e,t,n){super(e,t,n),this.connectionId=this.options.connectionId||eY.ID_PREFIX+eE(),this.label=this.options.label||this.connectionId,this.reliable=!!this.options.reliable,this._negotiator=new e$(this),this._negotiator.startConnection(this.options._payload||{originator:!0,reliable:this.reliable})}}eY.ID_PREFIX="dc_",eY.MAX_BUFFERED_AMOUNT=8388608;class eK extends eY{get bufferSize(){return this._bufferSize}_initializeDataChannel(e){super._initializeDataChannel(e),this.dataChannel.binaryType="arraybuffer",this.dataChannel.addEventListener("message",e=>this._handleDataMessage(e))}_bufferedSend(e){(this._buffering||!this._trySend(e))&&(this._buffer.push(e),this._bufferSize=this._buffer.length)}_trySend(e){if(!this.open)return!1;if(this.dataChannel.bufferedAmount>eY.MAX_BUFFERED_AMOUNT)return this._buffering=!0,setTimeout(()=>{this._buffering=!1,this._tryBuffer()},50),!1;try{this.dataChannel.send(e)}catch(e){return eI.error(`DC#:${this.connectionId} Error when sending:`,e),this._buffering=!0,this.close(),!1}return!0}_tryBuffer(){if(!this.open||0===this._buffer.length)return;let e=this._buffer[0];this._trySend(e)&&(this._buffer.shift(),this._bufferSize=this._buffer.length,this._tryBuffer())}close(e){if(e?.flush){this.send({__peerData:{type:"close"}});return}this._buffer=[],this._bufferSize=0,super.close()}constructor(...e){super(...e),this._buffer=[],this._bufferSize=0,this._buffering=!1}}class eX extends eK{close(e){super.close(e),this._chunkedData={}}_handleDataMessage({data:e}){let t=i(e),n=t.__peerData;if(n){if("close"===n.type){this.close();return}this._handleChunk(t);return}this.emit("data",t)}_handleChunk(e){let t=e.__peerData,n=this._chunkedData[t]||{data:[],count:0,total:e.total};if(n.data[e.n]=new Uint8Array(e.data),n.count++,this._chunkedData[t]=n,n.total===n.count){delete this._chunkedData[t];let e=function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e)n.set(t,r),r+=t.byteLength;return n}(n.data);this._handleDataMessage({data:e})}}_send(e,t){let n=o(e);if(n instanceof Promise)return this._send_blob(n);if(!t&&n.byteLength>this.chunker.chunkedMTU){this._sendChunks(n);return}this._bufferedSend(n)}async _send_blob(e){let t=await e;if(t.byteLength>this.chunker.chunkedMTU){this._sendChunks(t);return}this._bufferedSend(t)}_sendChunks(e){let t=this.chunker.chunk(e);for(let e of(eI.log(`DC#${this.connectionId} Try to send ${t.length} chunks...`),t))this.send(e,!0)}constructor(e,t,r){super(e,t,r),this.chunker=new n,this.serialization=I.Binary,this._chunkedData={}}}class eq extends eK{_handleDataMessage({data:e}){super.emit("data",e)}_send(e,t){this._bufferedSend(e)}constructor(...e){super(...e),this.serialization=I.None}}class eQ extends eK{_handleDataMessage({data:e}){let t=this.parse(this.decoder.decode(e)),n=t.__peerData;if(n&&"close"===n.type){this.close();return}this.emit("data",t)}_send(e,t){let n=this.encoder.encode(this.stringify(e));if(n.byteLength>=ex.chunkedMTU){this.emitError(x.MessageToBig,"Message too big for JSON channel");return}this._bufferedSend(n)}constructor(...e){super(...e),this.serialization=I.JSON,this.encoder=new TextEncoder,this.decoder=new TextDecoder,this.stringify=JSON.stringify,this.parse=JSON.parse}}class eZ extends eJ{get id(){return this._id}get options(){return this._options}get open(){return this._open}get socket(){return this._socket}get connections(){let e=Object.create(null);for(let[t,n]of this._connections)e[t]=n;return e}get destroyed(){return this._destroyed}get disconnected(){return this._disconnected}_createServerConnection(){let e=new eN(this._options.secure,this._options.host,this._options.port,this._options.path,this._options.key,this._options.pingInterval);return e.on(M.Message,e=>{this._handleMessage(e)}),e.on(M.Error,e=>{this._abort(E.SocketError,e)}),e.on(M.Disconnected,()=>{this.disconnected||(this.emitError(E.Network,"Lost connection to server."),this.disconnect())}),e.on(M.Close,()=>{this.disconnected||this._abort(E.SocketClosed,"Underlying socket is already closed.")}),e}_initialize(e){this._id=e,this.socket.start(e,this._options.token)}_handleMessage(e){let t=e.type,n=e.payload,r=e.src;switch(t){case O.Open:this._lastServerId=this.id,this._open=!0,this.emit("open",this.id);break;case O.Error:this._abort(E.ServerError,n.msg);break;case O.IdTaken:this._abort(E.UnavailableID,`ID "${this.id}" is taken`);break;case O.InvalidKey:this._abort(E.InvalidKey,`API KEY "${this._options.key}" is invalid`);break;case O.Leave:eI.log(`Received leave message from ${r}`),this._cleanupPeer(r),this._connections.delete(r);break;case O.Expire:this.emitError(E.PeerUnavailable,`Could not connect to peer ${r}`);break;case O.Offer:{let e=n.connectionId,t=this.getConnection(r,e);if(t&&(t.close(),eI.warn(`Offer received for existing Connection ID:${e}`)),n.type===w.Media){let i=new eW(r,this,{connectionId:e,_payload:n,metadata:n.metadata});t=i,this._addConnection(r,t),this.emit("call",i)}else if(n.type===w.Data){let i=new this._serializers[n.serialization](r,this,{connectionId:e,_payload:n,metadata:n.metadata,label:n.label,serialization:n.serialization,reliable:n.reliable});t=i,this._addConnection(r,t),this.emit("connection",i)}else{eI.warn(`Received malformed connection type:${n.type}`);return}for(let n of this._getMessages(e))t.handleMessage(n);break}default:{if(!n){eI.warn(`You received a malformed message from ${r} of type ${t}`);return}let i=n.connectionId,o=this.getConnection(r,i);o&&o.peerConnection?o.handleMessage(e):i?this._storeMessage(i,e):eI.warn("You received an unrecognized message:",e)}}}_storeMessage(e,t){this._lostMessages.has(e)||this._lostMessages.set(e,[]),this._lostMessages.get(e).push(t)}_getMessages(e){let t=this._lostMessages.get(e);return t?(this._lostMessages.delete(e),t):[]}connect(e,t={}){if(t={serialization:"default",...t},this.disconnected){eI.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect, or call reconnect on this peer if you believe its ID to still be available."),this.emitError(E.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}let n=new this._serializers[t.serialization](e,this,t);return this._addConnection(e,n),n}call(e,t,n={}){if(this.disconnected){eI.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect."),this.emitError(E.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}if(!t){eI.error("To call a peer, you must provide a stream from your browser's `getUserMedia`.");return}let r=new eW(e,this,{...n,_stream:t});return this._addConnection(e,r),r}_addConnection(e,t){eI.log(`add connection ${t.type}:${t.connectionId} to peerId:${e}`),this._connections.has(e)||this._connections.set(e,[]),this._connections.get(e).push(t)}_removeConnection(e){let t=this._connections.get(e.peer);if(t){let n=t.indexOf(e);-1!==n&&t.splice(n,1)}this._lostMessages.delete(e.connectionId)}getConnection(e,t){let n=this._connections.get(e);if(!n)return null;for(let e of n)if(e.connectionId===t)return e;return null}_delayedAbort(e,t){setTimeout(()=>{this._abort(e,t)},0)}_abort(e,t){eI.error("Aborting!"),this.emitError(e,t),this._lastServerId?this.disconnect():this.destroy()}destroy(){this.destroyed||(eI.log(`Destroy peer with ID:${this.id}`),this.disconnect(),this._cleanup(),this._destroyed=!0,this.emit("close"))}_cleanup(){for(let e of this._connections.keys())this._cleanupPeer(e),this._connections.delete(e);this.socket.removeAllListeners()}_cleanupPeer(e){let t=this._connections.get(e);if(t)for(let e of t)e.close()}disconnect(){if(this.disconnected)return;let e=this.id;eI.log(`Disconnect peer with ID:${e}`),this._disconnected=!0,this._open=!1,this.socket.close(),this._lastServerId=e,this._id=null,this.emit("disconnected",e)}reconnect(){if(this.disconnected&&!this.destroyed)eI.log(`Attempting reconnection to server with ID ${this._lastServerId}`),this._disconnected=!1,this._initialize(this._lastServerId);else if(this.destroyed)throw Error("This peer cannot reconnect to the server. It has already been destroyed.");else if(this.disconnected||this.open)throw Error(`Peer ${this.id} cannot reconnect because it is not disconnected from the server!`);else eI.error("In a hurry? We're still trying to make the initial connection!")}listAllPeers(e=e=>{}){this._api.listAllPeers().then(t=>e(t)).catch(e=>this._abort(E.ServerError,e))}constructor(e,t){let n;if(super(),this._serializers={raw:eq,json:eQ,binary:eX,"binary-utf8":eX,default:eX},this._id=null,this._lastServerId=null,this._destroyed=!1,this._disconnected=!1,this._open=!1,this._connections=new Map,this._lostMessages=new Map,e&&e.constructor==Object?t=e:e&&(n=e.toString()),t={debug:0,host:ex.CLOUD_HOST,port:ex.CLOUD_PORT,path:"/",key:eZ.DEFAULT_KEY,token:ex.randomToken(),config:ex.defaultConfig,referrerPolicy:"strict-origin-when-cross-origin",serializers:{},...t},this._options=t,this._serializers={...this._serializers,...this.options.serializers},"/"===this._options.host&&(this._options.host=window.location.hostname),this._options.path&&("/"!==this._options.path[0]&&(this._options.path="/"+this._options.path),"/"!==this._options.path[this._options.path.length-1]&&(this._options.path+="/")),void 0===this._options.secure&&this._options.host!==ex.CLOUD_HOST?this._options.secure=ex.isSecure():this._options.host==ex.CLOUD_HOST&&(this._options.secure=!0),this._options.logFunction&&eI.setLogFunction(this._options.logFunction),eI.logLevel=this._options.debug||0,this._api=new eH(t),this._socket=this._createServerConnection(),!ex.supports.audioVideo&&!ex.supports.data){this._delayedAbort(E.BrowserIncompatible,"The current browser does not support WebRTC");return}if(n&&!ex.validateId(n)){this._delayedAbort(E.InvalidID,`ID "${n}" is invalid`);return}n?this._initialize(n):this._api.retrieveId().then(e=>this._initialize(e)).catch(e=>this._abort(E.ServerError,e))}}eZ.DEFAULT_KEY="peerjs",window.peerjs={Peer:eZ,util:ex},window.Peer=eZ})();</script>
 <script>
 /* =========================================================
-   СНЕЖКИ v1.7.1
+   СНЕЖКИ v1.8.0
    ========================================================= */
-const GAME_VERSION='1.7.1';
+const GAME_VERSION='1.8.0';
 
 /* =========================================================
    ЯЗЫК. Русский текст в коде — это и есть ключ; EN — его перевод.
    T('Волна {n}',{n:3}) подставляет значения. Чего нет в словаре, остаётся по-русски.
    ========================================================= */
 const EN={
+  'Для всей команды':'For the whole team',
+  'Во весь экран':'Full screen',
+  'Игра на весь экран на iPhone':'Full screen on iPhone',
+  'Нажмите «Поделиться» внизу Safari':'Tap Share in Safari',
+  'Выберите «На экран „Домой“»':'Choose Add to Home Screen',
+  'Запускайте игру с нового значка':'Start the game from the new icon',
+  'Понятно':'Got it',
+  'Помощь в прицеливании':'Aim assist',
+  'Чуть доводит прицел до противника, которого вы и так видите.':'Nudges your aim toward an opponent you can already see.',
+  'Кадров в секунду':'Frames per second',
+  '30 греет телефон меньше и бережёт заряд.':'30 keeps the phone cooler and saves battery.',
   'Отправить ссылку':'Send a link',
   'QR-код':'QR code',
   'Наведите на код камеру телефона. Игра откроется сразу в этой комнате.':'Point a phone camera at the code. The game opens right in this room.',
@@ -533,8 +554,8 @@ const EN_NAMES={'Снеговик':'Frosty','Морозко':'Jack Frost','Вь�
 /* Справка: строки идут в том же порядке, что и пункты в разметке */
 const EN_HELP={ heads:['Computer','Phone','Modes','Classes','Cover and snowballs','Maps','Weather','Events','Bonuses','Score','Playing with friends'], items:[
   '<b>WASD</b> or arrow keys: move','<b>Mouse</b>: aim. Hold the button or Space to wind up, release to throw','<b>E</b>, Shift or right click: class ability','<b>1–0</b>: emotes and phrases, <b>Q</b>: show them all','<b>Esc</b>: pause, <b>M</b>: sound',
-  '<b>Left half of the screen</b>: move','<b>Right half</b>: drag to aim and wind up, release to throw','<b>Round button</b> on the right: class ability, the bubble next to it opens emotes','<b>Quick tap</b> on the right: turn without throwing',
-  '<b>Classic</b>: knock out every opponent, first to 3 wins','<b>King of the Hill</b>: hold the circle for 20 seconds in total. Your team keeps its progress. After 3 minutes the team with more wins','<b>Capture the Flag</b>: first to 3 captures. You run 10% slower with the flag','<b>Free for All</b>: everyone for themselves, first to 15 frags','<b>Defense</b>: protect the tree from waves together with friends or bots. The Frost King comes with wave 5 and the Glutton Stove, who wants the tree for firewood, with wave 10. After that they take turns. A circle lights up on the ground before a boss strikes: get out of it. After each wave pick one of three upgrades. After you return to the fight, nothing can hurt you for 1.5 seconds',
+  '<b>Left half of the screen</b>: move','<b>Right half</b>: drag to aim and wind up, release to throw. Changed your mind? Move the finger back to the centre and let go','<b>Round button</b> at the bottom right: class ability, the smiley at the top left opens emotes','<b>Quick tap</b> on the right: throw at the nearest opponent you can see',
+  '<b>Classic</b>: knock out every opponent, first to 3 wins','<b>King of the Hill</b>: hold the circle for 20 seconds in total. Your team keeps its progress. After 3 minutes the team with more wins','<b>Capture the Flag</b>: first to 3 captures. You run 10% slower with the flag','<b>Free for All</b>: everyone for themselves, first to 15 frags','<b>Defense</b>: protect the tree from waves together with friends or bots. The Frost King comes with wave 5 and the Glutton Stove, who wants the tree for firewood, with wave 10. After that they take turns. A circle lights up on the ground before a boss strikes: get out of it. After each wave pick one of three upgrades. From wave 6 a green bauble appears: pick it up to heal the tree. After you return to the fight, nothing can hurt you for 1.5 seconds',
   '<b>Sniper</b>: 85 health, throws 25% farther. The piercing throw goes through shields and the bucket','<b>Tank</b>: 140 health, slow. Bucket guard stops every snowball except piercing ones for 2.5 seconds','<b>Scout</b>: 75 health, 25% faster. The dash crosses chasms and holes in the ice','<b>Engineer</b>: 95 health, first aid heals 30% more. Builds a snow wall for 12 seconds',
   '<b>Snow and ice</b> crumble from hits and falling ice, and build up again after 30 seconds. <b>Rock</b> always stands','<b>Snowball supply</b> is turned on in the rules: five snowballs, and you make new ones while standing still',
   '<b>Meadow</b>: campfires heal you','<b>River</b>: the ice is slippery and cracks, especially under a crowd. There is no way out of a hole','<b>Cave</b>: it is dark and icicles fall. Hit a crystal to light it up for 5 seconds','<b>Desert</b>: slippery everywhere, and tumbleweeds knock you over','<b>Canyon</b>: a chasm with bridges that sometimes collapse. If you fall, you are out, and the frag goes to whoever hit you in the last 3 seconds. A flag you carried returns to base','<b>Night Field</b>: you cannot see far until the northern lights appear',
@@ -758,6 +779,8 @@ const Sound=(function(){
     out(o,t,me){ hiss(o,t,{type:'lowpass',f:1400,f2:180,v:0.6,dur:0.4}); grit(o,t+0.05,0.6,1000,0.3,0.7); if(me) [392,330,262,196].forEach((f,i)=>tone(o,t+i*0.11,{type:'triangle',f,v:0.24,dur:0.26})); },
     kill(o,t){ tone(o,t,{type:'triangle',f:660,v:0.2,dur:0.12}); tone(o,t+0.08,{type:'triangle',f:990,v:0.22,dur:0.2}); },
     stomp(o,t){ tone(o,t,{f:120,f2:30,v:0.85,dur:0.6}); hiss(o,t,{type:'lowpass',f:1400,f2:140,v:0.7,dur:0.5}); for(let i=0;i<6;i++) tone(o,t+0.06+i*0.05,{f:rnd(1400,3600),v:0.08,dur:0.16}); },
+    treethrow(o,t){ hiss(o,t,{type:'bandpass',f:900,f2:2600,q:.8,v:0.28,dur:0.16}); hiss(o,t+0.05,{type:'highpass',f:3800,v:0.1,dur:0.25}); },
+    heal(o,t){ [392,523,659,784].forEach((f,i)=>tone(o,t+i*0.08,{f,v:0.15,dur:0.3})); },
     warn(o,t){ for(const d of [0,0.22]) tone(o,t+d,{f:330,f2:240,v:0.2,dur:0.18}); },
     perk(o,t){ [523,659,784].forEach((f,i)=>tone(o,t+i*0.07,{f,v:0.16,dur:0.22})); },
     fall(o,t){ tone(o,t,{f:900,f2:130,v:0.26,dur:0.75,att:0.03}); hiss(o,t+0.55,{type:'lowpass',f:500,f2:120,v:0.4,dur:0.35}); },
@@ -803,7 +826,7 @@ const Sound=(function(){
   function brass(o,t,f,v,dur){ const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(f*1.5,t); lp.frequency.linearRampToValueAtTime(f*5,t+0.05); lp.frequency.linearRampToValueAtTime(f*2.5,t+dur); lp.connect(o); for(const d of [-6,6]) tone(lp,t,{type:'sawtooth',f,det:d,v:v*0.6,dur:dur+0.08,att:0.025}); }
 
   /* ---------- ГОТОВЫЕ ЗАПИСИ ЭФФЕКТОВ ---------- */
-  const LEN={boom:1.2,stomp:1.1,warn:.7,perk:.7,roll:1.1,win:2.6,avalanche:3.8,aurora:3.4,bell:2,capture:1.9,lose:1.9,crystal:1.6,horn:1.3,unlock:1.4,fall:1.2,out:1,flag:.9,round:1.1,pickup:1,splash:.9};
+  const LEN={treethrow:.5,heal:.8,boom:1.2,stomp:1.1,warn:.7,perk:.7,roll:1.1,win:2.6,avalanche:3.8,aurora:3.4,bell:2,capture:1.9,lose:1.9,crystal:1.6,horn:1.3,unlock:1.4,fall:1.2,out:1,flag:.9,round:1.1,pickup:1,splash:.9};
   const OFTEN=['pew','step','throw','splat','hit','click','crumble','out','kill','block','pickup','dash','break','stepice','stepwood'];     // этим — по три варианта, чтобы не звучали одинаково
   const bank=new Map(), queue=[]; let busy=false;
   const keyOf=(name,me)=>name+((name==='hit'||name==='out')&&me?'!':'')+(S.map==='cave'&&S.screen==='playing'?'~':'');
@@ -1029,6 +1052,7 @@ const Sound=(function(){
 function fx(name,x,y,who){
   if(!PRIVATE_FX[name]||who===S.myId) Sound.play(name,x,y,who===S.myId);
   if(who&&who===S.myId) Touch.feel(name);
+  treeFx(name,x,y);
   if(S.net.isHost&&S.net.connected&&S.fxQueue.length<24) S.fxQueue.push([name,x===undefined?null:Math.round(x),x===undefined?null:Math.round(y),who||0]);
 }
 const wakeAudio=()=>Sound.init();
@@ -1606,7 +1630,7 @@ const SaveBox={
    ========================================================= */
 /* Полный экран. Браузер разрешает его только в ответ на касание или нажатие */
 const Screen={
-  cfg:{full:false,turn:'any',ping:true,buzz:true,lefty:false,btn:1,btnY:62}, note:'', left:false,
+  cfg:{full:false,turn:'any',ping:true,buzz:true,lefty:false,btn:1,btnY:5,assist:true,fps30:false}, note:'', left:false,
   el:document.documentElement,
   get can(){ const e=this.el; return !!(e.requestFullscreen||e.webkitRequestFullscreen)&&document.fullscreenEnabled!==false; },
   on:()=>!!(document.fullscreenElement||document.webkitFullscreenElement),
@@ -1624,7 +1648,7 @@ const Screen={
   exit(){ if(this.on()) (document.exitFullscreen||document.webkitExitFullscreen).call(document); },
   /* Вышел сам — не разворачиваем насильно до следующего матча */
   changed(){ if(!Screen.on()){ Screen.left=true; if(S.screen==='playing'&&!S.paused&&!S.net.connected) togglePause(); } resize(); syncPrefs(); },
-  load(){ const d=Store.d.screen||{}; this.cfg.full=typeof d.full==='boolean'?d.full:isTouchDevice; for(const k of ['ping','buzz','lefty']) if(typeof d[k]==='boolean') this.cfg[k]=d[k]; if(d.btn>=.7&&d.btn<=1.5) this.cfg.btn=d.btn; if(d.btnY>=20&&d.btnY<=76) this.cfg.btnY=d.btnY; Touch.apply(); if(['any','landscape','portrait'].includes(d.turn)) this.cfg.turn=d.turn; }
+  load(){ const d=Store.d.screen||{}; this.cfg.full=typeof d.full==='boolean'?d.full:isTouchDevice; for(const k of ['ping','buzz','lefty','assist','fps30']) if(typeof d[k]==='boolean') this.cfg[k]=d[k]; if(d.btn>=.7&&d.btn<=1.5) this.cfg.btn=d.btn; if(d.btnY>=5&&d.btnY<=76&&d.btnY!==62) this.cfg.btnY=d.btnY; Touch.apply(); if(['any','landscape','portrait'].includes(d.turn)) this.cfg.turn=d.turn; }
 };
 for(const n of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(n,Screen.changed);
 for(const n of ['click','touchend']) document.addEventListener(n,()=>{ if(Screen.cfg.full&&!Screen.left&&S.screen==='playing'&&!Screen.on()) Screen.enter(); });
@@ -1656,8 +1680,10 @@ const PREFS=[
     { kind:'choice', get label(){ return T('Положение телефона'); }, show:()=>Screen.can&&isTouchDevice&&Screen.cfg.full, opts:()=>[{v:'any',label:T('Как держу')},{v:'landscape',label:T('Боком')},{v:'portrait',label:T('Прямо')}], get:()=>Screen.cfg.turn, set:v=>{ Screen.set({turn:v}); Screen.enter(); } },
     { kind:'node', show:()=>isTouchDevice, build:()=>Touch.preview() },
     { kind:'range', get label(){ return T('Размер кнопок'); }, show:()=>isTouchDevice, get:()=>(Screen.cfg.btn-.7)/.8*100, set:v=>Screen.set({btn:.7+v/100*.8}) },
-    { kind:'range', get label(){ return T('Высота кнопок'); }, show:()=>isTouchDevice, get:()=>(Screen.cfg.btnY-20)/56*100, set:v=>Screen.set({btnY:20+v/100*56}) },
+    { kind:'range', get label(){ return T('Высота кнопок'); }, show:()=>isTouchDevice, get:()=>(Screen.cfg.btnY-5)/71*100, set:v=>Screen.set({btnY:5+v/100*71}) },
     { kind:'choice', get label(){ return T('Бросок и кнопки'); }, show:()=>isTouchDevice, opts:()=>[{v:false,label:T('Справа')},{v:true,label:T('Слева')}], get:()=>Screen.cfg.lefty, set:v=>Screen.set({lefty:v}) },
+    { kind:'choice', get label(){ return T('Помощь в прицеливании'); }, show:()=>isTouchDevice, opts:()=>yesNo, get:()=>Screen.cfg.assist, set:v=>Screen.set({assist:v}), note:()=>T('Чуть доводит прицел до противника, которого вы и так видите.') },
+    { kind:'choice', get label(){ return T('Кадров в секунду'); }, show:()=>isTouchDevice, opts:()=>[{v:false,label:'60'},{v:true,label:'30'}], get:()=>Screen.cfg.fps30, set:v=>Screen.set({fps30:v}), note:()=>T('30 греет телефон меньше и бережёт заряд.') },
     { kind:'choice', get label(){ return T('Вибрация'); }, show:()=>isTouchDevice, opts:()=>yesNo, get:()=>Screen.cfg.buzz, set:v=>{ Screen.set({buzz:v}); Touch.feel('hit'); }, note:()=>Touch.canBuzz()?T('Когда попали в вас, выбили вас или выбили вы.'):T('Этот браузер не умеет вибрировать. На iPhone так у всех браузеров.') },
     { kind:'choice', get label(){ return T('Показывать ФПС'); }, opts:()=>yesNo, get:()=>RT.cfg.fps, set:v=>setGfx({fps:v}), note:()=>T('Сколько кадров в секунду рисует игра. 60 — плавно, меньше 30 — заметны рывки.') },
     { kind:'choice', get label(){ return T('Показывать пинг'); }, opts:()=>yesNo, get:()=>Screen.cfg.ping, set:v=>Screen.set({ping:v}), note:()=>T('Задержка связи, только в игре по сети. До 80 мс незаметна.') },
@@ -1799,8 +1825,22 @@ function teamName(t){
 /* ---------- CANVAS ---------- */
 const cvs=$('#game'), ctx=cvs.getContext('2d');
 let view={scale:1,ox:0,oy:0};
+const isTouchDevice=(('ontouchstart' in window)||navigator.maxTouchPoints>0) &&
+  (!window.matchMedia || window.matchMedia('(pointer:coarse)').matches);
+/* ---------- НАГРУЗКА ----------
+   Телефону хватает 60 кадров и двойной чёткости: больше глаз не видит, а греется он заметно сильнее. */
+const Load={ next:0, q:2, slow:0,
+  limit(){ if(S.screen==='playing'&&!S.paused) return isTouchDevice?(Screen.cfg.fps30?30:60):0; return S.paused?15:isTouchDevice?30:60; },
+  skip(now){ const L=this.limit(); if(!L) return false; if(now<this.next-2) return true; this.next=Math.max(this.next+1000/L,now+500/L); return false; },
+  /* Если телефон не тянет — сами снижаем чёткость на ступень, а не ждём, пока он нагреется */
+  watch(ms){ if(!isTouchDevice||S.screen!=='playing'||S.paused||document.hidden) return; const want=1000/this.limit(); this.slow=ms>want*1.35?this.slow+1:Math.max(0,this.slow-.35); if(this.slow>70&&this.q>1.25){ this.q=Math.max(1.25,this.q-.25); this.slow=0; resize(); } }
+};
+const pxRatio=()=>Math.min(window.devicePixelRatio||1,isTouchDevice?Load.q:2);
+/* Свечение фонаря или костра: один раз нарисовать и дальше только растягивать */
+const glows={};
+function glow(x,y,r,rgb,al){ const k=rgb; let cv=glows[k]; if(!cv){ cv=glows[k]=document.createElement('canvas'); cv.width=cv.height=96; const c=cv.getContext('2d'), g=c.createRadialGradient(48,48,0,48,48,48); g.addColorStop(0,`rgba(${rgb},1)`); g.addColorStop(1,`rgba(${rgb},0)`); c.fillStyle=g; c.fillRect(0,0,96,96); } const p=ctx.globalAlpha; ctx.globalAlpha=p*al; ctx.drawImage(cv,x-r,y-r,r*2,r*2); ctx.globalAlpha=p; }
 function resize(){
-  const dpr=window.devicePixelRatio||1;
+  const dpr=pxRatio();
   if(cvs.width===Math.floor(window.innerWidth*dpr)&&cvs.height===Math.floor(window.innerHeight*dpr)) return;
   cvs.width=Math.floor(window.innerWidth*dpr);
   cvs.height=Math.floor(window.innerHeight*dpr);
@@ -1819,8 +1859,9 @@ function computeView(){
     const tx = me ? me.x : ARENA.w/2;
     const ty = me ? me.y : ARENA.h/2;
     if(view.camX === undefined){ view.camX = tx; view.camY = ty; }
-    view.camX += (tx - view.camX) * 0.12;
-    view.camY += (ty - view.camY) * 0.12;
+    const ahead=me&&me.alive&&mobileInput.held&&!mobileInput.stop?Math.min(cw,ch)*.2/sc:0, ax=tx+(ahead?Math.cos(me.angle)*ahead:0), ay=ty+(ahead?Math.sin(me.angle)*ahead:0);      // целишься — камера смотрит туда же
+    view.camX += (ax - view.camX) * 0.1;
+    view.camY += (ay - view.camY) * 0.1;
     view.ox = cw/2 - view.camX * sc;
     view.oy = ch/2 - view.camY * sc;
     // у края арены камера показывает немного опушки
@@ -1839,8 +1880,6 @@ const keys={};
 let mouseX=0,mouseY=0,lastMouseMove=-9999;
 let lmbDown=false;
 // ноутбук с сенсорным экраном — это не телефон: смотрим на ОСНОВНОЙ способ ввода
-const isTouchDevice=(('ontouchstart' in window)||navigator.maxTouchPoints>0) &&
-  (!window.matchMedia || window.matchMedia('(pointer:coarse)').matches);
 window.addEventListener('keydown',e=>{
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
   if(e.code==='Escape' && S.screen==='playing'){ e.preventDefault(); togglePause(); return; }
@@ -1872,7 +1911,8 @@ function pressAbility(){
 }
 const mobileInput={
   mx:0,my:0,c:false, aimX:0,aimY:0,aimActive:false,
-  aimLockAngle:null, aimHoldStart:0, aimReleased:false, aimReleaseTime:0
+  aimLockAngle:null, aimHoldStart:0, aimReleased:false, aimReleaseTime:0,
+  held:false, stop:false, tap:null, cancel:false
 };
 const JOY_MAX=55;
 (function setupMobile(){
@@ -1885,12 +1925,13 @@ const JOY_MAX=55;
   function applyJoy(dx,dy){
     const nx=dx/JOY_MAX, ny=dy/JOY_MAX;
     if(Math.hypot(nx,ny)<0.12){ mobileInput.mx=0; mobileInput.my=0; return; }
-    mobileInput.mx=nx; mobileInput.my=ny;
+    const f=Math.min(1,Math.hypot(nx,ny)/.72)/Math.hypot(nx,ny); mobileInput.mx=nx*f; mobileInput.my=ny*f;      // полный ход раньше края
   }
   function setAimK(dx,dy){ aimKnob.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`; }
   function applyAim(dx,dy){
     const nx=dx/JOY_MAX, ny=dy/JOY_MAX;
-    if(Math.hypot(nx,ny)<0.15){ mobileInput.aimActive=false; return; }
+    const r=Math.hypot(nx,ny), back=mobileInput.held&&r<.3; mobileInput.stop=back; aimKnob.classList.toggle('stop',back);      // вернул палец в середину — передумал
+    if(r<0.2||back) return; mobileInput.held=true;
     mobileInput.aimX=nx; mobileInput.aimY=ny; mobileInput.aimActive=true;
   }
   const hideHint=c=>{ mc.querySelector('.touch-hint.'+c).style.opacity=0; };   // подсказка нужна до первого касания
@@ -1908,7 +1949,7 @@ const JOY_MAX=55;
       if(t.identifier!==jid) continue;
       let dx=t.clientX-jox, dy=t.clientY-joy;
       const d=Math.hypot(dx,dy);
-      if(d>JOY_MAX){ dx=dx/d*JOY_MAX; dy=dy/d*JOY_MAX; }
+      if(d>JOY_MAX){ dx=dx/d*JOY_MAX; dy=dy/d*JOY_MAX; jox=t.clientX-dx; joy=t.clientY-dy; joyBase.style.left=jox+'px'; joyBase.style.top=joy+'px'; }      // круг идёт за пальцем: развернуться можно сразу
       setK(dx,dy); applyJoy(dx,dy); break;
     }
   },{passive:false});
@@ -1928,7 +1969,7 @@ const JOY_MAX=55;
     aid=t.identifier; aox=t.clientX; aoy=t.clientY;
     aimBase.style.left=t.clientX+'px'; aimBase.style.top=t.clientY+'px';
     aimBase.style.opacity='1'; aimKnob.style.opacity='1';
-    setAimK(0,0); applyAim(0,0);
+    mobileInput.held=mobileInput.stop=false; mobileInput.tap=null; setAimK(0,0); applyAim(0,0);
     mobileInput.aimHoldStart=performance.now(); mobileInput.aimReleased=false;
   },{passive:false});
   aimZone.addEventListener('touchmove',e=>{
@@ -1946,6 +1987,8 @@ const JOY_MAX=55;
     for(const t of e.changedTouches){
       if(t.identifier!==aid) continue;
       aid=null; aimBase.style.opacity='0'; aimKnob.style.opacity='0'; setAimK(0,0);
+      if(!mobileInput.held&&performance.now()-mobileInput.aimHoldStart<260) mobileInput.tap={t:0};      // короткое касание — бросок в ближайшего
+      if(mobileInput.stop) mobileInput.cancel=true; mobileInput.held=mobileInput.stop=false; aimKnob.classList.remove('stop');
       mobileInput.aimActive=false; mobileInput.aimReleased=true;
       mobileInput.aimReleaseTime=performance.now()-mobileInput.aimHoldStart;
       break;
@@ -2926,13 +2969,7 @@ function drawAliveCount(t,x,y){
 }
 
 /* ---------- KILLFEED ---------- */
-function addKillfeedRaw(kn,kt,vn,vt,fell){
-  const k={id:++S.killfeedId,killerName:kn,killerTeam:kt,victimName:vn,victimTeam:vt,fell:!!fell};
-  S.killfeed.push(k);
-  if(S.killfeed.length>5) S.killfeed.shift();
-  setTimeout(()=>{ const i=S.killfeed.indexOf(k); if(i>=0){ S.killfeed.splice(i,1); renderKillfeed(); } },6000);
-  renderKillfeed();
-}
+function addKillfeedRaw(){}      // список выбываний убран: мешал обзору. Сообщения о связи и фразы идут через addNotice
 function addKillfeed(a,v,fell){ addKillfeedRaw(a?a.name:'', a?a.team:-1, v.name, v.team, fell); }
 function renderKillfeed(){
   const el=$('#killfeed');
@@ -3181,12 +3218,21 @@ function offerPerks(){
   }
   if(ask) S.wave.t=PERK_TIME;
 }
+/* Карточка дошла до предела, пока кто-то думал: меняем её на другую, чтобы выбор не пропал */
+function swapMaxed(k){
+  for(const e of waveDefenders()){
+    if(!e.offer||!e.offer.includes(k)) continue;
+    const pool=PERK_KEYS.filter(q=>!e.offer.includes(q)&&perkLevel(e,q)<PERK_MAX&&(!PERKS[q].when||PERKS[q].when()));
+    e.offer=e.offer.map(q=>q===k?pool[Math.floor(Math.random()*pool.length)]:q).filter(Boolean); if(!e.offer.length) e.offer=null;
+  }
+}
 /* Решает хост: гость только просит */
 function takePerk(e,k){
   if(!e||!e.offer||!e.offer.includes(k)) return false;
   e.offer=null; if(perkLevel(e,k)>=PERK_MAX) return false;
   if(PERKS[k].shared){ S.tree.perks[k]=treePerk(k)+1; if(k==='spruce') S.tree.hp=Math.min(treeMax(),S.tree.hp+TREE_HP*.25); }
   else { (e.perks=e.perks||{})[k]=pk(e,k)+1; if(k==='coat'){ e.maxHP=getMaxHP(e); if(e.alive) e.hp=Math.min(e.maxHP,e.hp+20); } if(k==='pocket') e.ammo=ammoMax(e); }
+  if(PERKS[k].shared&&perkLevel(e,k)>=PERK_MAX) swapMaxed(k);
   if(e.alive) fx('perk',e.x,e.y,e.id);
   if(S.wave.phase==='break'&&!waveDefenders().some(x=>x.offer)) S.wave.t=Math.min(S.wave.t,3.5);      // все выбрали — не ждём
   return true;
@@ -3206,14 +3252,14 @@ function updatePerks(dt){
   const x=ARENA.w/2, y=ARENA.h/2, o=S.obstacles.find(q=>q.kind==='tree'), t=S.entities.filter(e=>e.raider&&e.alive&&!e.falling&&dist(e.x,e.y,x,y)<560&&hasLOS(x,y,e.x,e.y,0,true)).sort((a,b)=>dist(a.x,a.y,x,y)-dist(b.x,b.y,x,y))[0];
   S.tree.gun=t?2.4/g:.3; if(!t) return;
   const d=dist(t.x,t.y,x,y), fly=ballFlightTime(d,.7,1), a=Math.atan2(t.y+t.vy*fly*.8-y,t.x+t.vx*fly*.8-x), r0=(o?o.r:30)+12, sp=BALL_BASE+.7*BALL_SPREAD;
-  S.balls.push({x:x+Math.cos(a)*r0,y:y+Math.sin(a)*r0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,team:0,owner:'tree',power:.5,r:8,life:BALL_LIFE,ice:false,pierce:false,gun:true,flat:20}); fx('pew',x,y);
+  S.balls.push({x:x+Math.cos(a)*r0,y:y+Math.sin(a)*r0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,team:0,owner:'tree',power:.5,r:8,life:BALL_LIFE,ice:false,pierce:false,gun:true,flat:20}); fx('treethrow',x+Math.cos(a)*r0,y+Math.sin(a)*r0);
 }
 /* Панель выбора. Перерисовывается, только когда меняется предложение */
 let perkKey='', perkOpened=0;
 function paintPerks(){
   const el=$('#perkPanel'), me=S.entities.find(e=>e.id===S.myId), show=S.mode==='waves'&&S.screen==='playing'&&!S.paused&&!S.menuOpen&&!!me&&!!me.offer&&!S.matchOver;
-  const key=show?LANG+me.offer.join()+PERK_KEYS.map(k=>perkLevel(me,k)).join(''):''; if(key===perkKey) return; perkKey=key; if(show&&!el.classList.contains('open')) perkOpened=performance.now(); el.classList.toggle('open',show); if(!show) return;
-  el.innerHTML=`<h3>${T('Выберите улучшение')}</h3><div class="row">${me.offer.map((k,i)=>{ const p=PERKS[k], n=perkLevel(me,k); return `<button type="button" data-i="${i}" style="--c:${p.color}">${isTouchDevice?'':`<kbd>${i+1}</kbd>`}<i>${icon(p.icon)}</i><b>${p.name}</b><span>${p.text}</span><small aria-label="${T('Уровень {a} из {b}',{a:n+1,b:PERK_MAX})}">${[0,1,2].map(j=>`<em class="${j<n?'has':j===n?'new':''}"></em>`).join('')}</small></button>`; }).join('')}</div>`;
+  const key=show?LANG+me.offer.join()+PERK_KEYS.map(k=>perkLevel(me,k)).join(''):''; if(key===perkKey) return; perkKey=key; if(show&&!el.classList.contains('open')) perkOpened=performance.now(); el.classList.toggle('open',show); document.body.classList.toggle('picking',show); if(!show) return;
+  el.innerHTML=`<h3>${T('Выберите улучшение')}</h3><div class="row">${me.offer.map((k,i)=>{ const p=PERKS[k], n=perkLevel(me,k); return `<button type="button" data-i="${i}" style="--c:${p.color}">${isTouchDevice?'':`<kbd>${i+1}</kbd>`}<i>${icon(p.icon)}</i><b>${p.name}</b><span>${p.text}</span>${p.shared?`<u>${T('Для всей команды')}</u>`:''}<small aria-label="${T('Уровень {a} из {b}',{a:n+1,b:PERK_MAX})}">${[0,1,2].map(j=>`<em class="${j<n?'has':j===n?'new':''}"></em>`).join('')}</small></button>`; }).join('')}</div>`;
 }
 /* ---------- ПРИЁМЫ БОССОВ ----------
    S.hazards: {k:'stomp'|'ember'|'puddle', x,y,r, t — осталось, max, sx,sy — откуда летит, by}
@@ -3640,7 +3686,8 @@ const PICKUP_TYPES=[
   {key:'speed',icon:'bolt',color:'#8e57c2'},
   {key:'shield',icon:'shield',color:'#e8962e'},
   {key:'med',icon:'heart',color:'#e2483d'},
-  ...GUN_KEYS.map(key=>({key,icon:GUNS[key].icon,color:GUNS[key].color,gun:true}))
+  ...GUN_KEYS.map(key=>({key,icon:GUNS[key].icon,color:GUNS[key].color,gun:true})),
+  {key:'sap',icon:'tree',color:'#2f9e62',tree:true}
 ];
 function applyPickup(e,pu){
   const bm=getBonusMul(e);
@@ -3650,13 +3697,25 @@ function applyPickup(e,pu){
     case 'speed': e.speedBoostUntil=S.gameTime+3; break;
     case 'shield': e.shieldActive=true; break;
     case 'med': e.hp=Math.min(getMaxHP(e), e.hp+30*bm); break;
+    case 'sap': S.tree.hp=Math.min(treeMax(),S.tree.hp+TREE_HP*SAP_HEAL); fx('heal',pu.x,pu.y); break;
   }
   if(e.isBot) e.pickupTarget=null;
+}
+const SAP_WAVE=6, SAP_HEAL=.12;
+function treeFx(name,x,y){
+  if(name==='treethrow') treeThrow(x,y);
+  if(name==='heal'){ S.treeHeal=1.6; for(let i=0;i<22;i++){ const k=i/22, tx=ARENA.w/2, ty=ARENA.h/2-20; S.particles.push({x:x+(tx-x)*k*.5+rand(-8,8),y:y+(ty-y)*k*.5+rand(-8,8),vx:(tx-x)*1.1,vy:(ty-y)*1.1-20,life:.5+k*.35,max:.85,r:rand(2.5,5),c:i%3?'#5fd08a':'#ffe08a'}); } }
+}
+/* Поздние волны: шишка с живой водой лечит ёлку. Появляется, только когда ёлке правда нужна помощь */
+function updateSap(dt){
+  if(S.mode!=='waves'||S.wave.n<SAP_WAVE||S.wave.phase!=='fight'||S.tree.hp<=0||S.pickups.some(p=>p.type==='sap')) return;
+  S.sapT=(S.sapT===undefined?6:S.sapT)-dt; if(S.sapT>0||S.tree.hp>treeMax()*.75) return;
+  for(let i=0;i<40;i++){ const a=rand(0,6.28), d=rand(230,430), x=ARENA.w/2+Math.cos(a)*d, y=ARENA.h/2+Math.sin(a)*d*.8; if(x<90||y<90||x>ARENA.w-90||y>ARENA.h-90||nearCanyon(x,y,24)||S.obstacles.some(o=>dist(x,y,o.x,o.y)<o.r+40)) continue; S.pickups.push({id:++S.pickupId,x,y,type:'sap',bobPhase:rand(0,6.28),spawnT:S.gameTime}); S.sapT=rand(20,28); return; }
 }
 function updatePickups(dt){
   if(S.tutorial) return;
   if(!(S.net.isHost || !S.net.connected)) return;
-  S.pickupTimer-=dt;
+  S.pickupTimer-=dt; updateSap(dt);
   const waves=S.mode==='waves';
   if(S.pickupTimer<=0 && S.pickups.length<(waves?5:4)){
     S.pickupTimer=waves?rand(6,10):rand(8,14);
@@ -3672,7 +3731,7 @@ function updatePickups(dt){
         if(x<240 && y>ARENA.h/2-200 && y<ARENA.h/2+200) continue;
         if(x>ARENA.w-240 && y>ARENA.h/2-200 && y<ARENA.h/2+200) continue;
       }
-      const gift=waves&&Math.random()<0.55, pool=PICKUP_TYPES.filter(q=>!!q.gun===gift), t=pool[Math.floor(Math.random()*pool.length)];
+      const gift=waves&&Math.random()<0.55, pool=PICKUP_TYPES.filter(q=>!q.tree&&!!q.gun===gift), t=pool[Math.floor(Math.random()*pool.length)];
       S.pickups.push({id:++S.pickupId,x,y,type:t.key,bobPhase:rand(0,6.28),spawnT:S.gameTime});
       break;
     }
@@ -3681,7 +3740,7 @@ function updatePickups(dt){
     const pu=S.pickups[i];
     let picker=null;
     for(const e of S.entities){
-      if(!e.alive || e.falling || e.raider&&GUNS[pu.type]) continue;      // монстрам снаряжение ни к чему
+      if(!e.alive || e.falling || e.raider) continue;      // монстры ничего не подбирают
       if(dist(pu.x,pu.y,e.x,e.y)<e.r+16){ picker=e; break; }
     }
     if(picker){
@@ -3820,6 +3879,14 @@ function updateCharge(e,dt){
 }
 
 /* ---------- ЛОКАЛЬНЫЙ ВВОД ---------- */
+/* ---------- ПОМОЩЬ ПАЛЬЦУ ----------
+   Подтягиваем прицел только к тому, кого игрок и так видит. */
+function touchTarget(e,max){ let best=null,bd=max; for(const t of S.entities){ if(!t.alive||t.falling||t.team===e.team||!visibleToMe(t,e)) continue; const d=dist(e.x,e.y,t.x,t.y); if(d<bd&&hasLOS(e.x,e.y,t.x,t.y)){ bd=d; best=t; } } return best; }
+function softAim(e,a){
+  if(!Screen.cfg.assist) return a; let best=0,bd=.17;
+  for(const t of S.entities){ if(!t.alive||t.falling||t.team===e.team||!visibleToMe(t,e)) continue; const d=dist(e.x,e.y,t.x,t.y); if(d>640) continue; const off=angLerp(0,Math.atan2(t.y-e.y,t.x-e.x)-a,1); if(Math.abs(off)<bd){ bd=Math.abs(off); best=off; } }
+  return a+best*.65;
+}
 function applyLocalInput(e){
   let mx=0,my=0;
   if(keys.KeyA||keys.ArrowLeft) mx-=1;
@@ -3834,10 +3901,15 @@ function applyLocalInput(e){
 
   if(isTouchDevice){
     if(mobileInput.aimActive){
-      mobileInput.aimLockAngle=Math.atan2(mobileInput.aimY, mobileInput.aimX);
+      mobileInput.aimLockAngle=softAim(e,Math.atan2(mobileInput.aimY, mobileInput.aimX));
       e.angle=mobileInput.aimLockAngle;
       e.input.c=true;
       return;
+    }
+    if(mobileInput.cancel){ mobileInput.cancel=mobileInput.aimReleased=false; if(e.charging) Sound.stopCharge(); e.charging=false; e.charge=0; e.input.c=false; e.input.k=true; return; }
+    if(mobileInput.tap){
+      const q=mobileInput.tap, t=touchTarget(e,620); q.t+=1/60; if(!t&&!e.charging) mobileInput.tap=null;
+      else { if(t){ const d=dist(e.x,e.y,t.x,t.y), fl=ballFlightTime(d,.6,getRangeMul(e)); mobileInput.aimLockAngle=Math.atan2(t.y+t.vy*fl*.5-e.y,t.x+t.vx*fl*.5-e.x); } e.angle=mobileInput.aimLockAngle; mobileInput.aimReleased=false; if(q.t>1.4||e.charge/MAX_CHARGE_FOR(e)>.6){ mobileInput.tap=null; e.input.c=false; } else e.input.c=true; return; }
     }
     if(mobileInput.aimReleased){
       mobileInput.aimReleased=false;
@@ -4094,6 +4166,7 @@ function botObjective(e,mates,enemies){
   return leash(e,midX,homeY,260,150,1.8);
 }
 function botPickPickup(e,dt){
+  if(e.raider) return null;
   e.pickupCheckTimer=(e.pickupCheckTimer||0)-dt;
   if(e.pickupCheckTimer<=0){
     e.pickupCheckTimer=rand(1.5,2.5);
@@ -4103,7 +4176,7 @@ function botPickPickup(e,dt){
       const d=dist(e.x,e.y,pu.x,pu.y);
       if(d>460) continue;
       let sc=-d+(d<120?80:0);
-      if(pu.type==='med') sc+=hp<0.55?400:(hp<0.85?120:-250);
+      if(pu.type==='sap') sc+=380; else if(pu.type==='med') sc+=hp<0.55?400:(hp<0.85?120:-250);
       else if(pu.type==='shield') sc+=e.shieldActive?-300:200;
       else if(pu.type==='speed') sc+=150;
       else if(pu.type==='ice') sc+=e.iceBallActive?-180:90;
@@ -5031,6 +5104,7 @@ function visibleToMe(e,me){
 }
 /* Анимация ног и следы считаются по фактическому движению — одинаково у хоста и у гостей */
 function updateVisuals(dt){
+  if(S.tree&&S.tree.armT>0) S.tree.armT-=dt; if(S.treeHeal>0) S.treeHeal-=dt;
   const me=S.entities.find(e=>e.id===S.myId);
   for(const e of S.entities){
     const v=e.vis||(e.vis={x:e.x,y:e.y,acc:0,side:1});
@@ -5061,7 +5135,7 @@ function drawTracks(){
 }
 
 function render(){
-  const dpr=window.devicePixelRatio||1, cw=window.innerWidth, ch=window.innerHeight;
+  const dpr=pxRatio(), cw=window.innerWidth, ch=window.innerHeight;
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if(!S.entities.length){ drawMenuScene(cw,ch,dpr); return; }
   ctx.fillStyle=getTheme().far; ctx.fillRect(0,0,cw,ch);
@@ -5116,9 +5190,12 @@ function drawIceGlaze(){
   for(let i=0;i<9;i++){ const x=i*230+((i*i*53)%90)-120, w=22+(i*37)%46; poly(ctx,[[x+260,0],[x+260+w,0],[x+w-60,ARENA.h],[x-60,ARENA.h]]); ctx.fill(); }
   ctx.restore();
 }
+/* Что за краем экрана, то не рисуем */
+function onView(x,y,r){ const X=x*view.scale+view.ox, Y=y*view.scale+view.oy, q=r*view.scale; return X>-q&&Y>-q&&X<window.innerWidth+q&&Y<window.innerHeight+q; }
 function drawAmbient(){
   const t=performance.now()/1000;
   scene.smoke.forEach((p,k)=>{
+    if(!onView(p.x,p.y-30,60)) return;
     for(let i=0;i<4;i++){
       const f=((t*.22+i/4+k*.13)%1);
       ell(ctx,p.x+Math.sin(f*5+k)*5+f*16,p.y-f*54,5+f*11,5+f*9,`rgba(255,255,255,${.55*(1-f)})`);
@@ -5126,9 +5203,7 @@ function drawAmbient(){
   });
   const dark=getTheme().dark;
   scene.lamps.forEach((p,k)=>{
-    const r=(dark?78:34)*(1+.05*Math.sin(t*5+k*2)), g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
-    g.addColorStop(0,`rgba(255,214,120,${dark?.6:.5})`); g.addColorStop(1,'rgba(255,196,92,0)');
-    ctx.fillStyle=g; ctx.fillRect(p.x-r,p.y-r,r*2,r*2);
+    const r=(dark?78:34)*(1+.05*Math.sin(t*5+k*2)); if(onView(p.x,p.y,r)) glow(p.x,p.y,r,'255,205,106',dark?.6:.5);
   });
 }
 function drawWeatherParticles(){
@@ -5204,7 +5279,7 @@ function drawFires(){
   const t=performance.now()/1000;
   S.fires.forEach((f,k)=>{
     ctx.beginPath(); ctx.arc(f.x,f.y,FIRE_R,0,6.283); ctx.setLineDash([6,12]); ctx.lineWidth=2.5; ctx.strokeStyle='rgba(232,140,50,.7)'; ctx.stroke(); ctx.setLineDash([]);
-    const r=FIRE_R*(1.15+.05*Math.sin(t*7+k)), g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,r); g.addColorStop(0,'rgba(255,170,70,.5)'); g.addColorStop(1,'rgba(255,170,70,0)'); ctx.fillStyle=g; ctx.fillRect(f.x-r,f.y-r,r*2,r*2);
+    const r=FIRE_R*(1.15+.05*Math.sin(t*7+k)); glow(f.x,f.y,r,'255,170,70',.5);
     for(let i=0;i<8;i++){ const a=i/8*6.283; ell(ctx,f.x+Math.cos(a)*19,f.y+6+Math.sin(a)*11,6,5,'#7f8da6'); }
     ctx.lineCap='round'; ctx.lineWidth=7; ctx.strokeStyle='#6b4632'; ctx.beginPath(); ctx.moveTo(f.x-13,f.y+9); ctx.lineTo(f.x+12,f.y); ctx.moveTo(f.x+13,f.y+9); ctx.lineTo(f.x-12,f.y); ctx.stroke();
     for(const [c,w,h] of [['#e2483d',15,32],['#f5903d',11,24],['#ffd86b',6,14]]){ const q=Math.sin(t*9+w+k*2)*3, H=h*(1+.12*Math.sin(t*13+h)); ctx.beginPath(); ctx.moveTo(f.x-w,f.y+3); ctx.quadraticCurveTo(f.x-w,f.y-H*.5,f.x+q,f.y-H); ctx.quadraticCurveTo(f.x+w,f.y-H*.5,f.x+w,f.y+3); ctx.quadraticCurveTo(f.x,f.y+11,f.x-w,f.y+3); ctx.fillStyle=c; ctx.fill(); }
@@ -5220,15 +5295,60 @@ function drawWeeds(){
     ell(ctx,-w.r*.3,-w.r*.4,6,4,'#fffaf3'); ctx.restore();
   }
 }
+/* ---------- ЁЛКА: КРЕПОСТЬ И РУЧКИ ----------
+   Уровень «Крепкой ёлки» — вал у основания (украшение, снежки его не ломают), уровень «Меткой гирлянды» — ручки в варежках. */
+function treeThrow(x,y){ const t=S.tree; t.armA=Math.atan2(y-ARENA.h/2,x-ARENA.w/2); t.armT=.45; for(let i=0;i<9;i++) S.particles.push({x:ARENA.w/2+rand(-34,34),y:ARENA.h/2-rand(0,60),vx:rand(-22,22),vy:rand(40,95),life:rand(.35,.7),max:.7,r:rand(2,4.5),c:'#ffffff'}); }
+function drawTreeWall(lv,front){
+  if(!lv) return; const RX=[0,50,53,56][lv], RY=19, n=[0,9,8,9][lv], H=[0,13,21,30][lv], list=[]; for(let i=0;i<n;i++){ const a=(front?.12:Math.PI+.12)+(Math.PI-.24)*(i+.5)/n; list.push([Math.cos(a)*RX,Math.sin(a)*RY+3]); } list.sort((a,b)=>a[1]-b[1]);
+  if(lv===1) for(const [x,y] of list) ell(ctx,x,y-3.5,13,12.3,INK);      // общая обводка вала
+  for(const [x,y] of list){
+    if(lv===1){ ell(ctx,x,y-2,11,9.5,'#9db8dc'); ell(ctx,x,y-5,10.5,9,'#f4f9ff'); ell(ctx,x-3,y-8,5,3.5,'#ffffff'); continue; }
+    const w=RX*Math.PI/n*.62, h=H*(front?1:.9)+(lv===3&&Math.round(x)%2?5:0);
+    rr(ctx,x-w,y-h,w*2,h+3,4); ctx.fillStyle=lv===3?'#8fd3f2':'#b9e2f5'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle='rgba(42,120,175,.28)'; ctx.fillRect(x+w*.25,y-h,w,h+4); poly(ctx,[[x-w,y-h*.55],[x-w*.1,y-h],[x+w*.25,y-h],[x-w,y-h*.12]]); ctx.fillStyle='rgba(255,255,255,.6)'; ctx.fill(); ctx.restore();
+    rr(ctx,x-w,y-h,w*2,h+3,4); ctx.lineWidth=2.4; ctx.strokeStyle=INK; ctx.stroke(); ell(ctx,x,y-h,w*1.12+1.6,5.4,INK); ell(ctx,x,y-h,w*1.12,3.8,'#ffffff');
+  }
+}
+function drawTreeArms(lv){
+  if(!lv) return; const t=S.tree, now=performance.now()/1000, k=t.armT>0?1-t.armT/.45:0, sides=lv>1?[-1,1]:[Math.cos(t.armA||0)<0?-1:1];
+  for(const s of sides){
+    const act=t.armT>0&&(lv<2||(Math.cos(t.armA)<0?-1:1)===s), sx=s*23, sy=-46, swing=act?(k<.35?-1.25*k/.35:-1.25+2.1*Math.min(1,(k-.35)/.3)):Math.sin(now*2.4+s)*.14, a0=s>0?-.35:Math.PI+.35, a=a0+swing*s, L=27, mx=sx+Math.cos(a)*L, my=sy+Math.sin(a)*L, ex=sx+Math.cos(a)*L*.5, ey=sy+Math.sin(a)*L*.5+5;
+    ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(sx,sy); ctx.quadraticCurveTo(ex,ey,mx,my); ctx.lineWidth=10; ctx.strokeStyle=INK; ctx.stroke(); ctx.lineWidth=6; ctx.strokeStyle='#7a5442'; ctx.stroke();
+    if(!act||k<.5){ ell(ctx,mx+Math.cos(a)*9,my+Math.sin(a)*9-3,8.5,8.5,INK); ell(ctx,mx+Math.cos(a)*9,my+Math.sin(a)*9-3,6.8,6.8,'#ffffff'); }      // снежок наготове
+    ell(ctx,mx,my,10,10,INK); ell(ctx,mx,my,8,8,lv>2?'#f5b53d':'#e2483d'); ell(ctx,mx-s*5,my+4,4.4,4.4,INK); ell(ctx,mx-s*5,my+4,2.9,2.9,lv>2?'#f5b53d':'#e2483d');
+  }
+}
+/* Главная ёлка нарисована как бойцы: ровные цвета и тёмная обводка. От кадра к кадру она не меняется, поэтому рисуем один раз */
+function drawMainTree(c){
+  const s=1.55, lw=2.6; c.lineJoin='round'; c.lineCap='round'; const line=w=>{ c.lineWidth=w||lw; c.strokeStyle=INK; c.stroke(); };
+  ell(c,12,2,44,12,rgba(getTheme().shade,.75));
+  rr(c,-7,-24,14,27,3); c.fillStyle='#7a5442'; c.fill(); line();
+  for(let i=0;i<4;i++){
+    const w=(29-i*5.6)*s, by=-(9+i*15)*s, h=(30-i*1.5)*s, top=by-h, n=5, edge=()=>{ c.beginPath(); c.moveTo(0,top); c.quadraticCurveTo(w*.34,by-h*.42,w,by-3); for(let k=0;k<n;k++){ const x0=w-w*2*k/n, x1=w-w*2*(k+1)/n; c.quadraticCurveTo((x0+x1)/2,by+10,x1,by-3); } c.quadraticCurveTo(-w*.34,by-h*.42,0,top); c.closePath(); };
+    edge(); c.fillStyle=['#1f6b4f','#278059','#2f9465','#3aa572'][i]; c.fill(); c.save(); c.clip(); c.beginPath(); c.moveTo(0,top); c.lineTo(w*1.1,by+12); c.lineTo(w*.12,by+12); c.closePath(); c.fillStyle='rgba(10,30,50,.2)'; c.fill();
+    if(i<3){ ell(c,0,by-h*.86,w*.62,9,'rgba(10,30,50,.22)'); } c.restore(); edge(); line();
+    const q=w*.6, sy=by-h*.36; c.beginPath(); c.moveTo(0,top-1); c.quadraticCurveTo(q*.42,top+h*.3,q*.86,sy-1); c.quadraticCurveTo(q*.72,sy+8,q*.42,sy-1); c.quadraticCurveTo(q*.16,sy+13,-q*.16,sy); c.quadraticCurveTo(-q*.44,sy+10,-q*.86,sy); c.quadraticCurveTo(-q*.42,top+h*.3,0,top-1); c.closePath(); c.fillStyle='#ffffff'; c.fill(); line(1.8);
+  }
+  const cols=['#ffcf4a','#ff6b57','#6fd3ff','#ffffff']; let k=0;
+  for(let i=0;i<4;i++){ const w=(24-i*5)*s, by=-(12.5+i*15)*s, n=5-i; for(let j=0;j<n;j++){ const u=n>1?j/(n-1)*2-1:0, x=u*w*.94, y=by+7-Math.abs(u)*7; ell(c,x,y,5,5,INK); ell(c,x,y,3.4,3.4,cols[k++%4]); ell(c,x-1.1,y-1.3,1.1,1.1,'rgba(255,255,255,.9)'); } }
+  const y0=-(9+45+25.5)*s-3; c.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?6:13.5; c[i?'lineTo':'moveTo'](Math.cos(a)*r,y0+Math.sin(a)*r); } c.closePath(); c.fillStyle='#ffcf4a'; c.fill(); line();
+}
+let treeSprite=null;
+function treePicture(){
+  const q=Math.max(1,Math.min(3,view.scale*pxRatio())), key=[S.map,q.toFixed(2)].join(); if(treeSprite&&treeSprite.key===key) return treeSprite;
+  const cv=document.createElement('canvas'); cv.width=150*q; cv.height=190*q; const c=cv.getContext('2d'); c.setTransform(q,0,0,q,70*q,168*q); drawMainTree(c); return treeSprite={cv,key};
+}
 function drawTree(){
   const x=ARENA.w/2, y=ARENA.h/2+26, t=getTheme(), hp=clamp(S.tree.hp/treeMax(),0,1), n=performance.now()/1000;
   ctx.save(); ctx.translate(x,y); if(S.tree.hp<=0) ctx.rotate(1.35); else if(S.tree.flash>0) ctx.rotate(Math.sin(performance.now()/22)*.03*S.tree.flash);
-  const g=ctx.createRadialGradient(0,-40,5,0,-40,120); g.addColorStop(0,'rgba(255,214,120,.35)'); g.addColorStop(1,'rgba(255,214,120,0)'); ctx.fillStyle=g; ctx.fillRect(-120,-160,240,240);
-  drawSpruce(ctx,0,0,1.55,Object.assign({},t,{tree:['#1f6b4f','#2a7f5f','#379270'],snow:'#ffffff'}),seeded(5),true);
+  const wall=S.tree.hp>0?treePerk('spruce'):0, arms=S.tree.hp>0?treePerk('garland'):0; if(S.tree.armT>0) ctx.rotate(Math.sin(performance.now()/26)*.045*S.tree.armT/.45);
+  glow(0,-40,120,'255,214,120',.35); drawTreeWall(wall,false);
+  if(S.treeHeal>0) glow(0,-45,95+20*Math.sin(n*9),'90,220,140',.75*Math.min(1,S.treeHeal));
+  ctx.drawImage(treePicture(t).cv,-70,-168,150,190);
   for(const [px,c] of [[-26,'#e2483d'],[4,'#2f7de1'],[26,'#f5b53d']]){ rr(ctx,px-9,-6,18,15,3); ctx.fillStyle=c; ctx.fill(); ctx.fillStyle='#ffffff'; ctx.fillRect(px-2,-6,4,15); ctx.lineWidth=2; ctx.strokeStyle=INK; rr(ctx,px-9,-6,18,15,3); ctx.stroke(); }
+  drawTreeWall(wall,true); drawTreeArms(arms);
   for(let i=0;i<7;i++){ const f=.5+.5*Math.sin(n*4+i*1.9); ell(ctx,Math.sin(i*2.3)*(34-i*3.6),-22-i*15,3*f+1,3*f+1,`rgba(255,240,180,${f})`); }
   ctx.restore();
-  rr(ctx,x-52,y+18,104,13,6.5); ctx.fillStyle=INK; ctx.fill(); if(hp>.02){ rr(ctx,x-50,y+20,100*hp,9,4.5); ctx.fillStyle=hp<.35?'#ff7a4d':'#3fae78'; ctx.fill(); }
+  const hy=y+(wall?28:18); rr(ctx,x-52,hy,104,13,6.5); ctx.fillStyle=INK; ctx.fill(); if(hp>.02){ rr(ctx,x-50,hy+2,100*hp,9,4.5); ctx.fillStyle=hp<.35?'#ff7a4d':'#3fae78'; ctx.fill(); }
 }
 
 /* ---------- СОБЫТИЯ ---------- */
@@ -5336,6 +5456,7 @@ function drawPickups(){
       for(const s of [-1,1]){ ctx.beginPath(); ctx.ellipse(p.x+s*7,y-25,7.5,4.6,s*-.45,0,6.283); ctx.fillStyle='#ffcf4a'; ctx.fill(); ctx.lineWidth=2.2; ctx.stroke(); }
       drawIcon(ctx,t.icon,p.x,y+4,22,'#ffffff',2.6); continue;
     }
+    if(t.tree){ const q=(performance.now()/900+p.bobPhase)%1; glow(p.x,y,46,'90,220,140',.7); ctx.beginPath(); ctx.ellipse(p.x,p.y+11,20+q*26,8+q*10,0,0,6.283); ctx.lineWidth=3; ctx.strokeStyle=rgba(t.color,1-q); ctx.stroke(); }
     // ёлочный шар с рисунком бонуса
     ctx.fillStyle='#f5b53d'; ctx.fillRect(p.x-4.5,y-24,9,7);
     ctx.beginPath(); ctx.arc(p.x,y-27,4,0,6.283); ctx.lineWidth=2.4; ctx.strokeStyle='#f5b53d'; ctx.stroke();
@@ -5656,6 +5777,33 @@ function drawBuried(e){
   for(let i=0;i<3;i++){ const a=a0+i*2.094; ctx.save(); ctx.translate(-13+Math.cos(a)*17,-24+Math.sin(a)*5); starPath(ctx,5); ctx.fillStyle='#ffcf4a'; ctx.fill(); ctx.lineWidth=1.2; ctx.strokeStyle=INK; ctx.stroke(); ctx.restore(); }
   ctx.restore();
 }
+/* ---------- ПРИЦЕЛ СНАРЯЖЕНИЯ ----------
+   Показывает настоящую дальность: та же скорость, торможение и срок полёта, что у снежка. Рисуется только своему бойцу. */
+function flyReach(sp,drag,life){ return Math.max(40,Math.min((sp-BALL_MIN_SPEED)/drag,sp/drag*(1-Math.exp(-drag*life)))); }
+/* Где луч упрётся в укрытие */
+function rayStop(e,a,L,pad,skipTree){
+  const dx=Math.cos(a), dy=Math.sin(a); let best=L;
+  for(const o of S.obstacles){ if(skipTree&&o.kind==='tree') continue; const px=o.x-e.x, py=o.y-e.y, t=px*dx+py*dy, h=Math.abs(px*dy-py*dx), R=o.r+pad; if(t<=0||h>=R) continue; const hit=t-Math.sqrt(R*R-h*h); if(hit<best) best=Math.max(30,hit); }
+  const wx=dx>0?(ARENA.w-e.x)/dx:dx<0?-e.x/dx:1e9, wy=dy>0?(ARENA.h-e.y)/dy:dy<0?-e.y/dy:1e9; return Math.min(best,wx,wy);
+}
+function drawGunAim(e,power){
+  const g=GUNS[e.gun]; if(!g||e.powerShot>0) return; const auto=e.gun==='auto', a=e.angle, p=auto?.5:clamp(power,.15,1), col=g.color, sp=(BALL_BASE+p*BALL_SPREAD)*getRangeMul(e), s=30;
+  const line=(ang,L,w,al)=>{ ctx.beginPath(); ctx.moveTo(Math.cos(ang)*s,Math.sin(ang)*s); ctx.lineTo(Math.cos(ang)*L,Math.sin(ang)*L); ctx.lineWidth=w+3; ctx.strokeStyle=`rgba(255,255,255,${al})`; ctx.stroke(); ctx.lineWidth=w; ctx.strokeStyle=rgba(col,al); ctx.stroke(); };
+  ctx.save(); ctx.lineCap='round';
+  if(auto||e.gun==='shot'){
+    const half=auto?.07:.305, n=auto?6:14, far=auto?flyReach(BALL_BASE+BALL_SPREAD*.55,BALL_DRAG,BALL_LIFE)+33:flyReach(sp,BALL_DRAG,BALL_LIFE)+33, rim=[]; for(let i=0;i<=n;i++){ const q=a-half+half*2*i/n; rim.push([q,rayStop(e,q,far,6)]); }
+    ctx.beginPath(); ctx.moveTo(Math.cos(a-half)*s,Math.sin(a-half)*s); for(const [q,L] of rim) ctx.lineTo(Math.cos(q)*L,Math.sin(q)*L); ctx.lineTo(Math.cos(a+half)*s,Math.sin(a+half)*s); ctx.closePath(); ctx.fillStyle=rgba(col,auto?.22:.2); ctx.fill();
+    ctx.setLineDash([12,9]); if(auto) line(a,rayStop(e,a,far,6),3.5,.85); else for(const i of [-3,-1,1,3]) line(a+i*.095,rayStop(e,a+i*.095,far,6),2.6,.8);
+    ctx.setLineDash([]); ctx.beginPath(); rim.forEach(([q,L],i)=>ctx[i?'lineTo':'moveTo'](Math.cos(q)*L,Math.sin(q)*L)); ctx.lineWidth=7; ctx.strokeStyle='#ffffff'; ctx.stroke(); ctx.lineWidth=4; ctx.strokeStyle=col; ctx.stroke();
+  } else if(e.gun==='roll'){
+    const L=rayStop(e,a,flyReach(330+230*p,.25,3.2)+54,30,true); ctx.rotate(a); rr(ctx,s,-30,Math.max(20,L-s),60,16); ctx.fillStyle=rgba(col,.2); ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.stroke(); ctx.lineWidth=2.6; ctx.strokeStyle=col; ctx.stroke();
+    const f=(performance.now()/14)%70; for(let x=s+24+f;x<L-16;x+=70){ ctx.beginPath(); ctx.moveTo(x-9,-14); ctx.lineTo(x+5,0); ctx.lineTo(x-9,14); ctx.lineWidth=5; ctx.strokeStyle=rgba(col,.75*Math.min(1,(L-x)/60)); ctx.stroke(); }
+  } else {
+    const L=rayStop(e,a,flyReach(sp,BALL_DRAG,BALL_LIFE)+33,11), x=Math.cos(a)*L, y=Math.sin(a)*L; ctx.setLineDash([12,9]); line(a,L,3.5,.85); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(x,y,BOOM_R,0,6.283); ctx.fillStyle=rgba(col,.18); ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.stroke(); ctx.setLineDash([14,9]); ctx.lineDashOffset=-performance.now()/40; ctx.lineWidth=3.5; ctx.strokeStyle=col; ctx.stroke(); ctx.setLineDash([]); drawIcon(ctx,'bomb',x,y,30,col,2.6);
+  }
+  ctx.restore();
+}
 function drawEntity(e){
   if(!e.alive){ drawBuried(e); return; }
   const col=teamColor(e.team), light=teamLight(e.team), self=e.id===S.myId;
@@ -5670,13 +5818,14 @@ function drawEntity(e){
   // тень и метка команды под ногами
   const q=e.r/20; if(!rtWorld) ell(ctx,2,20*q,22*q,8.5*q,rgba(getTheme().shade,.95));
   ctx.beginPath(); ctx.ellipse(0,18*q,24*q,11*q,0,0,6.283); ctx.lineWidth=self?4:2.6; ctx.strokeStyle=self?'#f5b53d':rgba(col,.75); ctx.stroke();
-  if(power!=null){
+  if(self&&e.gun&&!pose&&!(e.frost>0)&&(power!=null||e.gun==='auto')) drawGunAim(e,power||0);
+  else if(power!=null){
     ctx.save(); ctx.rotate(e.angle); const L=70+130*power;
     const g=ctx.createLinearGradient(32,0,32+L,0); g.addColorStop(0,rgba(self?'#e2483d':col,.75)); g.addColorStop(1,rgba(self?'#e2483d':col,0));
     ctx.fillStyle=g; poly(ctx,[[34,-3-power*3],[34+L,-1],[34+L,1],[34,3+power*3]]); ctx.fill(); ctx.restore();
   }
   if(e.dash>0) for(let i=3;i>0;i--){ ctx.save(); ctx.globalAlpha*=.12*(4-i); ctx.translate(-(e.dashX===undefined?Math.cos(e.angle):e.dashX)*i*17,-(e.dashY===undefined?Math.sin(e.angle):e.dashY)*i*17); drawKid(ctx,Object.assign({},kid,{power:null})); ctx.restore(); }
-  drawLitKid(ctx,kid,rtWorld?RT.lightAt(rtWorld,e.x,e.y+13*q,22*q,e.id):null,view.scale*(window.devicePixelRatio||1));
+  drawLitKid(ctx,kid,rtWorld?RT.lightAt(rtWorld,e.x,e.y+13*q,22*q,e.id):null,view.scale*pxRatio());
   if(e.guard>0){                       // оборона: ледяной купол
     ctx.beginPath(); ctx.arc(0,-3,33,0,6.283); ctx.fillStyle='rgba(143,220,247,.3)'; ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle='#2a9bd0'; ctx.stroke();
     for(let i=0;i<6;i++){ const a=i*1.047+performance.now()/900; ctx.beginPath(); ctx.arc(0,-3,33,a,a+.5); ctx.lineWidth=7; ctx.strokeStyle='#ffffff'; ctx.stroke(); }
@@ -6011,7 +6160,7 @@ function hostOnData(conn,msg){
       if(e){
         e.input.mx=clamp(+msg.x||0,-1,1);
         e.input.my=clamp(+msg.y||0,-1,1);
-        e.input.c=!!msg.c; if(msg.s) e.input.s=true; e.iq=+msg.q||0;
+        if(msg.k){ e.charging=false; e.charge=0; } e.input.c=!!msg.c; if(msg.s) e.input.s=true; e.iq=+msg.q||0;
         if(typeof msg.a==='number'&&isFinite(msg.a)) e.angle=msg.a;
       }
       break;
@@ -6271,7 +6420,7 @@ function applyState(m){
     const mine=who===S.myId;
     if(mine&&PREDICTED[name]||PRIVATE_FX[name]&&!mine) continue;
     Sound.play(name,x===null?undefined:x,y===null?undefined:y,mine);
-    if(mine) Touch.feel(name); if(name==='boom') boomRing(x,y); if(name==='stomp') stompRing(x,y);
+    if(mine) Touch.feel(name); if(name==='boom') boomRing(x,y); if(name==='stomp') stompRing(x,y); treeFx(name,x,y);
     if(name==='hit'){ const e=S.entities.find(q=>q.id===who); if(e) e.hitFlash=1; }
   }
   if(m.mf){
@@ -6392,7 +6541,7 @@ function updateClient(dt){
     netTimer=1/40;
     const me2=S.entities.find(e=>e.id===S.myId);
     if(me2){ inputSeq++; const l=me2.hist||(me2.hist=[]); l.push({q:inputSeq,x:me2.x,y:me2.y}); if(l.length>80) l.shift(); }
-    if(me2) sendToHost({t:'input',q:inputSeq,x:me2.input.mx,y:me2.input.my,c:me2.input.c,a:me2.angle,s:me2.input.s?1:0}), me2.input.s=false;
+    if(me2) sendToHost({t:'input',k:me2.input.k?1:0,q:inputSeq,x:me2.input.mx,y:me2.input.my,c:me2.input.c,a:me2.angle,s:me2.input.s?1:0}), me2.input.s=me2.input.k=false;
   }
 }
 setInterval(()=>{ if(S.net.connected && !S.net.isHost) sendToHost({t:'ping', ts:performance.now(), p:S.net.ping}); }, 1500);
@@ -6716,6 +6865,11 @@ on('#btnStart',pressStart);
 on('#btnReady',()=>{ const p=S.players.find(x=>x.id===S.myId); if(!p||p.team<0) return; p.ready=!p.ready; sendToHost({t:'ready',v:p.ready}); renderLobby(); });
 on('#btnShuffle',shufflePlayers); on('#btnLink',shareLink); on('#btnQr',()=>{ qrOpen=!qrOpen; paintShare(); });
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-kick]'); if(b) askKick(b.dataset.kick); });
+const isStandalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
+const isIPhone=/iPhone|iPod/.test(navigator.userAgent);
+let fullKey='';
+function paintFull(){ const b=$('#btnFull'), show=isTouchDevice&&(Screen.can||isIPhone&&!isStandalone()), play=S.screen==='playing'&&!S.paused, key=[show,play,Screen.on(),LANG].join(); if(key===fullKey) return; fullKey=key; b.style.display=show?'grid':'none'; b.classList.toggle('play',play); b.innerHTML=icon(Screen.on()?'shrink':'expand')+(play||Screen.on()?'':`<span>${T('Во весь экран')}</span>`); b.setAttribute('aria-label',T('Во весь экран')); }
+on('#btnFull',()=>{ if(!Screen.can){ $('#homeTip').classList.add('open'); return; } if(Screen.on()) Screen.exit(); else Screen.enter(); }); $('#homeTip button').addEventListener('click',()=>$('#homeTip').classList.remove('open'));
 on('#btnTutor',startTutor); on('#btnHelpTutor',startTutor);
 $('#tutor').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; leaveAll(); if(b.dataset.do==='bots') openBotLobby(); });
 /* Копирование: сначала обычным способом, потом старым, и только если оба не вышли — окно с ключом */
@@ -6763,6 +6917,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b&
 /* ---------- ЦИКЛ ---------- */
 let lastT=performance.now();
 function loop(now){
+  if(Load.skip(now)){ requestAnimationFrame(loop); return; }
+  Load.watch(now-lastT);
   tickFps(now-lastT);
   let dt=(now-lastT)/1000; lastT=now; dt=Math.min(dt,0.05);
   if(S.screen==='playing' && !S.paused){
@@ -6776,7 +6932,7 @@ function loop(now){
   } else {
     updateParticles(dt);
   }
-  updateVisuals(dt); if(!S.paused) updateCheer(dt); updateAbilityButton(); paintPerks(); paintTutor(); updateDrive();
+  updateVisuals(dt); if(!S.paused) updateCheer(dt); updateAbilityButton(); paintPerks(); paintTutor(); paintFull(); updateDrive();
   if($('#scPrefs').classList.contains('active')) drawRtPreview();
   if($('#scWardrobe').classList.contains('active')) { paintKidIcon($('#lookPreview'),Store.d.look,true); $('#danceGrid').querySelectorAll('button').forEach(b=>paintKidIcon(b.firstChild,Store.d.look,false,b.dataset.key)); }
   if($('#scResult').classList.contains('active')) drawPodium();
