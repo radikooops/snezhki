@@ -349,10 +349,10 @@
         <li><b>Левая половина экрана</b>: движение</li><li><b>Правая половина</b>: ведите палец, чтобы целиться и замахиваться, отпустите, чтобы бросить. Передумали — верните палец в середину круга и отпустите</li><li><b>Круглая кнопка</b> справа внизу: способность класса, смайлик слева вверху открывает эмоции</li><li><b>Короткое касание</b> справа: бросок в ближайшего противника, которого вы видите</li></ul></section>
       <section><h3 data-icon="swords">Режимы</h3><ul>
         <li><b>Классика</b>: выбейте всех соперников, до 3 побед</li>
-        <li><b>Царь горы</b>: удерживайте круг 20 секунд в сумме. Прогресс команды сохраняется. Через 3 минуты побеждает тот, у кого больше</li>
+        <li><b>Царь горы</b>: удерживайте круг 20 секунд в сумме. Прогресс команды сохраняется. Каждые 40 секунд круг переезжает, новое место видно за 5 секунд. Через 3 минуты побеждает тот, у кого больше</li>
         <li><b>Захват флага</b>: до 3 доставок. С флагом бежишь на 10% медленнее</li>
-        <li><b>Охота</b>: каждый сам за себя, до 15 фрагов</li>
-        <li><b>Оборона</b>: вместе с друзьями или ботами защитите ёлку от волн. На 5-й волне приходит Ледяной король, на 10-й Печь-Обжора, которой ёлка нужна на дрова. Дальше они чередуются. Перед ударом босса на земле загорается круг: выйдите из него. После каждой волны выберите одно улучшение из трёх. С 6-й волны появляется зелёный шар: подберите его, и ёлка подлечится. После возвращения в бой у вас 1,5 секунды неуязвимости</li></ul></section>
+        <li><b>Охота</b>: каждый сам за себя, до 15 фрагов. Лидер с тремя фрагами и больше носит корону: его видно всем, и за него дают два фрага</li>
+        <li><b>Оборона</b>: вместе с друзьями или ботами защитите ёлку от волн. На 5-й волне приходит Ледяной король, на 10-й Печь-Обжора, которой ёлка нужна на дрова. Дальше они чередуются. Перед ударом босса на земле загорается круг: выйдите из него. Бегунок быстрый, но слабый. Щитоносец закрыт спереди: обойдите его или сломайте щит. Метатель бросает издалека через укрытия. Шутиха взрывается и задевает всех вокруг, даже монстров. Если товарища выбили, постойте 2 секунды у его сугроба, и он вернётся на том же месте. После каждой волны выберите одно улучшение из трёх. С 6-й волны появляется зелёный шар: подберите его, и ёлка подлечится. После возвращения в бой у вас 1,5 секунды неуязвимости</li></ul></section>
       <section><h3 data-icon="users">Классы</h3><ul>
         <li><b>Стрелок</b>: 85 здоровья, бросает на 25% дальше. Пробивной бросок пробивает щит и ведро</li>
         <li><b>Танк</b>: 140 здоровья, медленный. Глухая оборона 2,5 секунды держит любые снежки, кроме пробивных</li>
@@ -392,15 +392,21 @@
     isUnifiedPlanSupported:${this.isUnifiedPlanSupported()}`}constructor(){this.isIOS="undefined"!=typeof navigator&&["iPad","iPhone","iPod"].includes(navigator.platform),this.supportedBrowsers=["firefox","chrome","safari"],this.minFirefoxVersion=59,this.minChromeVersion=72,this.minSafariVersion=605}},ew=e=>!e||/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/.test(e),eE=()=>Math.random().toString(36).slice(2),eD={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}],sdpSemantics:"unified-plan"},ex=new class extends n{noop(){}blobToArrayBuffer(e,t){let n=new FileReader;return n.onload=function(e){e.target&&t(e.target.result)},n.readAsArrayBuffer(e),n}binaryStringToArrayBuffer(e){let t=new Uint8Array(e.length);for(let n=0;n<e.length;n++)t[n]=255&e.charCodeAt(n);return t.buffer}isSecure(){return"https:"===location.protocol}constructor(...e){super(...e),this.CLOUD_HOST="0.peerjs.com",this.CLOUD_PORT=443,this.chunkedBrowsers={Chrome:1,chrome:1},this.defaultConfig=eD,this.browser=eP.getBrowser(),this.browserVersion=eP.getVersion(),this.pack=o,this.unpack=i,this.supports=function(){let e;let t={browser:eP.isBrowserSupported(),webRTC:eP.isWebRTCSupported(),audioVideo:!1,data:!1,binaryBlob:!1,reliable:!1};if(!t.webRTC)return t;try{let n;e=new RTCPeerConnection(eD),t.audioVideo=!0;try{n=e.createDataChannel("_PEERJSTEST",{ordered:!0}),t.data=!0,t.reliable=!!n.ordered;try{n.binaryType="blob",t.binaryBlob=!eP.isIOS}catch(e){}}catch(e){}finally{n&&n.close()}}catch(e){}finally{e&&e.close()}return t}(),this.validateId=ew,this.randomToken=eE}};(_=P||(P={}))[_.Disabled=0]="Disabled",_[_.Errors=1]="Errors",_[_.Warnings=2]="Warnings",_[_.All=3]="All";var eI=new class{get logLevel(){return this._logLevel}set logLevel(e){this._logLevel=e}log(...e){this._logLevel>=3&&this._print(3,...e)}warn(...e){this._logLevel>=2&&this._print(2,...e)}error(...e){this._logLevel>=1&&this._print(1,...e)}setLogFunction(e){this._print=e}_print(e,...t){let n=["PeerJS: ",...t];for(let e in n)n[e]instanceof Error&&(n[e]="("+n[e].name+") "+n[e].message);e>=3?console.log(...n):e>=2?console.warn("WARNING",...n):e>=1&&console.error("ERROR",...n)}constructor(){this._logLevel=0}},eM={},eO=Object.prototype.hasOwnProperty,ej="~";function eL(){}function eA(e,t,n){this.fn=e,this.context=t,this.once=n||!1}function eB(e,t,n,r,i){if("function"!=typeof n)throw TypeError("The listener must be a function");var o=new eA(n,r||e,i),s=ej?ej+t:t;return e._events[s]?e._events[s].fn?e._events[s]=[e._events[s],o]:e._events[s].push(o):(e._events[s]=o,e._eventsCount++),e}function eF(e,t){0==--e._eventsCount?e._events=new eL:delete e._events[t]}function eU(){this._events=new eL,this._eventsCount=0}Object.create&&(eL.prototype=Object.create(null),new eL().__proto__||(ej=!1)),eU.prototype.eventNames=function(){var e,t,n=[];if(0===this._eventsCount)return n;for(t in e=this._events)eO.call(e,t)&&n.push(ej?t.slice(1):t);return Object.getOwnPropertySymbols?n.concat(Object.getOwnPropertySymbols(e)):n},eU.prototype.listeners=function(e){var t=ej?ej+e:e,n=this._events[t];if(!n)return[];if(n.fn)return[n.fn];for(var r=0,i=n.length,o=Array(i);r<i;r++)o[r]=n[r].fn;return o},eU.prototype.listenerCount=function(e){var t=ej?ej+e:e,n=this._events[t];return n?n.fn?1:n.length:0},eU.prototype.emit=function(e,t,n,r,i,o){var s=ej?ej+e:e;if(!this._events[s])return!1;var a,c,l=this._events[s],p=arguments.length;if(l.fn){switch(l.once&&this.removeListener(e,l.fn,void 0,!0),p){case 1:return l.fn.call(l.context),!0;case 2:return l.fn.call(l.context,t),!0;case 3:return l.fn.call(l.context,t,n),!0;case 4:return l.fn.call(l.context,t,n,r),!0;case 5:return l.fn.call(l.context,t,n,r,i),!0;case 6:return l.fn.call(l.context,t,n,r,i,o),!0}for(c=1,a=Array(p-1);c<p;c++)a[c-1]=arguments[c];l.fn.apply(l.context,a)}else{var d,h=l.length;for(c=0;c<h;c++)switch(l[c].once&&this.removeListener(e,l[c].fn,void 0,!0),p){case 1:l[c].fn.call(l[c].context);break;case 2:l[c].fn.call(l[c].context,t);break;case 3:l[c].fn.call(l[c].context,t,n);break;case 4:l[c].fn.call(l[c].context,t,n,r);break;default:if(!a)for(d=1,a=Array(p-1);d<p;d++)a[d-1]=arguments[d];l[c].fn.apply(l[c].context,a)}}return!0},eU.prototype.on=function(e,t,n){return eB(this,e,t,n,!1)},eU.prototype.once=function(e,t,n){return eB(this,e,t,n,!0)},eU.prototype.removeListener=function(e,t,n,r){var i=ej?ej+e:e;if(!this._events[i])return this;if(!t)return eF(this,i),this;var o=this._events[i];if(o.fn)o.fn!==t||r&&!o.once||n&&o.context!==n||eF(this,i);else{for(var s=0,a=[],c=o.length;s<c;s++)(o[s].fn!==t||r&&!o[s].once||n&&o[s].context!==n)&&a.push(o[s]);a.length?this._events[i]=1===a.length?a[0]:a:eF(this,i)}return this},eU.prototype.removeAllListeners=function(e){var t;return e?(t=ej?ej+e:e,this._events[t]&&eF(this,t)):(this._events=new eL,this._eventsCount=0),this},eU.prototype.off=eU.prototype.removeListener,eU.prototype.addListener=eU.prototype.on,eU.prefixed=ej,eU.EventEmitter=eU,eM=eU,(C=w||(w={})).Data="data",C.Media="media",(b=E||(E={})).BrowserIncompatible="browser-incompatible",b.Disconnected="disconnected",b.InvalidID="invalid-id",b.InvalidKey="invalid-key",b.Network="network",b.PeerUnavailable="peer-unavailable",b.SslUnavailable="ssl-unavailable",b.ServerError="server-error",b.SocketError="socket-error",b.SocketClosed="socket-closed",b.UnavailableID="unavailable-id",b.WebRTC="webrtc",(v=D||(D={})).NegotiationFailed="negotiation-failed",v.ConnectionClosed="connection-closed",(k=x||(x={})).NotOpenYet="not-open-yet",k.MessageToBig="message-too-big",(T=I||(I={})).Binary="binary",T.BinaryUTF8="binary-utf8",T.JSON="json",T.None="raw",(S=M||(M={})).Message="message",S.Disconnected="disconnected",S.Error="error",S.Close="close",(R=O||(O={})).Heartbeat="HEARTBEAT",R.Candidate="CANDIDATE",R.Offer="OFFER",R.Answer="ANSWER",R.Open="OPEN",R.Error="ERROR",R.IdTaken="ID-TAKEN",R.InvalidKey="INVALID-KEY",R.Leave="LEAVE",R.Expire="EXPIRE";var ez={};ez=JSON.parse('{"name":"peerjs","version":"1.5.4","keywords":["peerjs","webrtc","p2p","rtc"],"description":"PeerJS client","homepage":"https://peerjs.com","bugs":{"url":"https://github.com/peers/peerjs/issues"},"repository":{"type":"git","url":"https://github.com/peers/peerjs"},"license":"MIT","contributors":["Michelle Bu <michelle@michellebu.com>","afrokick <devbyru@gmail.com>","ericz <really.ez@gmail.com>","Jairo <kidandcat@gmail.com>","Jonas Gloning <34194370+jonasgloning@users.noreply.github.com>","Jairo Caro-Accino Viciana <jairo@galax.be>","Carlos Caballero <carlos.caballero.gonzalez@gmail.com>","hc <hheennrryy@gmail.com>","Muhammad Asif <capripio@gmail.com>","PrashoonB <prashoonbhattacharjee@gmail.com>","Harsh Bardhan Mishra <47351025+HarshCasper@users.noreply.github.com>","akotynski <aleksanderkotbury@gmail.com>","lmb <i@lmb.io>","Jairooo <jairocaro@msn.com>","Moritz Stückler <moritz.stueckler@gmail.com>","Simon <crydotsnakegithub@gmail.com>","Denis Lukov <denismassters@gmail.com>","Philipp Hancke <fippo@andyet.net>","Hans Oksendahl <hansoksendahl@gmail.com>","Jess <jessachandler@gmail.com>","khankuan <khankuan@gmail.com>","DUODVK <kurmanov.work@gmail.com>","XiZhao <kwang1imsa@gmail.com>","Matthias Lohr <matthias@lohr.me>","=frank tree <=frnktrb@googlemail.com>","Andre Eckardt <aeckardt@outlook.com>","Chris Cowan <agentme49@gmail.com>","Alex Chuev <alex@chuev.com>","alxnull <alxnull@e.mail.de>","Yemel Jardi <angel.jardi@gmail.com>","Ben Parnell <benjaminparnell.94@gmail.com>","Benny Lichtner <bennlich@gmail.com>","fresheneesz <bitetrudpublic@gmail.com>","bob.barstead@exaptive.com <bob.barstead@exaptive.com>","chandika <chandika@gmail.com>","emersion <contact@emersion.fr>","Christopher Van <cvan@users.noreply.github.com>","eddieherm <edhermoso@gmail.com>","Eduardo Pinho <enet4mikeenet@gmail.com>","Evandro Zanatta <ezanatta@tray.net.br>","Gardner Bickford <gardner@users.noreply.github.com>","Gian Luca <gianluca.cecchi@cynny.com>","PatrickJS <github@gdi2290.com>","jonnyf <github@jonathanfoss.co.uk>","Hizkia Felix <hizkifw@gmail.com>","Hristo Oskov <hristo.oskov@gmail.com>","Isaac Madwed <i.madwed@gmail.com>","Ilya Konanykhin <ilya.konanykhin@gmail.com>","jasonbarry <jasbarry@me.com>","Jonathan Burke <jonathan.burke.1311@googlemail.com>","Josh Hamit <josh.hamit@gmail.com>","Jordan Austin <jrax86@gmail.com>","Joel Wetzell <jwetzell@yahoo.com>","xizhao <kevin.wang@cloudera.com>","Alberto Torres <kungfoobar@gmail.com>","Jonathan Mayol <mayoljonathan@gmail.com>","Jefferson Felix <me@jsfelix.dev>","Rolf Erik Lekang <me@rolflekang.com>","Kevin Mai-Husan Chia <mhchia@users.noreply.github.com>","Pepijn de Vos <pepijndevos@gmail.com>","JooYoung <qkdlql@naver.com>","Tobias Speicher <rootcommander@gmail.com>","Steve Blaurock <sblaurock@gmail.com>","Kyrylo Shegeda <shegeda@ualberta.ca>","Diwank Singh Tomer <singh@diwank.name>","Sören Balko <Soeren.Balko@gmail.com>","Arpit Solanki <solankiarpit1997@gmail.com>","Yuki Ito <yuki@gnnk.net>","Artur Zayats <zag2art@gmail.com>"],"funding":{"type":"opencollective","url":"https://opencollective.com/peer"},"collective":{"type":"opencollective","url":"https://opencollective.com/peer"},"files":["dist/*"],"sideEffects":["lib/global.ts","lib/supports.ts"],"main":"dist/bundler.cjs","module":"dist/bundler.mjs","browser-minified":"dist/peerjs.min.js","browser-unminified":"dist/peerjs.js","browser-minified-msgpack":"dist/serializer.msgpack.mjs","types":"dist/types.d.ts","engines":{"node":">= 14"},"targets":{"types":{"source":"lib/exports.ts"},"main":{"source":"lib/exports.ts","sourceMap":{"inlineSources":true}},"module":{"source":"lib/exports.ts","includeNodeModules":["eventemitter3"],"sourceMap":{"inlineSources":true}},"browser-minified":{"context":"browser","outputFormat":"global","optimize":true,"engines":{"browsers":"chrome >= 83, edge >= 83, firefox >= 80, safari >= 15"},"source":"lib/global.ts"},"browser-unminified":{"context":"browser","outputFormat":"global","optimize":false,"engines":{"browsers":"chrome >= 83, edge >= 83, firefox >= 80, safari >= 15"},"source":"lib/global.ts"},"browser-minified-msgpack":{"context":"browser","outputFormat":"esmodule","isLibrary":true,"optimize":true,"engines":{"browsers":"chrome >= 83, edge >= 83, firefox >= 102, safari >= 15"},"source":"lib/dataconnection/StreamConnection/MsgPack.ts"}},"scripts":{"contributors":"git-authors-cli --print=false && prettier --write package.json && git add package.json package-lock.json && git commit -m \\"chore(contributors): update and sort contributors list\\"","check":"tsc --noEmit && tsc -p e2e/tsconfig.json --noEmit","watch":"parcel watch","build":"rm -rf dist && parcel build","prepublishOnly":"npm run build","test":"jest","test:watch":"jest --watch","coverage":"jest --coverage --collectCoverageFrom=\\"./lib/**\\"","format":"prettier --write .","format:check":"prettier --check .","semantic-release":"semantic-release","e2e":"wdio run e2e/wdio.local.conf.ts","e2e:bstack":"wdio run e2e/wdio.bstack.conf.ts"},"devDependencies":{"@parcel/config-default":"^2.9.3","@parcel/packager-ts":"^2.9.3","@parcel/transformer-typescript-tsc":"^2.9.3","@parcel/transformer-typescript-types":"^2.9.3","@semantic-release/changelog":"^6.0.1","@semantic-release/git":"^10.0.1","@swc/core":"^1.3.27","@swc/jest":"^0.2.24","@types/jasmine":"^4.3.4","@wdio/browserstack-service":"^8.11.2","@wdio/cli":"^8.11.2","@wdio/globals":"^8.11.2","@wdio/jasmine-framework":"^8.11.2","@wdio/local-runner":"^8.11.2","@wdio/spec-reporter":"^8.11.2","@wdio/types":"^8.10.4","http-server":"^14.1.1","jest":"^29.3.1","jest-environment-jsdom":"^29.3.1","mock-socket":"^9.0.0","parcel":"^2.9.3","prettier":"^3.0.0","semantic-release":"^21.0.0","ts-node":"^10.9.1","typescript":"^5.0.0","wdio-geckodriver-service":"^5.0.1"},"dependencies":{"@msgpack/msgpack":"^2.8.0","eventemitter3":"^4.0.7","peerjs-js-binarypack":"^2.1.0","webrtc-adapter":"^9.0.0"},"alias":{"process":false,"buffer":false}}');class eN extends eM.EventEmitter{start(e,t){this._id=e;let n=`${this._baseUrl}&id=${e}&token=${t}`;!this._socket&&this._disconnected&&(this._socket=new WebSocket(n+"&version="+ez.version),this._disconnected=!1,this._socket.onmessage=e=>{let t;try{t=JSON.parse(e.data),eI.log("Server message received:",t)}catch(t){eI.log("Invalid server message",e.data);return}this.emit(M.Message,t)},this._socket.onclose=e=>{this._disconnected||(eI.log("Socket closed.",e),this._cleanup(),this._disconnected=!0,this.emit(M.Disconnected))},this._socket.onopen=()=>{this._disconnected||(this._sendQueuedMessages(),eI.log("Socket open"),this._scheduleHeartbeat())})}_scheduleHeartbeat(){this._wsPingTimer=setTimeout(()=>{this._sendHeartbeat()},this.pingInterval)}_sendHeartbeat(){if(!this._wsOpen()){eI.log("Cannot send heartbeat, because socket closed");return}let e=JSON.stringify({type:O.Heartbeat});this._socket.send(e),this._scheduleHeartbeat()}_wsOpen(){return!!this._socket&&1===this._socket.readyState}_sendQueuedMessages(){let e=[...this._messagesQueue];for(let t of(this._messagesQueue=[],e))this.send(t)}send(e){if(this._disconnected)return;if(!this._id){this._messagesQueue.push(e);return}if(!e.type){this.emit(M.Error,"Invalid message");return}if(!this._wsOpen())return;let t=JSON.stringify(e);this._socket.send(t)}close(){this._disconnected||(this._cleanup(),this._disconnected=!0)}_cleanup(){this._socket&&(this._socket.onopen=this._socket.onmessage=this._socket.onclose=null,this._socket.close(),this._socket=void 0),clearTimeout(this._wsPingTimer)}constructor(e,t,n,r,i,o=5e3){super(),this.pingInterval=o,this._disconnected=!0,this._messagesQueue=[],this._baseUrl=(e?"wss://":"ws://")+t+":"+n+r+"peerjs?key="+i}}class e${startConnection(e){let t=this._startPeerConnection();if(this.connection.peerConnection=t,this.connection.type===w.Media&&e._stream&&this._addTracksToConnection(e._stream,t),e.originator){let n=this.connection,r={ordered:!!e.reliable},i=t.createDataChannel(n.label,r);n._initializeDataChannel(i),this._makeOffer()}else this.handleSDP("OFFER",e.sdp)}_startPeerConnection(){eI.log("Creating RTCPeerConnection.");let e=new RTCPeerConnection(this.connection.provider.options.config);return this._setupListeners(e),e}_setupListeners(e){let t=this.connection.peer,n=this.connection.connectionId,r=this.connection.type,i=this.connection.provider;eI.log("Listening for ICE candidates."),e.onicecandidate=e=>{e.candidate&&e.candidate.candidate&&(eI.log(`Received ICE candidates for ${t}:`,e.candidate),i.socket.send({type:O.Candidate,payload:{candidate:e.candidate,type:r,connectionId:n},dst:t}))},e.oniceconnectionstatechange=()=>{switch(e.iceConnectionState){case"failed":eI.log("iceConnectionState is failed, closing connections to "+t),this.connection.emitError(D.NegotiationFailed,"Negotiation of connection to "+t+" failed."),this.connection.close();break;case"closed":eI.log("iceConnectionState is closed, closing connections to "+t),this.connection.emitError(D.ConnectionClosed,"Connection to "+t+" closed."),this.connection.close();break;case"disconnected":eI.log("iceConnectionState changed to disconnected on the connection with "+t);break;case"completed":e.onicecandidate=()=>{}}this.connection.emit("iceStateChanged",e.iceConnectionState)},eI.log("Listening for data channel"),e.ondatachannel=e=>{eI.log("Received data channel");let r=e.channel;i.getConnection(t,n)._initializeDataChannel(r)},eI.log("Listening for remote stream"),e.ontrack=e=>{eI.log("Received remote stream");let r=e.streams[0],o=i.getConnection(t,n);o.type===w.Media&&this._addStreamToMediaConnection(r,o)}}cleanup(){eI.log("Cleaning up PeerConnection to "+this.connection.peer);let e=this.connection.peerConnection;if(!e)return;this.connection.peerConnection=null,e.onicecandidate=e.oniceconnectionstatechange=e.ondatachannel=e.ontrack=()=>{};let t="closed"!==e.signalingState,n=!1,r=this.connection.dataChannel;r&&(n=!!r.readyState&&"closed"!==r.readyState),(t||n)&&e.close()}async _makeOffer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createOffer(this.connection.options.constraints);eI.log("Created offer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),eI.log("Set localDescription:",n,`for:${this.connection.peer}`);let r={sdp:n,type:this.connection.type,connectionId:this.connection.connectionId,metadata:this.connection.metadata};if(this.connection.type===w.Data){let e=this.connection;r={...r,label:e.label,reliable:e.reliable,serialization:e.serialization}}t.socket.send({type:O.Offer,payload:r,dst:this.connection.peer})}catch(e){"OperationError: Failed to set local offer sdp: Called in wrong state: kHaveRemoteOffer"!=e&&(t.emitError(E.WebRTC,e),eI.log("Failed to setLocalDescription, ",e))}}catch(e){t.emitError(E.WebRTC,e),eI.log("Failed to createOffer, ",e)}}async _makeAnswer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createAnswer();eI.log("Created answer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),eI.log("Set localDescription:",n,`for:${this.connection.peer}`),t.socket.send({type:O.Answer,payload:{sdp:n,type:this.connection.type,connectionId:this.connection.connectionId},dst:this.connection.peer})}catch(e){t.emitError(E.WebRTC,e),eI.log("Failed to setLocalDescription, ",e)}}catch(e){t.emitError(E.WebRTC,e),eI.log("Failed to create answer, ",e)}}async handleSDP(e,t){t=new RTCSessionDescription(t);let n=this.connection.peerConnection,r=this.connection.provider;eI.log("Setting remote description",t);try{await n.setRemoteDescription(t),eI.log(`Set remoteDescription:${e} for:${this.connection.peer}`),"OFFER"===e&&await this._makeAnswer()}catch(e){r.emitError(E.WebRTC,e),eI.log("Failed to setRemoteDescription, ",e)}}async handleCandidate(e){eI.log("handleCandidate:",e);try{await this.connection.peerConnection.addIceCandidate(e),eI.log(`Added ICE candidate for:${this.connection.peer}`)}catch(e){this.connection.provider.emitError(E.WebRTC,e),eI.log("Failed to handleCandidate, ",e)}}_addTracksToConnection(e,t){if(eI.log(`add tracks from stream ${e.id} to peer connection`),!t.addTrack)return eI.error("Your browser does't support RTCPeerConnection#addTrack. Ignored.");e.getTracks().forEach(n=>{t.addTrack(n,e)})}_addStreamToMediaConnection(e,t){eI.log(`add stream ${e.id} to media connection ${t.connectionId}`),t.addStream(e)}constructor(e){this.connection=e}}class eJ extends eM.EventEmitter{emitError(e,t){eI.error("Error:",t),this.emit("error",new eV(`${e}`,t))}}class eV extends Error{constructor(e,t){"string"==typeof t?super(t):(super(),Object.assign(this,t)),this.type=e}}class eG extends eJ{get open(){return this._open}constructor(e,t,n){super(),this.peer=e,this.provider=t,this.options=n,this._open=!1,this.metadata=n.metadata}}class eW extends eG{get type(){return w.Media}get localStream(){return this._localStream}get remoteStream(){return this._remoteStream}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{eI.log(`DC#${this.connectionId} dc connection success`),this.emit("willCloseOnRemote")},this.dataChannel.onclose=()=>{eI.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}addStream(e){eI.log("Receiving stream",e),this._remoteStream=e,super.emit("stream",e)}handleMessage(e){let t=e.type,n=e.payload;switch(e.type){case O.Answer:this._negotiator.handleSDP(t,n.sdp),this._open=!0;break;case O.Candidate:this._negotiator.handleCandidate(n.candidate);break;default:eI.warn(`Unrecognized message type:${t} from peer:${this.peer}`)}}answer(e,t={}){if(this._localStream){eI.warn("Local stream already exists on this MediaConnection. Are you answering a call twice?");return}for(let n of(this._localStream=e,t&&t.sdpTransform&&(this.options.sdpTransform=t.sdpTransform),this._negotiator.startConnection({...this.options._payload,_stream:e}),this.provider._getMessages(this.connectionId)))this.handleMessage(n);this._open=!0}close(){this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this._localStream=null,this._remoteStream=null,this.provider&&(this.provider._removeConnection(this),this.provider=null),this.options&&this.options._stream&&(this.options._stream=null),this.open&&(this._open=!1,super.emit("close"))}constructor(e,t,n){super(e,t,n),this._localStream=this.options._stream,this.connectionId=this.options.connectionId||eW.ID_PREFIX+ex.randomToken(),this._negotiator=new e$(this),this._localStream&&this._negotiator.startConnection({_stream:this._localStream,originator:!0})}}eW.ID_PREFIX="mc_";class eH{_buildRequest(e){let t=this._options.secure?"https":"http",{host:n,port:r,path:i,key:o}=this._options,s=new URL(`${t}://${n}:${r}${i}${o}/${e}`);return s.searchParams.set("ts",`${Date.now()}${Math.random()}`),s.searchParams.set("version",ez.version),fetch(s.href,{referrerPolicy:this._options.referrerPolicy})}async retrieveId(){try{let e=await this._buildRequest("id");if(200!==e.status)throw Error(`Error. Status:${e.status}`);return e.text()}catch(t){eI.error("Error retrieving ID",t);let e="";throw"/"===this._options.path&&this._options.host!==ex.CLOUD_HOST&&(e=" If you passed in a `path` to your self-hosted PeerServer, you'll also need to pass in that same path when creating a new Peer."),Error("Could not get an ID from the server."+e)}}async listAllPeers(){try{let e=await this._buildRequest("peers");if(200!==e.status){if(401===e.status){let e="";throw e=this._options.host===ex.CLOUD_HOST?"It looks like you're using the cloud server. You can email team@peerjs.com to enable peer listing for your API key.":"You need to enable `allow_discovery` on your self-hosted PeerServer to use this feature.",Error("It doesn't look like you have permission to list peers IDs. "+e)}throw Error(`Error. Status:${e.status}`)}return e.json()}catch(e){throw eI.error("Error retrieving list peers",e),Error("Could not get list peers from the server."+e)}}constructor(e){this._options=e}}class eY extends eG{get type(){return w.Data}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{eI.log(`DC#${this.connectionId} dc connection success`),this._open=!0,this.emit("open")},this.dataChannel.onmessage=e=>{eI.log(`DC#${this.connectionId} dc onmessage:`,e.data)},this.dataChannel.onclose=()=>{eI.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}close(e){if(e?.flush){this.send({__peerData:{type:"close"}});return}this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this.provider&&(this.provider._removeConnection(this),this.provider=null),this.dataChannel&&(this.dataChannel.onopen=null,this.dataChannel.onmessage=null,this.dataChannel.onclose=null,this.dataChannel=null),this.open&&(this._open=!1,super.emit("close"))}send(e,t=!1){if(!this.open){this.emitError(x.NotOpenYet,"Connection is not open. You should listen for the `open` event before sending messages.");return}return this._send(e,t)}async handleMessage(e){let t=e.payload;switch(e.type){case O.Answer:await this._negotiator.handleSDP(e.type,t.sdp);break;case O.Candidate:await this._negotiator.handleCandidate(t.candidate);break;default:eI.warn("Unrecognized message type:",e.type,"from peer:",this.peer)}}constructor(e,t,n){super(e,t,n),this.connectionId=this.options.connectionId||eY.ID_PREFIX+eE(),this.label=this.options.label||this.connectionId,this.reliable=!!this.options.reliable,this._negotiator=new e$(this),this._negotiator.startConnection(this.options._payload||{originator:!0,reliable:this.reliable})}}eY.ID_PREFIX="dc_",eY.MAX_BUFFERED_AMOUNT=8388608;class eK extends eY{get bufferSize(){return this._bufferSize}_initializeDataChannel(e){super._initializeDataChannel(e),this.dataChannel.binaryType="arraybuffer",this.dataChannel.addEventListener("message",e=>this._handleDataMessage(e))}_bufferedSend(e){(this._buffering||!this._trySend(e))&&(this._buffer.push(e),this._bufferSize=this._buffer.length)}_trySend(e){if(!this.open)return!1;if(this.dataChannel.bufferedAmount>eY.MAX_BUFFERED_AMOUNT)return this._buffering=!0,setTimeout(()=>{this._buffering=!1,this._tryBuffer()},50),!1;try{this.dataChannel.send(e)}catch(e){return eI.error(`DC#:${this.connectionId} Error when sending:`,e),this._buffering=!0,this.close(),!1}return!0}_tryBuffer(){if(!this.open||0===this._buffer.length)return;let e=this._buffer[0];this._trySend(e)&&(this._buffer.shift(),this._bufferSize=this._buffer.length,this._tryBuffer())}close(e){if(e?.flush){this.send({__peerData:{type:"close"}});return}this._buffer=[],this._bufferSize=0,super.close()}constructor(...e){super(...e),this._buffer=[],this._bufferSize=0,this._buffering=!1}}class eX extends eK{close(e){super.close(e),this._chunkedData={}}_handleDataMessage({data:e}){let t=i(e),n=t.__peerData;if(n){if("close"===n.type){this.close();return}this._handleChunk(t);return}this.emit("data",t)}_handleChunk(e){let t=e.__peerData,n=this._chunkedData[t]||{data:[],count:0,total:e.total};if(n.data[e.n]=new Uint8Array(e.data),n.count++,this._chunkedData[t]=n,n.total===n.count){delete this._chunkedData[t];let e=function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e)n.set(t,r),r+=t.byteLength;return n}(n.data);this._handleDataMessage({data:e})}}_send(e,t){let n=o(e);if(n instanceof Promise)return this._send_blob(n);if(!t&&n.byteLength>this.chunker.chunkedMTU){this._sendChunks(n);return}this._bufferedSend(n)}async _send_blob(e){let t=await e;if(t.byteLength>this.chunker.chunkedMTU){this._sendChunks(t);return}this._bufferedSend(t)}_sendChunks(e){let t=this.chunker.chunk(e);for(let e of(eI.log(`DC#${this.connectionId} Try to send ${t.length} chunks...`),t))this.send(e,!0)}constructor(e,t,r){super(e,t,r),this.chunker=new n,this.serialization=I.Binary,this._chunkedData={}}}class eq extends eK{_handleDataMessage({data:e}){super.emit("data",e)}_send(e,t){this._bufferedSend(e)}constructor(...e){super(...e),this.serialization=I.None}}class eQ extends eK{_handleDataMessage({data:e}){let t=this.parse(this.decoder.decode(e)),n=t.__peerData;if(n&&"close"===n.type){this.close();return}this.emit("data",t)}_send(e,t){let n=this.encoder.encode(this.stringify(e));if(n.byteLength>=ex.chunkedMTU){this.emitError(x.MessageToBig,"Message too big for JSON channel");return}this._bufferedSend(n)}constructor(...e){super(...e),this.serialization=I.JSON,this.encoder=new TextEncoder,this.decoder=new TextDecoder,this.stringify=JSON.stringify,this.parse=JSON.parse}}class eZ extends eJ{get id(){return this._id}get options(){return this._options}get open(){return this._open}get socket(){return this._socket}get connections(){let e=Object.create(null);for(let[t,n]of this._connections)e[t]=n;return e}get destroyed(){return this._destroyed}get disconnected(){return this._disconnected}_createServerConnection(){let e=new eN(this._options.secure,this._options.host,this._options.port,this._options.path,this._options.key,this._options.pingInterval);return e.on(M.Message,e=>{this._handleMessage(e)}),e.on(M.Error,e=>{this._abort(E.SocketError,e)}),e.on(M.Disconnected,()=>{this.disconnected||(this.emitError(E.Network,"Lost connection to server."),this.disconnect())}),e.on(M.Close,()=>{this.disconnected||this._abort(E.SocketClosed,"Underlying socket is already closed.")}),e}_initialize(e){this._id=e,this.socket.start(e,this._options.token)}_handleMessage(e){let t=e.type,n=e.payload,r=e.src;switch(t){case O.Open:this._lastServerId=this.id,this._open=!0,this.emit("open",this.id);break;case O.Error:this._abort(E.ServerError,n.msg);break;case O.IdTaken:this._abort(E.UnavailableID,`ID "${this.id}" is taken`);break;case O.InvalidKey:this._abort(E.InvalidKey,`API KEY "${this._options.key}" is invalid`);break;case O.Leave:eI.log(`Received leave message from ${r}`),this._cleanupPeer(r),this._connections.delete(r);break;case O.Expire:this.emitError(E.PeerUnavailable,`Could not connect to peer ${r}`);break;case O.Offer:{let e=n.connectionId,t=this.getConnection(r,e);if(t&&(t.close(),eI.warn(`Offer received for existing Connection ID:${e}`)),n.type===w.Media){let i=new eW(r,this,{connectionId:e,_payload:n,metadata:n.metadata});t=i,this._addConnection(r,t),this.emit("call",i)}else if(n.type===w.Data){let i=new this._serializers[n.serialization](r,this,{connectionId:e,_payload:n,metadata:n.metadata,label:n.label,serialization:n.serialization,reliable:n.reliable});t=i,this._addConnection(r,t),this.emit("connection",i)}else{eI.warn(`Received malformed connection type:${n.type}`);return}for(let n of this._getMessages(e))t.handleMessage(n);break}default:{if(!n){eI.warn(`You received a malformed message from ${r} of type ${t}`);return}let i=n.connectionId,o=this.getConnection(r,i);o&&o.peerConnection?o.handleMessage(e):i?this._storeMessage(i,e):eI.warn("You received an unrecognized message:",e)}}}_storeMessage(e,t){this._lostMessages.has(e)||this._lostMessages.set(e,[]),this._lostMessages.get(e).push(t)}_getMessages(e){let t=this._lostMessages.get(e);return t?(this._lostMessages.delete(e),t):[]}connect(e,t={}){if(t={serialization:"default",...t},this.disconnected){eI.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect, or call reconnect on this peer if you believe its ID to still be available."),this.emitError(E.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}let n=new this._serializers[t.serialization](e,this,t);return this._addConnection(e,n),n}call(e,t,n={}){if(this.disconnected){eI.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect."),this.emitError(E.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}if(!t){eI.error("To call a peer, you must provide a stream from your browser's `getUserMedia`.");return}let r=new eW(e,this,{...n,_stream:t});return this._addConnection(e,r),r}_addConnection(e,t){eI.log(`add connection ${t.type}:${t.connectionId} to peerId:${e}`),this._connections.has(e)||this._connections.set(e,[]),this._connections.get(e).push(t)}_removeConnection(e){let t=this._connections.get(e.peer);if(t){let n=t.indexOf(e);-1!==n&&t.splice(n,1)}this._lostMessages.delete(e.connectionId)}getConnection(e,t){let n=this._connections.get(e);if(!n)return null;for(let e of n)if(e.connectionId===t)return e;return null}_delayedAbort(e,t){setTimeout(()=>{this._abort(e,t)},0)}_abort(e,t){eI.error("Aborting!"),this.emitError(e,t),this._lastServerId?this.disconnect():this.destroy()}destroy(){this.destroyed||(eI.log(`Destroy peer with ID:${this.id}`),this.disconnect(),this._cleanup(),this._destroyed=!0,this.emit("close"))}_cleanup(){for(let e of this._connections.keys())this._cleanupPeer(e),this._connections.delete(e);this.socket.removeAllListeners()}_cleanupPeer(e){let t=this._connections.get(e);if(t)for(let e of t)e.close()}disconnect(){if(this.disconnected)return;let e=this.id;eI.log(`Disconnect peer with ID:${e}`),this._disconnected=!0,this._open=!1,this.socket.close(),this._lastServerId=e,this._id=null,this.emit("disconnected",e)}reconnect(){if(this.disconnected&&!this.destroyed)eI.log(`Attempting reconnection to server with ID ${this._lastServerId}`),this._disconnected=!1,this._initialize(this._lastServerId);else if(this.destroyed)throw Error("This peer cannot reconnect to the server. It has already been destroyed.");else if(this.disconnected||this.open)throw Error(`Peer ${this.id} cannot reconnect because it is not disconnected from the server!`);else eI.error("In a hurry? We're still trying to make the initial connection!")}listAllPeers(e=e=>{}){this._api.listAllPeers().then(t=>e(t)).catch(e=>this._abort(E.ServerError,e))}constructor(e,t){let n;if(super(),this._serializers={raw:eq,json:eQ,binary:eX,"binary-utf8":eX,default:eX},this._id=null,this._lastServerId=null,this._destroyed=!1,this._disconnected=!1,this._open=!1,this._connections=new Map,this._lostMessages=new Map,e&&e.constructor==Object?t=e:e&&(n=e.toString()),t={debug:0,host:ex.CLOUD_HOST,port:ex.CLOUD_PORT,path:"/",key:eZ.DEFAULT_KEY,token:ex.randomToken(),config:ex.defaultConfig,referrerPolicy:"strict-origin-when-cross-origin",serializers:{},...t},this._options=t,this._serializers={...this._serializers,...this.options.serializers},"/"===this._options.host&&(this._options.host=window.location.hostname),this._options.path&&("/"!==this._options.path[0]&&(this._options.path="/"+this._options.path),"/"!==this._options.path[this._options.path.length-1]&&(this._options.path+="/")),void 0===this._options.secure&&this._options.host!==ex.CLOUD_HOST?this._options.secure=ex.isSecure():this._options.host==ex.CLOUD_HOST&&(this._options.secure=!0),this._options.logFunction&&eI.setLogFunction(this._options.logFunction),eI.logLevel=this._options.debug||0,this._api=new eH(t),this._socket=this._createServerConnection(),!ex.supports.audioVideo&&!ex.supports.data){this._delayedAbort(E.BrowserIncompatible,"The current browser does not support WebRTC");return}if(n&&!ex.validateId(n)){this._delayedAbort(E.InvalidID,`ID "${n}" is invalid`);return}n?this._initialize(n):this._api.retrieveId().then(e=>this._initialize(e)).catch(e=>this._abort(E.ServerError,e))}}eZ.DEFAULT_KEY="peerjs",window.peerjs={Peer:eZ,util:ex},window.Peer=eZ})();</script>
 <script>
 /* =========================================================
-   СНЕЖКИ v1.8.0
+   СНЕЖКИ v1.9.0
    ========================================================= */
-const GAME_VERSION='1.8.0';
+const GAME_VERSION='1.9.0';
 
 /* =========================================================
    ЯЗЫК. Русский текст в коде — это и есть ключ; EN — его перевод.
    T('Волна {n}',{n:3}) подставляет значения. Чего нет в словаре, остаётся по-русски.
    ========================================================= */
 const EN={
+  'Гора переезжает':'Moving hill',
+  'Гора переезжает!':'The hill is moving!',
+  '{name} надевает корону':'{name} takes the crown',
+  '{name} сбивает корону: +2':'{name} knocks off the crown: +2',
+  'Вы в короне: за вас дают 2 фрага':'You wear the crown: worth 2 frags',
+  'Вас откапывают! {n}':'Being dug out! {n}',
   'Для всей команды':'For the whole team',
   'Во весь экран':'Full screen',
   'Игра на весь экран на iPhone':'Full screen on iPhone',
@@ -550,12 +556,12 @@ const EN={
   'Эмоции и фразы':'Emotes and phrases','Смех':'Laugh','Сердце':'Heart','Злость':'Angry','Слёзы':'Tears','Танец':'Dance','Ко мне!':'To me!','Прикрой!':'Cover me!','Вперёд!':'Go!','Отличный бросок!':'Nice throw!','Спасибо!':'Thanks!','Иду!':'Coming!'
 };
 /* Имена ботов — отдельно: «Вьюга» здесь имя, а не погода */
-const EN_NAMES={'Снеговик':'Frosty','Морозко':'Jack Frost','Вьюга':'Gale','Льдинка':'Icicle','Пурга':'Flurry','Сугроб':'Drift','Иней':'Rime','Наст':'Crust','Гололёд':'Slick','Снежинка':'Flake','Метель':'Storm','Наледь':'Glaze','Ледяной король':'Frost King','Ледышка':'Icelet','Печь-Обжора':'Glutton Stove','Печурка':'Little Stove'};
+const EN_NAMES={'Бегунок':'Runner','Щитоносец':'Shieldbearer','Метатель':'Lobber','Шутиха':'Firecracker','Снеговик':'Frosty','Морозко':'Jack Frost','Вьюга':'Gale','Льдинка':'Icicle','Пурга':'Flurry','Сугроб':'Drift','Иней':'Rime','Наст':'Crust','Гололёд':'Slick','Снежинка':'Flake','Метель':'Storm','Наледь':'Glaze','Ледяной король':'Frost King','Ледышка':'Icelet','Печь-Обжора':'Glutton Stove','Печурка':'Little Stove'};
 /* Справка: строки идут в том же порядке, что и пункты в разметке */
 const EN_HELP={ heads:['Computer','Phone','Modes','Classes','Cover and snowballs','Maps','Weather','Events','Bonuses','Score','Playing with friends'], items:[
   '<b>WASD</b> or arrow keys: move','<b>Mouse</b>: aim. Hold the button or Space to wind up, release to throw','<b>E</b>, Shift or right click: class ability','<b>1–0</b>: emotes and phrases, <b>Q</b>: show them all','<b>Esc</b>: pause, <b>M</b>: sound',
   '<b>Left half of the screen</b>: move','<b>Right half</b>: drag to aim and wind up, release to throw. Changed your mind? Move the finger back to the centre and let go','<b>Round button</b> at the bottom right: class ability, the smiley at the top left opens emotes','<b>Quick tap</b> on the right: throw at the nearest opponent you can see',
-  '<b>Classic</b>: knock out every opponent, first to 3 wins','<b>King of the Hill</b>: hold the circle for 20 seconds in total. Your team keeps its progress. After 3 minutes the team with more wins','<b>Capture the Flag</b>: first to 3 captures. You run 10% slower with the flag','<b>Free for All</b>: everyone for themselves, first to 15 frags','<b>Defense</b>: protect the tree from waves together with friends or bots. The Frost King comes with wave 5 and the Glutton Stove, who wants the tree for firewood, with wave 10. After that they take turns. A circle lights up on the ground before a boss strikes: get out of it. After each wave pick one of three upgrades. From wave 6 a green bauble appears: pick it up to heal the tree. After you return to the fight, nothing can hurt you for 1.5 seconds',
+  '<b>Classic</b>: knock out every opponent, first to 3 wins','<b>King of the Hill</b>: hold the circle for 20 seconds in total. Your team keeps its progress. The circle moves every 40 seconds, and you see the new place 5 seconds ahead. After 3 minutes the team with more wins','<b>Capture the Flag</b>: first to 3 captures. You run 10% slower with the flag','<b>Free for All</b>: everyone for themselves, first to 15 frags. The leader with three frags or more wears a crown: everyone can see them, and they are worth two frags','<b>Defense</b>: protect the tree from waves together with friends or bots. The Frost King comes with wave 5 and the Glutton Stove, who wants the tree for firewood, with wave 10. After that they take turns. A circle lights up on the ground before a boss strikes: get out of it. The Runner is quick but weak. The Shieldbearer is covered from the front: go around or break the shield. The Lobber throws from afar over cover. The Firecracker explodes and hits everyone around, monsters too. If a teammate is knocked out, stand by their snowdrift for 2 seconds and they come back on the spot. After each wave pick one of three upgrades. From wave 6 a green bauble appears: pick it up to heal the tree. After you return to the fight, nothing can hurt you for 1.5 seconds',
   '<b>Sniper</b>: 85 health, throws 25% farther. The piercing throw goes through shields and the bucket','<b>Tank</b>: 140 health, slow. Bucket guard stops every snowball except piercing ones for 2.5 seconds','<b>Scout</b>: 75 health, 25% faster. The dash crosses chasms and holes in the ice','<b>Engineer</b>: 95 health, first aid heals 30% more. Builds a snow wall for 12 seconds',
   '<b>Snow and ice</b> crumble from hits and falling ice, and build up again after 30 seconds. <b>Rock</b> always stands','<b>Snowball supply</b> is turned on in the rules: five snowballs, and you make new ones while standing still',
   '<b>Meadow</b>: campfires heal you','<b>River</b>: the ice is slippery and cracks, especially under a crowd. There is no way out of a hole','<b>Cave</b>: it is dark and icicles fall. Hit a crystal to light it up for 5 seconds','<b>Desert</b>: slippery everywhere, and tumbleweeds knock you over','<b>Canyon</b>: a chasm with bridges that sometimes collapse. If you fall, you are out, and the frag goes to whoever hit you in the last 3 seconds. A flag you carried returns to base','<b>Night Field</b>: you cannot see far until the northern lights appear',
@@ -602,6 +608,7 @@ function guessLang(){ return Store.d.lang==='en'||Store.d.lang==='ru'?Store.d.la
 /* ---------- ИКОНКИ (Lucide, лицензия ISC) ----------
    Одни и те же контуры для кнопок (SVG) и для поля (Path2D). */
 const ICONS={
+  shovel:'M21.56 4.56a1.5 1.5 0 0 1 0 2.12l-.47.48a3 3 0 0 1-4.25 0 3 3 0 0 1 0-4.24l.48-.48a1.5 1.5 0 0 1 2.12 0zM16.84 7.16 9 15M5 21a3 3 0 0 0 2.12-.88l3.59-3.59a1 1 0 0 0 0-1.41l-1.83-1.83a1 1 0 0 0-1.41 0l-3.59 3.59A3 3 0 0 0 3 19v1a1 1 0 0 0 1 1z',
   link:'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
   qr:'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM21 15v2M15 21h2M19 19h2v2M12 3v3M12 10v4M3 12h4M16 12h5M12 18v3',
   ban:'M18 6 6 18M6 6l12 12',
@@ -1217,7 +1224,7 @@ const Store={
   load(){ try{ const v=JSON.parse(localStorage.getItem('snezhki')); if(v&&typeof v==='object') for(const k in this.d) if(v[k]!==undefined&&v[k]!==null&&typeof v[k]===typeof this.d[k]) this.d[k]=v[k]; }catch(e){} },
   save(){ try{ localStorage.setItem('snezhki',JSON.stringify(this.d)); }catch(e){} }
 };
-const OPT_IDS=['mode','modeSize','map','obstacleCount','obstacleLayout','breakable','weather','dynamicWeather','evWhirl','evAvalanche','evIce','mapFeatures','ammoMode','waveGoal','botLevel','myClass'];
+const OPT_IDS=['hillMove','mode','modeSize','map','obstacleCount','obstacleLayout','breakable','weather','dynamicWeather','evWhirl','evAvalanche','evIce','mapFeatures','ammoMode','waveGoal','botLevel','myClass'];
 function saveOptions(){ for(const k of OPT_IDS) Store.d.opts[k]=S[k]; Store.save(); }
 const OPT_DEFAULTS={};
 function loadOptions(){
@@ -1779,7 +1786,7 @@ const S={
   obstacleCount:7, obstacleLayout:'standard',
   weather:'clear', map:'snowfield', myClass:'sniper',
   dynamicWeather:false, evWhirl:false, evAvalanche:false, evIce:false,
-  breakable:true, mapFeatures:true, ammoMode:false, waveGoal:10,
+  breakable:true, mapFeatures:true, ammoMode:false, waveGoal:10, hillMove:true,
   holes:[], bridges:[], weeds:[], fires:[], caveLight:0, iceStress:0, featTimer:0,
   coversBase:[], brokenCovers:[], coversDirty:false, navDirty:false, navWait:0, wallId:0,
   tree:{hp:1,flash:0}, wave:{n:0,phase:'break',t:0,queue:[],left:0}, fxQueue:[],
@@ -1970,7 +1977,7 @@ const JOY_MAX=55;
     aimBase.style.left=t.clientX+'px'; aimBase.style.top=t.clientY+'px';
     aimBase.style.opacity='1'; aimKnob.style.opacity='1';
     mobileInput.held=mobileInput.stop=false; mobileInput.tap=null; setAimK(0,0); applyAim(0,0);
-    mobileInput.aimHoldStart=performance.now(); mobileInput.aimReleased=false;
+    mobileInput.aimHoldStart=e.timeStamp; mobileInput.aimReleased=false;
   },{passive:false});
   aimZone.addEventListener('touchmove',e=>{
     e.preventDefault(); if(aid===null) return;
@@ -1987,10 +1994,10 @@ const JOY_MAX=55;
     for(const t of e.changedTouches){
       if(t.identifier!==aid) continue;
       aid=null; aimBase.style.opacity='0'; aimKnob.style.opacity='0'; setAimK(0,0);
-      if(!mobileInput.held&&performance.now()-mobileInput.aimHoldStart<260) mobileInput.tap={t:0};      // короткое касание — бросок в ближайшего
+      if(!mobileInput.held&&e.timeStamp-mobileInput.aimHoldStart<260) mobileInput.tap={t:0};      // короткое касание — бросок в ближайшего
       if(mobileInput.stop) mobileInput.cancel=true; mobileInput.held=mobileInput.stop=false; aimKnob.classList.remove('stop');
       mobileInput.aimActive=false; mobileInput.aimReleased=true;
-      mobileInput.aimReleaseTime=performance.now()-mobileInput.aimHoldStart;
+      mobileInput.aimReleaseTime=e.timeStamp-mobileInput.aimHoldStart;
       break;
     }
   }
@@ -2845,7 +2852,7 @@ function makeEntity(o){
   return e;
 }
 function getMaxHP(e){ if(e.hpMax) return e.hpMax; const c=e.classKey?getClassDef(e.classKey):null; return (c?c.hp:100)+20*pk(e,'coat'); }
-function getSpeedMul(e){ const c=e.classKey?getClassDef(e.classKey):null; return (c?c.speedMul:1)*(1+.07*pk(e,'boots')); }
+function getSpeedMul(e){ const c=e.classKey?getClassDef(e.classKey):null; return (c?c.speedMul:1)*(1+.07*pk(e,'boots'))*(e.raider&&KINDS[e.mob]?KINDS[e.mob].sp:1); }
 function getDmgTakenMul(e){ const c=e.classKey?getClassDef(e.classKey):null; return c?c.dmgTakenMul:1; }
 function getRangeMul(e){ const c=e.classKey?getClassDef(e.classKey):null; return c?c.rangeMul:1; }
 function getCdFor(e){ const c=e.classKey?getClassDef(e.classKey):null; return (c?c.cd:0.34)/(1+.15*pk(e,'fast')); }
@@ -3264,7 +3271,7 @@ function paintPerks(){
 /* ---------- ПРИЁМЫ БОССОВ ----------
    S.hazards: {k:'stomp'|'ember'|'puddle', x,y,r, t — осталось, max, sx,sy — откуда летит, by}
    Любой удар сначала показан на земле, и только потом бьёт. */
-const HAZ=['stomp','ember','puddle'], STOMP_R=185, STOMP_TIME=1.15, EMBER_TIME=1.05, PUDDLE_R=62, PUDDLE_TIME=6, FROST_TIME=1.3;
+const HAZ=['stomp','ember','puddle','lob'], STOMP_R=185, STOMP_TIME=1.15, EMBER_TIME=1.05, PUDDLE_R=62, PUDDLE_TIME=6, FROST_TIME=1.3;
 function updateBosses(dt){
   for(const e of S.entities){
     if(e.frost>0) e.frost=Math.max(0,e.frost-dt);
@@ -3287,6 +3294,7 @@ function updateBosses(dt){
     h.t-=dt; const boss=S.entities.find(e=>e.id===h.by&&e.alive);
     if(h.k==='stomp'){ if(!boss) h.t=0; else if(h.t<=0) stomp(h,boss); }
     else if(h.k==='ember'){ if(h.t<=0){ Object.assign(h,{k:'puddle',t:PUDDLE_TIME,max:PUDDLE_TIME,tick:0}); fx('splash',h.x,h.y); poof(h.x,h.y,14,'#ffb14a'); } }
+    else if(h.k==='lob'){ if(h.t<=0) landLob(h); }
     else { h.tick-=dt; if(h.tick<=0){ h.tick=.4; for(const d of waveDefenders()) if(d.alive&&!d.falling&&dist(d.x,d.y,h.x,h.y)<h.r+d.r*.3) burn(d,5,h.by); } }
   }
   S.hazards=S.hazards.filter(h=>h.t>0).slice(-14);
@@ -3328,7 +3336,7 @@ function drawHazards(){
       for(let i=0;i<4;i++){ const q=(now*.7+i*.27+h.x*.01)%1, bx=h.x+Math.cos(i*2.1+h.y)*r*.5, by=h.y+Math.sin(i*2.1+h.y)*r*.35; ctx.globalAlpha=a*(1-q)*.8; ell(ctx,bx+Math.sin(q*6+i)*4,by-q*34,4+q*5,4+q*5,'#ffffff'); }
       ctx.restore(); continue;
     }
-    const cold=h.k==='stomp', c=cold?'#2a86b8':'#c2541a', soft=cold?'rgba(74,176,224,':'rgba(255,140,40,';
+    const cold=h.k!=='ember', c=cold?'#2a86b8':'#c2541a', soft=cold?'rgba(74,176,224,':'rgba(255,140,40,';
     ctx.save(); ctx.beginPath(); ctx.arc(h.x,h.y,h.r,0,6.283); ctx.fillStyle=soft+'.16)'; ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.stroke(); ctx.setLineDash([13,9]); ctx.lineDashOffset=-now*40; ctx.strokeStyle=c; ctx.stroke(); ctx.setLineDash([]);
     ctx.beginPath(); ctx.arc(h.x,h.y,h.r*p,0,6.283); ctx.fillStyle=soft+(.2+.25*p)+')'; ctx.fill();                       // круг заполнился — удар
     ctx.restore();
@@ -3336,7 +3344,7 @@ function drawHazards(){
 }
 /* Угольки летят дугой поверх всех */
 function drawEmbers(){
-  for(const h of S.hazards){ if(h.k!=='ember') continue; const p=clamp(1-h.t/h.max,0,1), x=h.sx+(h.x-h.sx)*p, y=h.sy+(h.y-h.sy)*p-Math.sin(p*Math.PI)*130; ell(ctx,x,y,17,17,'rgba(255,140,40,.3)'); ell(ctx,x,y,11,11,'#ff9a3d'); ctx.lineWidth=2.4; ctx.strokeStyle='#8a3410'; ctx.beginPath(); ctx.arc(x,y,11,0,6.283); ctx.stroke(); ell(ctx,x-3,y-3,4.5,4,'#fff1c2'); }
+  for(const h of S.hazards){ if(h.k!=='ember'&&h.k!=='lob') continue; const p=clamp(1-h.t/h.max,0,1), x=h.sx+(h.x-h.sx)*p, y=h.sy+(h.y-h.sy)*p-Math.sin(p*Math.PI)*130; if(h.k==='lob'){ ell(ctx,x,y,17.4,17.4,INK); ell(ctx,x,y,15,15,'#ffffff'); ell(ctx,x+4,y+5,8,7,'rgba(120,150,200,.35)'); continue; } ell(ctx,x,y,17,17,'rgba(255,140,40,.3)'); ell(ctx,x,y,11,11,'#ff9a3d'); ctx.lineWidth=2.4; ctx.strokeStyle='#8a3410'; ctx.beginPath(); ctx.arc(x,y,11,0,6.283); ctx.stroke(); ell(ctx,x-3,y-3,4.5,4,'#fff1c2'); }
 }
 /* Ледяная глыба вокруг замороженного */
 function drawFrost(e){
@@ -3361,7 +3369,8 @@ function waveQueue(n){
   const level=n<3?'easy':(n<7?'medium':'hard');
   for(let i=0;i<count;i++){
     const big=n>=3&&i%5===4;
-    q.push({level:big?'medium':level,classKey:big?'tank':['scout','sniper','engineer'][Math.floor(Math.random()*3)],hp:Math.round((big?95:38)+n*2+Math.max(0,n-2)*HP_UP),siege:i%5<3});
+    const kind=waveKind(n,i), K=KINDS[kind], hp=(big?95:38)+n*2+Math.max(0,n-2)*HP_UP;
+    q.push({level:big?'medium':level,kind,classKey:K?K.cls:big?'tank':['scout','sniper','engineer'][Math.floor(Math.random()*3)],hp:Math.round(hp*(K?K.hp:1)),siege:kind?kind!=='shield':i%5<3});
   }
   if(waveBoss(n)) q.splice(Math.floor(count/2),0,{level:'hard',classKey:null,hp:170+n*26+d*75,siege:true,boss:true});
   return q;
@@ -3370,9 +3379,9 @@ function spawnRaider(o,i){
   const side=Math.floor(Math.random()*4), m=60;
   const p=side===0?{x:m,y:rand(m,ARENA.h-m)}:side===1?{x:ARENA.w-m,y:rand(m,ARENA.h-m)}:side===2?{x:rand(m,ARENA.w-m),y:m}:{x:rand(m,ARENA.w-m),y:ARENA.h-m};
   const sp=freeSpot(p.x,p.y);
-  const mob=o.boss?waveBoss(S.wave.n):waveMob(S.wave.n);
+  const K=KINDS[o.kind], mob=o.boss?waveBoss(S.wave.n):K?o.kind:waveMob(S.wave.n);
   const e=makeEntity({id:'raid'+S.wave.n+'_'+i,name:MOBS[mob].name,mob,team:1,isBot:true,level:o.level,classKey:o.classKey,x:sp.x,y:sp.y,siege:o.siege,boss:!!o.boss,raider:true});
-  e.r=o.boss?36:(o.classKey==='tank'?21:18);      // мелкие, а крепкие чуть крупнее
+  e.r=o.boss?36:K?K.r:(o.classKey==='tank'?21:18); if(K&&K.guard) e.ghp=K.guard;      // мелкие, а крепкие чуть крупнее
   e.hpMax=o.hp; e.hp=e.maxHP=o.hp; e.angle=e.botAim=Math.atan2(ARENA.h/2-e.y,ARENA.w/2-e.x); e.role='aggressor'; e.roleTimer=1e9; e.abCd=rand(2,6);
   S.entities.push(e); poof(e.x,e.y,14,'#ffffff');
   if(S.net.isHost) broadcast({t:'ent',list:[raiderInfo(e)]});
@@ -3383,7 +3392,7 @@ function updateWaves(dt){
   const W=S.wave; S.tree.flash=Math.max(0,S.tree.flash-dt*4);
   S.entities=S.entities.filter(e=>!e.raider||e.alive||(e.deadT=(e.deadT||0)+dt)<3);
   if(S.tree.hp<=0){ S.scores=[0,1]; S.matchOver=true; S.roundActive=false; S.roundEndTimer=4; setRoundMsg('Ёлка упала!',teamColor(1)); startCheer(1,true); return; }
-  updateBosses(dt); updatePerks(dt);
+  updateBosses(dt); updateMobs(dt); updateHelp(dt); updatePerks(dt);
   const alive=S.entities.filter(e=>e.raider&&e.alive).length; W.left=W.queue.length+alive;
   if(W.phase==='break'){
     W.t-=dt; if(W.t>0) return;
@@ -3488,7 +3497,7 @@ function resetGear(e){
   e.input.mx=0; e.input.my=0; e.input.c=false; e.input.s=false; e.falling=false; e.fallTimer=0; e.fallDepth=0;
 }
 function resetRound(){
-  S.hazards=[]; S.balls=[]; S.particles=[]; S.icicles=[]; S.whirlwinds=[];
+  S.crown=null; S.hazards=[]; S.balls=[]; S.particles=[]; S.icicles=[]; S.whirlwinds=[];
   S.bigIcicles=[]; S.avalanche=null;
   S.avalancheWarning=null;
   S.icicleTimer=2.0; S.bigIcicleTimer=15;
@@ -3522,7 +3531,7 @@ function resetRound(){
     e.botAim = e.angle;
   }
   if(S.mode==='koth'){
-    S.koth={progress:[0,0],owner:-1,frozen:true};
+    S.koth={progress:[0,0],owner:-1,frozen:true,x:ARENA.w/2,y:ARENA.h/2,t:HILL_STAY,next:null,mirror:null,lastMid:true};
   }
   if(S.mode==='ctf'){
     const cy=ARENA.h/2;
@@ -3568,7 +3577,7 @@ function clearWorld(){
 function setRoundMsg(key,color,sec,vars){ S.roundMsg={key,color,vars}; S.roundMsgTimer=sec||0; }
 function roundText(m){ const v=Object.assign({},m.vars); if(v.team!==undefined) v.team=teamName(v.team); if(v.name!==undefined) v.name=nm(v.name); return T(m.key,v); }
 /* Правила, которые гость получает от хоста вместе со стартом */
-const RULES=['evWhirl','evAvalanche','evIce','breakable','mapFeatures','ammoMode','waveGoal'];
+const RULES=['hillMove','evWhirl','evAvalanche','evIce','breakable','mapFeatures','ammoMode','waveGoal'];
 const matchRules=()=>Object.fromEntries(RULES.map(k=>[k,S[k]]));
 function onMatchStart(roster, modeKey, sizeVal, obstacles, weather, map, dynWeather, rules){
   if(rules) for(const k of RULES) if(rules[k]!==undefined) S[k]=rules[k];
@@ -4138,12 +4147,14 @@ function botObjective(e,mates,enemies){
     else return leash(e,by.x,by.y,120,75,2.4);
   }
   if(S.mode==='koth'){
-    const x=ARENA.w/2, y=ARENA.h/2, r=getModeDef().zoneRadius, d=dist(e.x,e.y,x,y);
+    const go=S.koth.next&&e.role!=='defender'&&S.koth.t<3.5?S.koth.next:null, x=go?go.x:hillX(), y=go?go.y:hillY(), r=getModeDef().zoneRadius, d=dist(e.x,e.y,x,y);      // защитники держат старое место до конца, остальные выдвигаются
     const hold=(e.role==='defender'?0.6:0.8)*r;
     return leash(e,x,y,hold,hold*.5,d>r?2.2:1.8);
   }
   if(S.mode==='waves'){
     if(e.team===1) return null;
+    const down=waveDefenders().filter(d=>d!==e&&canDig(d)&&d.respawnAt-S.gameTime>1.5&&dist(d.x,d.y,e.x,e.y)<420&&!mates.some(q=>q.isBot&&dist(q.x,q.y,d.x,d.y)<dist(e.x,e.y,d.x,d.y))).sort((a,b)=>dist(a.x,a.y,e.x,e.y)-dist(b.x,b.y,e.x,e.y))[0];
+    if(down&&e.hp>e.maxHP*.35) return dist(down.x,down.y,e.x,e.y)<HELP_R*.6?null:{x:down.x,y:down.y,w:3};      // ближайший бот идёт откапывать
     const x=ARENA.w/2, y=ARENA.h/2; return leash(e,x,y,300,190,2);    // защитники держатся у ёлки
   }
   if(S.mode!=='ctf') return null;
@@ -4260,7 +4271,7 @@ function windDrift(t){ if(!S.wind.active) return {x:0,y:0}; const k=WIND_FORCE/B
 /* Где бот думает, что противник: видит — точно; недавно видели свои — там; иначе примерная догадка.
    Точного места спрятавшегося бот не знает */
 function botBelief(e,P,o,vis){
-  if(vis||o.isTree||o.hasFlag&&S.mode==='ctf') return o;         // флаг видно всем
+  if(vis||o.isTree||o.hasFlag&&S.mode==='ctf'||S.mode==='dm'&&o.id===S.crown) return o;         // флаг видно всем
   const m=o.seen&&o.seen[e.team];
   if(m&&S.gameTime-m.t<4.5&&!(m.done&&m.done[e.id])){ if(dist(e.x,e.y,m.x,m.y)>60) return m; (m.done=m.done||{})[e.id]=1; }
   if(e.soundAlert) return e.soundAlert;
@@ -4283,6 +4294,7 @@ function botUpdate(e,dt){
   const inp=e.input;
   inp.mx=0; inp.my=0; inp.c=false;
   if(e.falling||e.cast>0||e.frost>0){ if(e.cast>0){ e.charging=false; e.charge=0; } return; }
+  if(e.fuse>0) return; if(e.mob==='thrower') return throwerBrain(e); if(e.mob==='bomber') return bomberBrain(e);
 
   const isFFA=getModeDef().ffa, nowMs=performance.now();
   const team=S.entities.filter(o=>o.team===e.team);
@@ -4315,6 +4327,7 @@ function botUpdate(e,dt){
       if(vis&&o.hp<20) sc+=180;
       if(vis&&o.charging) sc+=130;
       if(o.hasFlag) sc+=400;
+      if(isFFA&&o.id===S.crown) sc+=260;
       if(o.id===e.targetId) sc+=70;
       if(isFFA) sc-=S.entities.filter(b=>b.isBot&&b.alive&&b.id!==e.id&&b.targetId===o.id).length*200;
       else if(P.teamPlay && mates.some(m=>m.targetId===o.id)) sc+=130;
@@ -4456,9 +4469,39 @@ function botUpdate(e,dt){
   }
 }
 /* ---------- KOTH ---------- */
+/* ---------- ГОРА ПЕРЕЕЗЖАЕТ ----------
+   S.koth: x,y — где круг, t — сколько стоит ещё, next — куда поедет (виден последние HILL_WARN секунд).
+   Боковые места идут парами: сначала ближе к одной команде, следом зеркально к другой — никому не выгоднее. */
+const HILL_STAY=40, HILL_WARN=5;
+const hillX=()=>S.koth&&S.koth.x||ARENA.w/2, hillY=()=>S.koth&&S.koth.y||ARENA.h/2;
+function hillFits(x,y){
+  let free=0; for(let i=0;i<40;i++){ const a=i*2.4, d=Math.sqrt((i+.5)/40)*140, px=x+Math.cos(a)*d, py=y+Math.sin(a)*d; if(px>30&&py>30&&px<ARENA.w-30&&py<ARENA.h-30&&!nearCanyon(px,py,8)&&!S.obstacles.some(o=>dist(px,py,o.x,o.y)<o.r)) free++; } return free>=26;
+}
+function nextHill(){
+  const K=S.koth, W=ARENA.w, H=ARENA.h; if(K.mirror){ const m=K.mirror; K.mirror=null; if(hillFits(m.x,m.y)) return m; }
+  const mid=[{x:W/2,y:H*.5},{x:W/2,y:H*.23},{x:W/2,y:H*.77}], side=[]; for(const fx of [.27,.32]) for(const fy of [.3,.5,.7]) side.push({x:W*fx,y:H*fy});
+  const ok=p=>dist(p.x,p.y,K.x,K.y)>245&&hillFits(p.x,p.y), pairs=side.filter(p=>ok(p)&&hillFits(W-p.x,H-p.y)), m=mid.filter(ok);
+  if(pairs.length&&(!m.length||K.lastMid)){ const p=pairs[Math.floor(Math.random()*pairs.length)], q={x:W-p.x,y:H-p.y}, left=Math.random()<.5; K.lastMid=false; K.mirror=left?q:p; return left?p:q; }
+  if(m.length){ K.lastMid=true; return m[Math.floor(Math.random()*m.length)]; }
+  return null;
+}
+function moveHill(dt){
+  const K=S.koth; if(!S.hillMove) return; K.t-=dt;
+  if(K.t<=HILL_WARN&&!K.next&&K.t>0){ K.next=nextHill(); if(!K.next){ K.t=10; return; } setRoundMsg('Гора переезжает!','#c07d0c',2); fx('warn',K.next.x,K.next.y); }
+  if(K.t<=0&&K.next){ poof(K.x,K.y,20,'#ffffff'); K.x=K.next.x; K.y=K.next.y; K.next=null; K.t=HILL_STAY; K.owner=-1; poof(K.x,K.y,34,'#ffe08a'); fx('capture'); }
+}
+/* Куда ехать, если цель за краем экрана */
+function drawPointer(x,y,col,paint){
+  const cw=window.innerWidth, ch=window.innerHeight, X=x*view.scale+view.ox, Y=y*view.scale+view.oy, m=46; if(X>m&&Y>m+30&&X<cw-m&&Y<ch-m) return;
+  const cx=cw/2, cy=ch/2, a=Math.atan2(Y-cy,X-cx), k=Math.min((cw/2-m)/Math.max(1e-6,Math.abs(Math.cos(a))),(ch/2-m-(Math.sin(a)<0?34:0))/Math.max(1e-6,Math.abs(Math.sin(a)))), px=cx+Math.cos(a)*k; let py=cy+Math.sin(a)*k;
+  if(getModeDef().ffa&&px>cw-220){ const q=clamp(Math.min(cw/560,ch/520),.62,1); py=Math.max(py,ffaBoardTop()+(S.entities.length*23+12)*q+30); }      // не наезжаем на таблицу
+  ctx.save(); ctx.translate(px,py); ctx.save(); ctx.rotate(a); poly(ctx,[[33,0],[17,-13],[17,13]]); ctx.fillStyle=col; ctx.fill(); ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.strokeStyle=INK; ctx.stroke(); ctx.restore();
+  ell(ctx,0,0,21,21,INK); ell(ctx,0,0,18.5,18.5,'#ffffff'); paint(); ctx.restore();
+}
 function updateKoth(dt){
   if(!S.roundActive||S.matchOver) return;
-  const K=S.koth, m=getModeDef(), x=ARENA.w/2, y=ARENA.h/2;
+  moveHill(dt);
+  const K=S.koth, m=getModeDef(), x=hillX(), y=hillY();
   const inside=S.entities.filter(e=>e.alive&&!e.falling&&dist(e.x,e.y,x,y)<m.zoneRadius+e.r*0.5);
   const teams=[0,1].filter(t=>inside.some(e=>e.team===t));
   K.frozen=teams.length!==1;           // в круге обе команды или никого — счёт стоит
@@ -4530,10 +4573,23 @@ function leash(e,x,y,far,near,w){
   return e.back?{x,y,w}:null;
 }
 /* ---------- FFA ---------- */
+/* ---------- КОРОНА ЛИДЕРА ----------
+   «Охота»: у кого больше всех фрагов (с трёх), тот в короне. Его видно всем, и за него дают два фрага. */
+const CROWN_FROM=3, ffaScore=e=>e.stats.kills+(e.stats.bonus||0);
+function updateCrown(){
+  const top=Math.max(0,...S.entities.map(ffaScore)), first=S.entities.filter(e=>ffaScore(e)===top); let id=null;
+  if(top>=CROWN_FROM) id=first.length===1?first[0].id:first.some(e=>e.id===S.crown)?S.crown:null;
+  if(id===S.crown) return; S.crown=id; if(id){ setRoundMsg('{name} надевает корону','#c07d0c',1.8,{name:first.find(e=>e.id===id).name}); fx('capture'); }
+}
+function drawCrown(c,x,y,s){
+  c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; c.beginPath(); c.moveTo(-15,9); c.lineTo(-17,-8); c.lineTo(-8,-1); c.lineTo(0,-14); c.lineTo(8,-1); c.lineTo(17,-8); c.lineTo(15,9); c.closePath(); c.fillStyle='#ffcf4a'; c.fill(); c.save(); c.clip(); c.fillStyle='rgba(192,125,12,.45)'; c.fillRect(2,-16,20,30); c.restore(); inkLine(c,2.8);
+  rr(c,-16,6,32,6.5,3); c.fillStyle='#f5b53d'; c.fill(); inkLine(c,2.4); for(const [px,py,q] of [[-17,-9,'#e2483d'],[0,-15,'#6fd3ff'],[17,-9,'#e2483d']]){ ell(c,px,py,4.2,4.2,INK); ell(c,px,py,2.6,2.6,q); } c.restore();
+}
 function checkFFAWinner(){
   if(S.matchOver) return;
+  updateCrown();
   for(const e of S.entities){
-    if(e.stats && e.stats.kills >= getModeDef().winScore){
+    if(e.stats && ffaScore(e) >= getModeDef().winScore){
       S.matchOver=true; S.roundActive=false; S.roundEndTimer=4;
       setRoundMsg('{name} победил!', teamColor(e.team),0,{name:e.name}); startCheer(e.team,true);
       return;
@@ -4910,6 +4966,7 @@ function updateBalls(dt){
 function damageEntity(e,b){
   const a=Math.atan2(b.vy,b.vx), kb=130+270*b.power, attacker=S.entities.find(x=>x.id===b.owner);
   if(e.invul>0){ fx('block',e.x,e.y,e.id); return; }
+  if(shieldStops(e,b,a)) return;
   if(e.guard>0&&!b.pierce){ e.vx+=Math.cos(a)*kb*0.25; e.vy+=Math.sin(a)*kb*0.25; fx('block',e.x,e.y,e.id); return; }
   if(e.shieldActive){ e.shieldActive=false; poof(e.x,e.y,14,'#ffd75a'); fx('shieldbreak',e.x,e.y,e.id); if(!b.pierce) return; }
   const dmg=ballDamage(b)*getDmgTakenMul(e);
@@ -4927,7 +4984,8 @@ function killEntity(e,attacker,fell){
   e.falling=false;
   if(e.boss) for(const d of waveDefenders()) d.stats.giants++;
   if(attacker&&attacker!==e&&Math.random()<.13){ if(attacker.isBot) hostEmote(attacker,'laugh'); else { const b=S.entities.find(q=>q.isBot&&q.alive&&q.team===attacker.team); if(b) hostEmote(b,'nice'); } }
-  e.hp=0; e.alive=false; e.ghostActive=false;
+  e.hp=0; e.alive=false; e.ghostActive=false; if(e.mob==='bomber'&&!fell) burstBomber(e,attacker);
+  if(attacker&&attacker!==e&&S.mode==='dm'&&S.crown===e.id){ attacker.stats.bonus=(attacker.stats.bonus||0)+1; setRoundMsg('{name} сбивает корону: +2','#c07d0c',1.8,{name:attacker.name}); fx('perk',attacker.x,attacker.y,attacker.id); }
   if(attacker){ attacker.stats.kills++; if(fell) attacker.stats.pushes++; fx('kill',undefined,undefined,attacker.id); }
   if(e.stats) e.stats.deaths++;
   addKillfeed(attacker,e,fell);
@@ -4940,7 +4998,7 @@ function killEntity(e,attacker,fell){
   poof(e.x,e.y,26,'#dff0ff');
   poof(e.x,e.y,14,teamLight(e.team));
   const m=getModeDef();
-  if(m.respawnTime>0 && !S.matchOver && !e.raider) e.respawnAt=S.gameTime+m.respawnTime;
+  if(m.respawnTime>0 && !S.matchOver && !e.raider) e.respawnAt=S.gameTime+(S.mode==='waves'?waveRespawn():m.respawnTime);
   if(S.mode==='ctf' && e.hasFlag){
     const flag=S.ctf.flags.find(f=>f.carrier===e.id);
     if(flag){
@@ -5400,7 +5458,12 @@ function drawIcicles(list,ring,warn,k){
 
 /* ---------- РЕЖИМЫ ---------- */
 function drawKothZone(){
-  const x=ARENA.w/2, y=ARENA.h/2, r=getModeDef().zoneRadius, K=S.koth, own=K.owner;
+  const x=hillX(), y=hillY(), r=getModeDef().zoneRadius, K=S.koth, own=K.owner;
+  if(K.next){                                  // новое место: пунктир, флажок и отсчёт
+    const q=K.next, now=performance.now()/1000, z=1+.03*Math.sin(now*6); ctx.save(); ctx.translate(q.x,q.y); ctx.beginPath(); ctx.arc(0,0,r*z,0,6.283); ctx.fillStyle='rgba(245,181,61,.16)'; ctx.fill(); ctx.setLineDash([18,14]); ctx.lineDashOffset=-now*50; ctx.lineWidth=9; ctx.strokeStyle='#ffffff'; ctx.stroke(); ctx.lineWidth=5; ctx.strokeStyle='#c07d0c'; ctx.stroke(); ctx.setLineDash([]);
+    ctx.textAlign='center'; label(ctx,Math.max(1,Math.ceil(K.t)),0,24,`800 66px ${FONT_BIG}`,'#c07d0c','#ffffff',10); ctx.restore();
+  }
+  ctx.save(); if(K.next&&Math.sin(performance.now()/90)>.2) ctx.globalAlpha*=.55;
   const col=own>=0?teamColor(own):'#8fa3bd';
   // заливка обходит укрытия, чтобы не красить камень
   ctx.beginPath(); ctx.arc(x,y,r,0,6.283);
@@ -5415,6 +5478,7 @@ function drawKothZone(){
     t===0?ctx.arc(x,y,r-13,Math.PI/2,Math.PI/2+a):ctx.arc(x,y,r-13,Math.PI/2-a,Math.PI/2);
     ctx.strokeStyle=teamColor(t); ctx.stroke();
   }
+  ctx.restore();
 }
 function drawBases(){
   for(let t=0;t<2;t++){
@@ -5563,12 +5627,12 @@ const inkLine=(c,w,s)=>{ c.lineWidth=w||2; c.strokeStyle=s||INK; c.stroke(); };
 const IMP_COAT={scout:'#3f8f9c',sniper:'#2f4f86',engineer:'#6a4fa3',tank:'#26304a'};
 function drawImp(c,o){
   const pz=o.pose||null, tm=performance.now()/1000, ang=pz?1.57+Math.sin(tm*4)*.4:o.angle, k=o.r/20, fx=Math.cos(ang), fy=Math.sin(ang), back=fy<-.45, dir=fx>=0?1:-1;
-  const F=h=>o.flash>.25?'#ffffff':h, coat=IMP_COAT[o.cls]||'#2f4f86', big=o.cls==='tank';
+  const F=h=>o.flash>.25?'#ffffff':h, coat=o.coat||IMP_COAT[o.cls]||'#2f4f86', big=o.cls==='tank';
   c.save(); c.scale(k,k); c.lineJoin='round'; c.lineCap='round'; if(pz) c.translate(0,-Math.abs(Math.sin(tm*7))*10);
   for(const s of [-1,1]){ const w=Math.sin(o.phase+(s>0?Math.PI:0))*o.amp; rr(c,s*6-4.6+w*4*fx,12-Math.max(0,w)*6,9.2,9.5,4); c.fillStyle=F('#26304a'); c.fill(); inkLine(c); }
   c.translate(0,Math.abs(Math.sin(o.phase))*o.amp*-2.4);
   const wind=o.power!=null, arms=()=>{
-    const h1=pz?[17,-15]:[fx*(wind?21:16)-fy*3,fy*(wind?17:11)+4], h2=pz?[-17,-15]:[(Math.abs(fx)<.5?-1:-dir)*14,8];
+    if(o.noArms) return; const h1=pz?[17,-15]:[fx*(wind?21:16)-fy*3,fy*(wind?17:11)+4], h2=pz?[-17,-15]:[(Math.abs(fx)<.5?-1:-dir)*14,8];
     for(const h of [h2,h1]){ c.beginPath(); c.moveTo(h[0]>0?8:-8,3); c.lineTo(h[0],h[1]); inkLine(c,9.4); inkLine(c,5.8,F(coat)); c.beginPath(); c.arc(h[0],h[1],4.4,0,6.283); c.fillStyle=F('#d9f3fc'); c.fill(); inkLine(c); }
     if(wind){ const r=4+8*o.power; c.beginPath(); c.arc(fx*27,fy*25+2,r,0,6.283); c.fillStyle=o.ice?'#8fdcf7':'#ffffff'; c.fill(); inkLine(c,2,'#4d6c95'); }
   };
@@ -5631,7 +5695,84 @@ function drawStove(c,o,big){
   }
   if(!back) arms(); c.restore();
 }
-const MOBS={ king:{name:'Ледяной король',boss:true,draw:(c,o)=>drawIceKing(c,o)}, imp:{name:'Ледышка',draw:(c,o)=>drawImp(c,o)}, stove:{name:'Печь-Обжора',boss:true,hot:true,draw:(c,o)=>drawStove(c,o,true)}, pot:{name:'Печурка',hot:true,draw:(c,o)=>drawStove(c,o,false)} };
+/* ---------- РАЗНЫЕ МОНСТРЫ ----------
+   Вид задаёт mob. wave — с какой волны приходит, slot — какие места в волне занимает, hp и sp — доли от обычного. */
+const KINDS={
+  runner:{wave:2,hp:.7,sp:1.5,r:16,cls:'scout',fits:i=>i%5===1},
+  shield:{wave:4,hp:.9,sp:.78,r:21,cls:'tank',fits:i=>i%5===4,guard:95},
+  thrower:{wave:6,hp:1.05,sp:.85,r:18,cls:'sniper',fits:i=>i%5===3},
+  bomber:{wave:7,hp:.95,sp:1.25,r:18,cls:'engineer',fits:i=>i%10===2}
+};
+const LOB_R=60, LOB_TIME=1.25, FUSE=.95;
+const waveKind=(n,i)=>waveMob(n)!=='imp'?null:Object.keys(KINDS).find(k=>n>=KINDS[k].wave&&KINDS[k].fits(i))||null;
+/* Метатель держится поодаль и кидает по дуге через укрытия; куда упадёт, видно заранее */
+function throwerBrain(e){
+  const near=waveDefenders().filter(d=>d.alive&&!d.falling).sort((a,b)=>dist(a.x,a.y,e.x,e.y)-dist(b.x,b.y,e.x,e.y))[0], tree={x:ARENA.w/2,y:ARENA.h/2}, t=near&&dist(near.x,near.y,e.x,e.y)<520?near:tree, d=dist(t.x,t.y,e.x,e.y);
+  e.angle=e.botAim=Math.atan2(t.y-e.y,t.x-e.x); const v=navDir(e,'target',t.x,t.y), k=d>430?1:d<290?-1:0, s=Math.sin(S.gameTime*.7+e.r+seedOf(e))*.5;
+  e.input.mx=v.x*k-v.y*s; e.input.my=v.y*k+v.x*s; if(k<0&&(e.x<80||e.x>ARENA.w-80||e.y<80||e.y>ARENA.h-80)){ e.input.mx=-v.y; e.input.my=v.x; }
+  e.lob={x:t.x+(t.vx||0)*.5,y:t.y+(t.vy||0)*.5}; if(d<560&&e.moveT<=0){ e.cast=.85; e.moveT=rand(3.4,4.8); }
+}
+/* Шутиха бежит к ёлке, но рванёт и рядом с защитником */
+function bomberBrain(e){
+  const d0=waveDefenders().filter(d=>d.alive&&!d.falling&&!(d.invul>0)).sort((a,b)=>dist(a.x,a.y,e.x,e.y)-dist(b.x,b.y,e.x,e.y))[0], chase=d0&&dist(d0.x,d0.y,e.x,e.y)<170, t=chase?d0:{x:ARENA.w/2,y:ARENA.h/2};
+  if(dist(t.x,t.y,e.x,e.y)<(chase?56:72)){ e.fuse=FUSE; fx('warn',e.x,e.y); return; }
+  const v=navDir(e,'target',t.x,t.y); e.angle=e.botAim=Math.atan2(v.y,v.x); e.input.mx=v.x; e.input.my=v.y;
+}
+function updateMobs(dt){
+  for(const e of S.entities){
+    if(!e.raider||!e.alive) continue;
+    if(e.mob==='thrower'){
+      e.moveT=(e.moveT===undefined?rand(1.5,3):e.moveT)-dt;
+      if(e.cast>0){ e.cast-=dt; if(e.cast<=0&&e.lob){ S.hazards.push({k:'lob',x:clamp(e.lob.x+rand(-22,22),40,ARENA.w-40),y:clamp(e.lob.y+rand(-22,22),40,ARENA.h-40),r:LOB_R,t:LOB_TIME,max:LOB_TIME,sx:e.x,sy:e.y-40,by:e.id}); fx('throw',e.x,e.y); } }
+    }
+    if(e.fuse>0){ e.fuse-=dt; if(e.fuse<=0) killEntity(e,null); }
+  }
+}
+function landLob(h){
+  fx('splash',h.x,h.y); poof(h.x,h.y,22,'#ffffff');
+  for(const d of waveDefenders()) if(d.alive&&!d.falling&&dist(d.x,d.y,h.x,h.y)<h.r+d.r*.4) damageEntity(d,{vx:d.x-h.x,vy:d.y-h.y,power:.2,flat:20,owner:h.by,team:1,gun:true});
+  if(dist(h.x,h.y,ARENA.w/2,ARENA.h/2)<h.r+25){ S.tree.hp-=9; S.tree.flash=1; }
+}
+/* Взрыв шутихи бьёт всех вокруг: и защитников, и своих. Подстрелить её в толпе монстров выгодно */
+function burstBomber(e,by){
+  fx('boom',e.x,e.y); boomRing(e.x,e.y);
+  for(const o of S.entities.slice()){ if(o===e||!o.alive||o.falling||dist(o.x,o.y,e.x,e.y)>BOOM_R+o.r*.4) continue; damageEntity(o,{vx:o.x-e.x,vy:o.y-e.y,power:.7,flat:o.team===1?45:28,owner:o.team===1&&by?by.id:e.id,team:1,gun:true}); }
+  if(dist(e.x,e.y,ARENA.w/2,ARENA.h/2)<BOOM_R+30){ S.tree.hp-=26; S.tree.flash=1; }
+}
+/* Щит держит всё, что летит спереди. Обойдите сбоку, пробейте или прокатите ком */
+function shieldStops(e,b,a){
+  if(!(e.ghp>0)||b.pierce||b.kind==='roll'||Math.cos(a-e.angle)>-.25) return false;
+  e.ghp-=ballDamage(b); e.vx+=Math.cos(a)*40; e.vy+=Math.sin(a)*40; poof(e.x+Math.cos(e.angle)*24,e.y+Math.sin(e.angle)*20,8,'#bfeafb'); fx(e.ghp>0?'block':'shieldbreak',e.x,e.y,e.id); return true;
+}
+/* ---------- Как они выглядят ---------- */
+function drawRunner(c,o){
+  const k=o.r/20, fx=Math.cos(o.angle), fy=Math.sin(o.angle), tm=performance.now()/1000, bx=-fx, by=-fy*.6; c.save(); c.scale(k,k); c.lineCap='round'; c.lineJoin='round';
+  const scarf=()=>{ c.beginPath(); c.moveTo(bx*6,-2); for(let i=1;i<=4;i++) c.lineTo(bx*(6+i*9)+Math.sin(tm*14+i)*2.4*Math.abs(fy),-2+by*i*7+Math.sin(tm*14+i*1.3)*3.4-i); inkLine(c,10); inkLine(c,6,'#ffcf4a'); };
+  if(fy>-.45) scarf(); c.restore(); drawImp(c,Object.assign({},o,{coat:'#e07a2c'}));
+  if(fy<=-.45){ c.save(); c.scale(k,k); c.lineCap='round'; c.lineJoin='round'; c.beginPath(); c.moveTo(-14,-10); c.quadraticCurveTo(0,-7,14,-10); inkLine(c,4); scarf(); c.restore(); }
+  if(fy>-.45){ c.save(); c.scale(k,k); c.translate(0,Math.abs(Math.sin(o.phase))*o.amp*-2.4); const ex=fx*7.4, ey=-9.5+fy*3.4, g=5.8*(1-Math.abs(fx)*.22); c.beginPath(); c.moveTo(ex-g-9,ey-2); c.lineTo(ex+g+9,ey-2); inkLine(c,4); for(const s of [-1,1]){ ell(c,ex+s*g,ey,5.6,5.2,INK); ell(c,ex+s*g,ey,3.8,3.5,'#ffd75a'); ell(c,ex+s*g-1.2,ey-1.2,1.3,1.1,'#ffffff'); } c.restore(); }
+}
+function drawShielder(c,o){
+  const e=o.ext||{}, g=e.ghp===undefined?95:e.ghp, k=o.r/20, fx=Math.cos(o.angle), fy=Math.sin(o.angle), slab=()=>{
+    if(g<=0) return; const w=9+16*Math.abs(fy), x=fx*25, y=fy*17+1, H=21; c.save(); c.scale(k,k); c.translate(x,y); c.lineJoin='round'; const path=()=>{ c.beginPath(); c.moveTo(-w,-H+5); c.quadraticCurveTo(0,-H-5,w,-H+5); c.lineTo(w,8); c.quadraticCurveTo(w*.7,18,0,H+2); c.quadraticCurveTo(-w*.7,18,-w,8); c.closePath(); }; path(); c.fillStyle='#8fd3f2'; c.fill(); c.save(); c.clip(); c.fillStyle='rgba(42,120,175,.3)'; c.fillRect(w*.2,-30,w,60); poly(c,[[-w,-6],[-w*.2,-26],[w*.25,-26],[-w,8]]); c.fillStyle='rgba(255,255,255,.65)'; c.fill(); c.restore(); path(); inkLine(c,2.6);
+    ell(c,0,-1,4.6,5,INK); ell(c,0,-1,2.8,3.2,'#ffffff'); if(g<62){ c.beginPath(); c.moveTo(-w*.8,-10); c.lineTo(-w*.2,-3); c.lineTo(-w*.5,7); inkLine(c,1.8); } if(g<32){ c.beginPath(); c.moveTo(w*.7,-13); c.lineTo(w*.2,-2); c.lineTo(w*.7,6); c.lineTo(w*.1,15); inkLine(c,1.8); } c.restore(); };
+  if(fy<-.2) slab(); drawImp(c,Object.assign({},o,{coat:'#3d4a6b',cls:'tank'})); if(fy>=-.2) slab();
+}
+function drawThrower(c,o){
+  const e=o.ext||{}, k=o.r/20, up=e.cast>0, tm=performance.now()/1000; 
+  if(!up){ c.save(); c.scale(k,k); const bx=-Math.cos(o.angle)*13; for(const [x,y,r] of [[-6,-4,7],[6,-5,7],[0,-12,7.5]]){ ell(c,bx+x,y-4,r+1.8,r+1.8,INK); ell(c,bx+x,y-4,r,r,'#ffffff'); } c.restore(); }
+  drawImp(c,Object.assign({},o,{coat:'#4a7d49',power:null,noArms:up}));
+  if(up){ const q=1-clamp(e.cast/.85,0,1), y=-36-q*3+Math.sin(tm*30)*.8, r=11+q*4; c.save(); c.scale(k,k); c.lineCap='round'; for(const s of [-1,1]){ c.beginPath(); c.moveTo(s*9,2); c.quadraticCurveTo(s*24,-8,s*12,y+r-3); inkLine(c,9); inkLine(c,5.4,'#4a7d49'); } ell(c,0,y,r+2,r+2,INK); ell(c,0,y,r,r,'#ffffff'); ell(c,r*.3,y+r*.3,r*.55,r*.5,'rgba(120,150,200,.35)'); for(const s of [-1,1]){ ell(c,s*13,y+r-3,5.6,5.6,INK); ell(c,s*13,y+r-3,3.8,3.8,'#d9f3fc'); } c.restore(); }
+}
+function drawBomber(c,o){
+  const e=o.ext||{}, k=o.r/20, tm=performance.now()/1000, fx=Math.cos(o.angle), fy=Math.sin(o.angle), back=fy<-.45, lit=e.fuse>0, hot=lit&&Math.sin(tm*34)>0, z=lit?1+.16*(1-e.fuse/FUSE)+.05*Math.sin(tm*34):1, F=h=>o.flash>.25?'#ffffff':h; c.save(); c.scale(k,k); c.lineJoin='round'; c.lineCap='round';
+  for(const s of [-1,1]){ const w=Math.sin(o.phase+(s>0?Math.PI:0))*o.amp; rr(c,s*7-5+w*4*fx,13-Math.max(0,w)*6,10,9,4); c.fillStyle=F('#26304a'); c.fill(); inkLine(c); }
+  c.translate(0,Math.abs(Math.sin(o.phase))*o.amp*-3); c.scale(z,z); ell(c,0,-4,19.4,18.4,INK); ell(c,0,-4,17,16,F(hot?'#ff6b57':'#4a5a86')); ell(c,-6,-10,5.5,4,'rgba(255,255,255,.55)');
+  if(!back){ const ex=fx*5, ey=-6+fy*3; for(const s of [-1,1]){ ell(c,ex+s*6,ey,4.6,5,'#ffffff'); ell(c,ex+s*6+fx*1.4,ey+1,2.2,2.6,INK); c.beginPath(); c.moveTo(ex+s*11,ey-8); c.lineTo(ex+s*2.5,ey-4.5); inkLine(c,2.6); } c.beginPath(); c.moveTo(ex-7,ey+8); c.quadraticCurveTo(ex,ey+15,ex+7,ey+8); c.closePath(); c.fillStyle='#ffffff'; c.fill(); inkLine(c,1.9); c.beginPath(); c.moveTo(ex,ey+9); c.lineTo(ex,ey+12); inkLine(c,1.5); }
+  rr(c,-6,-26,12,7,2.5); c.fillStyle='#93a3ba'; c.fill(); inkLine(c); c.beginPath(); c.moveTo(0,-26); c.quadraticCurveTo(3,-35,10,-35); inkLine(c,5); inkLine(c,2.2,'#d8b47c');
+  const sp=5+Math.sin(tm*26)*1.8+(lit?3:0); for(let i=0;i<6;i++){ const a=i*1.047+tm*7; c.beginPath(); c.moveTo(11,-35); c.lineTo(11+Math.cos(a)*sp*1.7,-35+Math.sin(a)*sp*1.7); inkLine(c,2.4,'#ffb14a'); } ell(c,11,-35,sp*.62,sp*.62,'#fff1c2'); c.restore();
+}
+const MOBS={ runner:{name:'Бегунок',draw:(c,o)=>drawRunner(c,o)}, shield:{name:'Щитоносец',draw:(c,o)=>drawShielder(c,o)}, thrower:{name:'Метатель',draw:(c,o)=>drawThrower(c,o)}, bomber:{name:'Шутиха',draw:(c,o)=>drawBomber(c,o)}, king:{name:'Ледяной король',boss:true,draw:(c,o)=>drawIceKing(c,o)}, imp:{name:'Ледышка',draw:(c,o)=>drawImp(c,o)}, stove:{name:'Печь-Обжора',boss:true,hot:true,draw:(c,o)=>drawStove(c,o,true)}, pot:{name:'Печурка',hot:true,draw:(c,o)=>drawStove(c,o,false)} };
 /* Каждая десятая волна — Печь-Обжора с печурками, остальные — ледышки; на пятой, пятнадцатой и так далее их ведёт король */
 const waveBoss=n=>n%10===0?'stove':(n%5===0?'king':null), waveMob=n=>n%10===0?'pot':'imp';
 /* ---------- Ледяной король ----------
@@ -5756,6 +5897,25 @@ function drawHat(c,o,hx,hy,back,F,dark){
   if(v.hat!=='beanie'){ c.beginPath(); c.arc(hx,hy-16.5,4.8,0,6.283); c.fillStyle='#ffffff'; c.fill(); c.lineWidth=2; c.strokeStyle=INK; c.stroke(); }
 }
 /* Выбывший — сугроб, из которого торчат шапка и валенки */
+/* ---------- ПОМОЩЬ ВЫБИТОМУ ----------
+   Постойте у сугроба HELP_TIME секунд — товарищ встанет прямо здесь с частью здоровья. Вдвоём откапывать быстрее. */
+const HELP_R=62, HELP_TIME=2, HELP_HP=.5, waveRespawn=()=>S.wave.n<6?5:S.wave.n<11?8:11;
+const canDig=d=>!d.alive&&d.respawnAt>0&&!d.raider&&!isInCanyon(d.x,d.y);
+function updateHelp(dt){
+  for(const d of waveDefenders()){
+    if(!canDig(d)){ d.help=0; continue; }
+    const by=waveDefenders().filter(q=>q.alive&&!q.falling&&!(q.frost>0)&&dist(q.x,q.y,d.x,d.y)<HELP_R);
+    d.help=by.length?(d.help||0)+dt*(1+.6*(by.length-1)):Math.max(0,(d.help||0)-dt*.7);
+    if(d.help<HELP_TIME) continue;
+    const x=d.x, y=d.y; respawnEntity(d); const p=freeSpot(x,y); d.x=p.x; d.y=p.y; d.respawnAt=0; d.help=0; d.hp=Math.round(d.maxHP*HELP_HP); for(const q of by) q.stats.helps=(q.stats.helps||0)+1; poof(x,y,24,'#ffffff'); fx('perk',x,y,d.id);
+  }
+}
+function drawHelp(e){
+  const me=S.entities.find(q=>q.id===S.myId); if(S.mode!=='waves'||!canDig(e)||S.matchOver) return; const k=clamp((e.help||0)/HELP_TIME,0,1), near=me&&me.alive&&dist(me.x,me.y,e.x,e.y)<HELP_R, now=performance.now()/1000;
+  ctx.save(); ctx.translate(e.x,e.y); ctx.beginPath(); ctx.ellipse(0,6,HELP_R,HELP_R*.8,0,0,6.283); ctx.fillStyle=near||k>0?'rgba(46,143,95,.16)':'rgba(255,255,255,.18)'; ctx.fill(); ctx.setLineDash([11,8]); ctx.lineDashOffset=-now*22; ctx.lineWidth=5; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.stroke(); ctx.lineWidth=2.8; ctx.strokeStyle='#2f8a57'; ctx.stroke(); ctx.setLineDash([]);
+  const y=-46+Math.sin(now*3)*2.5; ell(ctx,0,y,19,19,INK); ell(ctx,0,y,16.5,16.5,'#ffffff'); if(k>0){ ctx.beginPath(); ctx.arc(0,y,13.6,-1.571,-1.571+6.283*k); ctx.lineWidth=5.2; ctx.lineCap='round'; ctx.strokeStyle='#2f8a57'; ctx.stroke(); }
+  drawIcon(ctx,'shovel',0,y,17,INK,2.4); ctx.restore();
+}
 function drawBuried(e){
   if(isInCanyon(e.x,e.y)) return;
   if(e.mob){                                     // от ледышек остаются осколки, от печек — груда железа с дымком
@@ -5764,7 +5924,7 @@ function drawBuried(e){
     else for(const [x,y,s,a] of [[-12,4,9,-.5],[0,-2,13,.1],[12,4,10,.5],[-4,8,7,-.2],[7,9,6,.9]]){ ctx.save(); ctx.translate(x,y); ctx.rotate(a); poly(ctx,[[-s*.5,s*.5],[0,-s],[s*.5,s*.5]]); ctx.fillStyle=s>10?'#c6f3fd':'#8fdcf4'; ctx.fill(); inkLine(ctx,1.8); ctx.restore(); }
     ctx.restore(); return;
   }
-  const t=getTheme(), col=teamColor(e.team), x=e.x, y=e.y;
+  drawHelp(e); const t=getTheme(), col=teamColor(e.team), x=e.x, y=e.y;
   ctx.save(); ctx.translate(x,y); ctx.lineJoin='round';
   ell(ctx,5,14,30,10,rgba(t.shade,.9));
   for(const s of [-1,1]){ rr(ctx,16+s*5-4.5,-8,9,14,4); ctx.fillStyle='#4a5870'; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle=INK; ctx.stroke(); }
@@ -5808,7 +5968,7 @@ function drawEntity(e){
   if(!e.alive){ drawBuried(e); return; }
   const col=teamColor(e.team), light=teamLight(e.team), self=e.id===S.myId;
   const pose=e.falling?null:poseOf(e), power=!pose&&(e.charging||e.charge>0)?clamp(e.charge/MAX_CHARGE_FOR(e),0,1):null;
-  const kid={col,light,angle:e.angle,phase:e.stepPhase||0,amp:e.stepAmp||0,v:e.variant,cls:e.classKey,power,gun:e.gun,ice:e.gun?e.gun==='bomb':e.iceBallActive,flash:e.hitFlash,r:e.r,mob:e.mob,pose,face:faceOf(e,pose),seed:pose||e.mob?seedOf(e):0};
+  const kid={ext:e,col,light,angle:e.angle,phase:e.stepPhase||0,amp:e.stepAmp||0,v:e.variant,cls:e.classKey,power,gun:e.gun,ice:e.gun?e.gun==='bomb':e.iceBallActive,flash:e.hitFlash,r:e.r,mob:e.mob,pose,face:faceOf(e,pose),seed:pose||e.mob?seedOf(e):0};
   ctx.save(); ctx.translate(e.x,e.y);
   if(e.falling){
     const t=clamp(e.fallTimer/.7,0,1);
@@ -5839,7 +5999,7 @@ function drawEntity(e){
   if(e.frost>0) drawFrost(e); else if(S.gameTime<e.slowUntil) for(let i=0;i<4;i++){ const a=performance.now()/500+i*1.57; drawIcon(ctx,'snowflake',Math.cos(a)*27,2+Math.sin(a)*14,11,'#2a9bd0',3); }
   if(S.gameTime<e.speedBoostUntil&&(e.stepAmp||0)>.3) for(let i=0;i<3;i++){ const a=e.angle; ctx.beginPath(); ctx.moveTo(-22-i*2,8-i*9); ctx.lineTo(-36-i*3,8-i*9); ctx.lineWidth=3; ctx.lineCap='round'; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.stroke(); }
   // имя и здоровье
-  const w=e.boss?110:46, y=(e.boss?-55:-48)*e.r/20; ctx.textAlign='center';
+  const w=e.boss?110:46, y=((e.boss?-55:-48)-(e.mob==='bomber'?14:e.mob==='thrower'&&e.cast>0?16:0))*e.r/20; ctx.textAlign='center';
   rr(ctx,-w/2-2,y-2,w+4,10,5); ctx.fillStyle=INK; ctx.fill();
   const hp=clamp(e.hp/e.maxHP,0,1);
   if(hp>0.02){ rr(ctx,-w/2,y,w*hp,6,3); ctx.fillStyle=hp<.35?'#ff7a4d':(self?'#f5b53d':col); ctx.fill(); }
@@ -5848,7 +6008,8 @@ function drawEntity(e){
   if(self&&S.ammoMode&&!e.gun) for(let i=0,M=ammoMax(e);i<M;i++){ const x=(i-(M-1)/2)*(M>7?8:10), full=i<e.ammo; ctx.beginPath(); ctx.arc(x,34,4,0,6.283); ctx.fillStyle=full?'#ffffff':'rgba(29,50,71,.35)'; ctx.fill(); ctx.lineWidth=1.8; ctx.strokeStyle=INK; ctx.stroke(); if(i===e.ammo&&e.pack>0){ ctx.beginPath(); ctx.moveTo(x,34); ctx.arc(x,34,4,-1.57,-1.57+6.283*e.pack/PACK_TIME); ctx.fillStyle='#ffffff'; ctx.fill(); } }
   if(e.gun) drawGunBadge(e,self);
   drawBubble(e);
-  if(self&&!emoteOf(e)){ const b=Math.sin(performance.now()/250)*3-76; poly(ctx,[[0,b+8],[-9,b-4],[9,b-4]]); ctx.fillStyle='#f5b53d'; ctx.fill(); ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.strokeStyle=INK; ctx.stroke(); }
+  if(S.mode==='dm'&&S.crown===e.id&&!emoteOf(e)) drawCrown(ctx,0,-80+Math.sin(performance.now()/300)*2.5,.95);
+  else if(self&&!emoteOf(e)){ const b=Math.sin(performance.now()/250)*3-76; poly(ctx,[[0,b+8],[-9,b-4],[9,b-4]]); ctx.fillStyle='#f5b53d'; ctx.fill(); ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.strokeStyle=INK; ctx.stroke(); }
   ctx.restore();
 }
 function drawGhost(e){
@@ -5862,9 +6023,10 @@ function drawEntities(){
   let tree=S.mode==='waves'?ARENA.h/2+20:1e9;             // ёлка встаёт в очередь по глубине
   for(const e of S.entities.slice().sort((a,b)=>(a.alive-b.alive)||a.y-b.y).concat(null)){
     if(!e||e.alive&&e.y>tree){ if(tree<1e9){ tree=1e9; drawTree(); } if(!e) break; }
-    const carrier=S.mode==='ctf'&&e.hasFlag&&e.alive;
+    const king=S.mode==='dm'&&S.crown===e.id&&e.alive, carrier=king||S.mode==='ctf'&&e.hasFlag&&e.alive;
     if(!hide||e===me){ drawEntity(e); continue; }
     const d=dist(me.x,me.y,e.x,e.y);
+    if(king&&(d>vis||e.falling)){ drawEntity(e); continue; }                    // лидера видно всем и отовсюду
     if(d>vis) continue;
     if(haze&&d>vis*.75) ctx.globalAlpha=clamp(1-(d-vis*.75)/(vis*.25),.15,1);
     const seen=hasLOS(me.x,me.y,e.x,e.y);
@@ -5921,13 +6083,16 @@ function drawHUD(){
   }
   ctx.restore();
   if(m.ffa){
-    const L=S.entities.slice().sort((a,b)=>b.stats.kills-a.stats.kills), kk=k;
+    const L=S.entities.slice().sort((a,b)=>ffaScore(b)-ffaScore(a)), kk=k;
     ctx.save(); ctx.translate(cw-14,ffaBoardTop()); ctx.scale(kk,kk); rr(ctx,-190,0,190,L.length*23+12,12); ctx.fillStyle='rgba(255,255,255,.92)'; ctx.fill();
-    L.forEach((e,i)=>{ const y=23+i*23; ell(ctx,-174,y-5,6,6,teamColor(e.team)); ctx.textAlign='left'; label(ctx,nm(e.name),-160,y,`${e===me?900:700} 14px ${FONT}`,INK); ctx.textAlign='right'; label(ctx,e.stats.kills,-14,y,`900 15px ${FONT}`,e.stats.kills>=m.winScore-3?'#e2483d':INK); });
+    L.forEach((e,i)=>{ const y=23+i*23; ell(ctx,-174,y-5,6,6,teamColor(e.team)); ctx.textAlign='left'; label(ctx,nm(e.name),-160,y,`${e===me?900:700} 14px ${FONT}`,INK); ctx.textAlign='right'; if(e.id===S.crown) drawCrown(ctx,-46,y-5,.5); label(ctx,ffaScore(e),-14,y,`900 15px ${FONT}`,ffaScore(e)>=m.winScore-3?'#e2483d':INK); });
     ctx.restore();
   }
+  if(S.mode==='koth'&&S.roundActive){ const q=S.koth.next||{x:hillX(),y:hillY()}; drawPointer(q.x,q.y,S.koth.next?'#f5b53d':'#ffffff',()=>drawIcon(ctx,'crown',0,0,20,INK,2.4)); }
+  if(S.mode==='dm'&&S.crown&&S.crown!==S.myId){ const q=S.entities.find(e=>e.id===S.crown); if(q&&q.alive) drawPointer(q.x,q.y,'#f5b53d',()=>drawCrown(ctx,0,1,.72)); }
+  if(S.mode==='dm'&&S.crown===S.myId&&me&&me.alive){ const text=T('Вы в короне: за вас дают 2 фрага'); ctx.font=`900 14px ${FONT}`; const w=ctx.measureText(text).width+28; ctx.textAlign='center'; plate(cw/2-w/2,isTouchDevice?58:66,w,30,'#f5b53d',10); label(ctx,text,cw/2,isTouchDevice?78:86,`900 14px ${FONT}`,INK); }
   if(me&&!me.alive&&me.respawnAt>0&&!S.matchOver){
-    ctx.textAlign='center'; const ry=ch*.8; plate(cw/2-125,ry-32,250,50,'#ffffff'); label(ctx,T('Возвращение через {n}',{n:Math.max(0,me.respawnAt-S.gameTime).toFixed(1)}),cw/2,ry,`900 17px ${FONT}`,INK);
+    ctx.textAlign='center'; const ry=ch*.8; plate(cw/2-125,ry-32,250,50,'#ffffff'); label(ctx,T(me.help>0?'Вас откапывают! {n}':'Возвращение через {n}',{n:Math.max(0,me.respawnAt-S.gameTime).toFixed(1)}),cw/2,ry,`900 17px ${FONT}`,INK);
   }
   if(isTouchDevice||!me) return;
   const x=16,y=ch-78; plate(x,y,230,60,'#ffffff',14);
@@ -6322,7 +6487,7 @@ function clientOnData(msg){
     case 'emote': if(playing) showEmote(msg.id,String(msg.k)); break;
     case 'pong': S.net.ping=Math.max(1,Math.round(performance.now()-msg.ts)); break;
     case 'start': if(S.screen==='name'){ S.net.live=true; break; } S.net.live=false; S.paused=false; onMatchStart(msg.roster,msg.mode,msg.modeSize,msg.obstacles, msg.weather,msg.map, msg.dynamicWeather,msg.rules); break;
-    case 'ent': if(playing) for(const o of msg.list) if(!S.entities.some(e=>e.id===o.id)){ const e=makeEntity(o); e.hp=e.maxHP=o.hpMax; S.entities.push(e); } break;
+    case 'ent': if(playing) for(const o of msg.list){ const i=S.entities.findIndex(e=>e.id===o.id), was=S.entities[i]; if(was&&!was.blank) continue; const e=makeEntity(o); e.hp=e.maxHP=o.hpMax; if(was){ e.x=was.x; e.y=was.y; S.entities[i]=e; } else S.entities.push(e); } break;      // заглушку, которую завело более раннее состояние, меняем на настоящего
     case 'obs': if(playing) setCovers(msg.list); break;
     case 's': if(playing) applyState(msg); break;
     case 'pause': if(!playing) break; S.paused=!!msg.v; S.menuOpen=false; if(S.paused) releaseInput(); updatePauseScreen(); break;
@@ -6356,7 +6521,8 @@ function sendFullState(){
       r2(e.respawnAt),
       e.falling?Math.max(0.01,r2(e.fallTimer)):0,
       e.stats.kills, r1(e.abCd), r1(e.guard), e.powerShot>0?1:0, e.dash>0?1:0, e.ammo, r2(e.invul||0), GUN_KEYS.indexOf(e.gun)+1, e.gunN||0,
-      e.iq||0, r2(e.frost||0), e.offer?e.offer.map(k=>PERK_KEYS.indexOf(k)).join('.'):'', e.perks?PERK_KEYS.map(k=>pk(e,k)).join(''):''
+      e.iq||0, r2(e.frost||0), e.offer?e.offer.map(k=>PERK_KEYS.indexOf(k)).join('.'):'', e.perks?PERK_KEYS.map(k=>pk(e,k)).join(''):'',
+      e.stats.bonus||0, Math.round(e.ghp||0), r2(Math.max(0,e.fuse||0)), e.mob==='thrower'?r2(Math.max(0,e.cast||0)):0, r2(e.help||0)
     ]),
     b:S.balls.map(b=>[r1(b.x),r1(b.y),r1(b.r), b.ice?1:0, b.pierce?1:0, b.hot?1:0, BALL_KINDS.indexOf(b.kind||''), b.n||(b.n=++ballSeq), Math.round(b.vx), Math.round(b.vy), S.entities.findIndex(e=>e.id===b.owner)]),
     hz:S.hazards.map(h=>[HAZ.indexOf(h.k),Math.round(h.x),Math.round(h.y),h.r,r2(h.t),h.max,Math.round(h.sx),Math.round(h.sy)]),
@@ -6368,7 +6534,7 @@ function sendFullState(){
     wh:S.whirlwinds.map(w=>[r1(w.x), r1(w.y), r1(w.vx), r1(w.vy), r1(w.life)]),
     av: S.avalanche ? [S.avalanche.side==='top'?0:1, r1(S.avalanche.y)] : null,
     pu:S.pickups.map(p=>[r1(p.x), r1(p.y), PICKUP_TYPES.findIndex(t=>t.key===p.type)]),
-    koth: S.mode==='koth' ? {p:S.koth.progress.map(p=>Math.round(p*1000)/1000), o:S.koth.owner, f:S.koth.frozen?1:0} : null,
+    koth: S.mode==='koth' ? {p:S.koth.progress.map(p=>Math.round(p*1000)/1000), o:S.koth.owner, f:S.koth.frozen?1:0, x:Math.round(S.koth.x), y:Math.round(S.koth.y), t:r1(S.koth.t), n:S.koth.next?[Math.round(S.koth.next.x),Math.round(S.koth.next.y)]:null} : null,
     ctf: S.mode==='ctf' ? {
       f: S.ctf.flags.map(fl=>[r1(fl.x),r1(fl.y), fl.carrier?1:0, r1(fl.homeX), r1(fl.homeY), fl.dropped?1:0]),
       wt: r1(S.ctf.weatherTimer), wa: S.ctf.weatherActive?1:0, wd: r1(S.ctf.weatherDuration)
@@ -6376,6 +6542,7 @@ function sendFullState(){
     sc:[S.scores[0],S.scores[1]],
     ra:S.roundActive?1:0, mo:S.matchOver?1:0,
     gt:r2(S.gameTime), wx:S.weather,
+    cr:S.mode==='dm'?S.crown||null:null,
     rm:S.roundMsg?[S.roundMsg.key,S.roundMsg.color,S.roundMsg.vars||null]:null, ch:S.cheer?[S.cheer.team,S.cheer.final?1:0]:null,
     aw:S.avalancheWarning?[S.avalancheWarning.side,r1(S.avalancheWarning.timeLeft)]:null,
     wi:[S.wind.active?1:0,r2(S.wind.angle)],
@@ -6389,7 +6556,7 @@ function applyState(m){
   if(m.e.length<S.entities.length){ const ids=new Set(m.e.map(a=>a[0])); S.entities=S.entities.filter(e=>ids.has(e.id)); }
   for(const arr of m.e){
     let e=S.entities.find(x=>x.id===arr[0]);
-    if(!e){ e=makeEntity({id:arr[0],name:'???',team:0}); S.entities.push(e); }
+    if(!e){ e=makeEntity({id:arr[0],name:'???',team:0,blank:true}); S.entities.push(e); }
     e.tx=arr[1]; e.ty=arr[2]; e.tAngle=arr[3];
     e.hp=arr[4];
     const wasAlive=e.alive;
@@ -6410,6 +6577,7 @@ function applyState(m){
       const pt=String(arr[26]||''); if(pt!==e.perkText){ e.perkText=pt; e.perks=Object.fromEntries(PERK_KEYS.map((k,i)=>[k,clamp(+pt[i]||0,0,PERK_MAX)])); e.maxHP=getMaxHP(e); }
       const of=String(arr[25]||'').split('.').map(i=>PERK_KEYS[i]).filter(k=>k); e.offer=of.length&&!(e.id===S.myId&&performance.now()-(e.offerSent||-1e9)<1500)?of:null;
     }
+    if(arr[27]!==undefined){ e.stats.bonus=arr[27]||0; e.ghp=arr[28]||0; e.fuse=arr[29]||0; e.cast=arr[30]||0; e.help=arr[31]||0; }
     if(e.id===S.myId){ if(!wasAlive&&e.alive){ e.x=arr[1]; e.y=arr[2]; e.vx=e.vy=0; if(e.hist) e.hist.length=0; } e.synced=settleMe(e,arr); }
     if(!e._init){ e.x=arr[1]; e.y=arr[2]; e._init=true; }
     if(wasAlive&&!e.alive){ poof(e.x,e.y,20,'#dff0ff'); e.ghostActive=false; }
@@ -6433,7 +6601,7 @@ function applyState(m){
   if(m.wh){ S.whirlwinds=m.wh.map(a=>({x:a[0],y:a[1],vx:a[2],vy:a[3],r:40,life:a[4],phase:performance.now()/250})); }
   if(m.av!==undefined){ S.avalanche = m.av ? {side:m.av[0]===0?'top':'bottom', y:m.av[1], vy:m.av[0]===0?300:-300, hitSet:new Set()} : null; }
   if(m.pu){ S.pickups=m.pu.map(a=>({id:++S.pickupId, x:a[0], y:a[1], type: PICKUP_TYPES[a[2]]?PICKUP_TYPES[a[2]].key:'med', bobPhase:0, spawnT:S.gameTime})); }
-  if(m.koth){ S.koth.progress=m.koth.p; S.koth.owner=m.koth.o; S.koth.frozen=!!m.koth.f; }
+  if(m.koth){ S.koth.progress=m.koth.p; S.koth.owner=m.koth.o; S.koth.frozen=!!m.koth.f; if(m.koth.x){ S.koth.x=+m.koth.x; S.koth.y=+m.koth.y; S.koth.t=+m.koth.t||0; S.koth.next=m.koth.n?{x:+m.koth.n[0]||0,y:+m.koth.n[1]||0}:null; } }
   if(m.ctf){
     for(let i=0;i<m.ctf.f.length;i++){
       const a=m.ctf.f[i];
@@ -6446,6 +6614,7 @@ function applyState(m){
     S.ctf.weatherActive=!!m.ctf.wa;
     S.ctf.weatherDuration=m.ctf.wd;
   }
+  S.crown=typeof m.cr==='string'?m.cr:null;
   S.roundMsg=m.rm?{key:m.rm[0],color:m.rm[1],vars:m.rm[2]}:null; S.cheer=m.ch?{team:m.ch[0],final:!!m.ch[1]}:null;
   S.avalancheWarning=m.aw?{side:m.aw[0],timeLeft:m.aw[1]}:null;
   if(m.wi){ S.wind.active=!!m.wi[0]; S.wind.angle=m.wi[1]; }
@@ -6607,6 +6776,7 @@ const SETTINGS=[
     { id:'mode', kind:'cards', opts:()=>Object.values(MODES).map(m=>({v:m.key,label:m.name,icon:m.icon})) },
     { id:'modeSize', half:true, label:()=>getModeDef().ffa?T('Игроков'):(getModeDef().coop?T('Защитников'):T('Размер команд')), opts:()=>getModeDef().sizes.map(n=>({v:n,label:getModeDef().ffa||getModeDef().coop?n:`${n}×${n}`})) },
     { id:'botLevel', half:true, label:()=>T('Сложность ботов'), opts:()=>Object.entries(BOT_LEVELS).map(([v,b])=>({v,label:b.name})) },
+    { id:'hillMove', half:true, label:()=>T('Гора переезжает'), show:()=>S.mode==='koth', opts:()=>yesNo },
     { id:'waveGoal', half:true, label:()=>T('Сколько волн'), show:()=>S.mode==='waves', opts:()=>[{v:5,label:5},{v:10,label:10},{v:0,label:T('Пока стоит ёлка')}] }
   ]},
   { title:'Карта', open:true, now:()=>getMap().short, rows:[
